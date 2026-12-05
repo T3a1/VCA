@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import type { MemoryAnswer } from "@/lib/ai";
 import { poserQuestion } from "./actions";
+import { Dictee } from "./Dictee";
 import { Retour } from "./Retour";
 
 const SUGGESTIONS = [
@@ -91,6 +92,7 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
             maxLength={1000}
           />
         </div>
+        <Dictee onTexte={setQuestion} disabled={attente} />
         <Button disabled={attente || !question.trim()}>Demander</Button>
         {echanges.length > 0 && (
           <Button type="button" variant="secondaire" disabled={attente} onClick={() => setEchanges([])}>
