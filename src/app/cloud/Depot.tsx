@@ -5,17 +5,23 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { Button, Card } from "@/components/ui";
 import { SOURCES, verifierFichier } from "@/lib/cloud/fichiers";
-import { importerFichier } from "./actions";
+import { importerFichier, relireFichier } from "./actions";
 import { ERREURS } from "./postes";
+import { Relecture } from "./Relecture";
 
 type Ligne = {
   id: string;
   fichier: File;
-  etat: "attente" | "envoi" | "ok" | "echec";
+  etat: "attente" | "envoi" | "revue" | "ok" | "echec";
   message?: string;
   documentId?: string;
   /** Faux si le fichier lui-même est refusé : réessayer ne changerait rien. */
   reprise?: boolean;
+  /** Passer par la relecture avant d'enregistrer. */
+  relire?: boolean;
+  /** Résultat de l'analyse, en attente de validation. */
+  revue?: { texte: string; masques: number };
+  termes?: string[];
 };
 
 /** Dépôt de plusieurs fichiers (sélection ou glisser-déposer), envoyés un par un. */
@@ -23,19 +29,27 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
   const router = useRouter();
   const [lignes, setLignes] = useState<Ligne[]>([]);
   const [survol, setSurvol] = useState(false);
+  const [relire, setRelire] = useState(true);
   // Un seul envoi à la fois : les ajouts et reprises s'enchaînent sur cette file.
   const file = useRef(Promise.resolve());
 
   const maj = (id: string, valeurs: Partial<Ligne>) =>
     setLignes((l) => l.map((ligne) => (ligne.id === id ? { ...ligne, ...valeurs } : ligne)));
 
-  async function envoyer({ id, fichier }: Ligne) {
+  async function envoyer({ id, fichier, relire, termes = [] }: Ligne) {
     maj(id, { etat: "envoi", message: undefined });
     const donnees = new FormData();
     donnees.set("asso", assoId);
     donnees.set("dossier", dossierId);
     donnees.set("fichier", fichier);
+    for (const terme of termes) donnees.append("terme", terme);
     try {
+      if (relire) {
+        const analyse = await relireFichier(donnees);
+        if (analyse.ok) maj(id, { etat: "revue", revue: analyse });
+        else maj(id, { etat: "echec", message: analyse.erreur, reprise: !analyse.definitif });
+        return;
+      }
       const resultat = await importerFichier(donnees);
       if (resultat.ok) {
         maj(id, { etat: "ok", documentId: resultat.documentId, message: `${resultat.masques} élément(s) masqué(s)` });
@@ -49,7 +63,8 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
   }
 
   const programmer = (ligne: Ligne) => {
-    maj(ligne.id, { etat: "attente" });
+    // On mémorise relire et termes sur la ligne : « Réessayer » repart avec.
+    maj(ligne.id, { etat: "attente", relire: ligne.relire, termes: ligne.termes });
     file.current = file.current.then(() => envoyer(ligne));
   };
 
@@ -61,6 +76,7 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
         fichier,
         etat: refus ? "echec" : "attente",
         message: refus ? ERREURS[refus] : undefined,
+        relire,
       };
     });
     setLignes((l) => [...l, ...nouvelles]);
@@ -98,6 +114,11 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
         />
       </label>
 
+      <label className="flex items-center gap-2 text-sm font-semibold">
+        <input type="checkbox" className="accent-terracotta" checked={relire} onChange={(e) => setRelire(e.target.checked)} />
+        Vérifier le masquage avant d’enregistrer
+      </label>
+
       {lignes.length > 0 && (
         <>
           <div className="flex items-center gap-3 text-sm font-semibold" aria-live="polite">
@@ -110,7 +131,8 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
                 <span className="min-w-0 font-semibold break-all">{l.fichier.name}</span>
                 <span className={`flex flex-wrap items-center gap-2 ${l.etat === "echec" ? "text-terracotta" : ""}`}>
                   {l.etat === "attente" && "En attente"}
-                  {l.etat === "envoi" && "Masquage et indexation…"}
+                  {l.etat === "envoi" && (l.relire ? "Analyse…" : "Masquage et indexation…")}
+                  {l.etat === "revue" && "À vérifier"}
                   {l.etat === "ok" && `Ajouté · ${l.message}`}
                   {l.etat === "echec" && l.message}
                   {l.documentId && (
@@ -128,6 +150,13 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
                     </Button>
                   )}
                 </span>
+                {l.etat === "revue" && l.revue && (
+                  <Relecture
+                    {...l.revue}
+                    valider={(termes) => programmer({ ...l, relire: false, termes })}
+                    annuler={() => setLignes((liste) => liste.filter((x) => x.id !== l.id))}
+                  />
+                )}
               </li>
             ))}
           </ul>

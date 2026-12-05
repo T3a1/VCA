@@ -15,6 +15,17 @@ export class ErreurIngestion extends Error {
   }
 }
 
+/** Lecture et masquage sans rien écrire : sert à la relecture avant enregistrement. */
+export async function analyserFichier(file: File, termes: string[] = []) {
+  let parsed: ParsedDocument;
+  try {
+    parsed = await parseDocument(file.name, new Uint8Array(await file.arrayBuffer()));
+  } catch (cause) {
+    throw new ErreurIngestion("lecture", cause);
+  }
+  return { ...masquer(parsed.texte, termes), source: parsed.source, dateDoc: parsed.dateDoc };
+}
+
 /**
  * Ajoute un fichier à la mémoire d'une asso : lecture, masquage, découpage, embeddings, stockage.
  * Utilise la clé service role : l'appelant DOIT avoir vérifié les droits et que le dossier est à l'asso.
@@ -22,17 +33,15 @@ export class ErreurIngestion extends Error {
 export async function ingestFile(
   assoId: string,
   file: File,
-  { dossierId = null, userId = null }: { dossierId?: string | null; userId?: string | null } = {},
+  {
+    dossierId = null,
+    userId = null,
+    termes = [],
+  }: { dossierId?: string | null; userId?: string | null; termes?: string[] } = {},
 ): Promise<{ documentId: string; maskedCount: number }> {
-  let parsed: ParsedDocument;
-  try {
-    parsed = await parseDocument(file.name, new Uint8Array(await file.arrayBuffer()));
-  } catch (cause) {
-    throw new ErreurIngestion("lecture", cause);
-  }
-
-  const { texte, maskedCount } = masquer(parsed.texte);
-  const titre = masquer(file.name).texte;
+  const parsed = await analyserFichier(file, termes);
+  const { texte, maskedCount } = parsed;
+  const titre = masquer(file.name, termes).texte;
   const morceaux = decouper(texte);
 
   // Tout ce qui peut échouer hors base passe avant la moindre écriture.

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
 import { MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
 import { verifierFichier } from "@/lib/cloud/fichiers";
-import { ErreurIngestion, ingestFile } from "@/lib/cloud/ingest";
+import { analyserFichier, ErreurIngestion, ingestFile } from "@/lib/cloud/ingest";
 import { ErreurFichier } from "@/lib/cloud/parsers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -64,14 +64,17 @@ export async function creerDossier(formData: FormData) {
   retour(assoId, data.id);
 }
 
-export type ResultatImport = { ok: true; documentId: string; masques: number } | { ok: false; erreur: string; definitif?: boolean };
+type Echec = { ok: false; erreur: string; definitif?: boolean };
+export type ResultatImport = { ok: true; documentId: string; masques: number } | Echec;
+export type ResultatAnalyse = { ok: true; texte: string; masques: number } | Echec;
 
-/** Dépose un fichier et renvoie le résultat, sans redirection : le client enchaîne les envois. */
-export async function importerFichier(formData: FormData): Promise<ResultatImport> {
+const echec = (code: string): Echec => ({ ok: false, erreur: ERREURS[code] });
+
+/** Droits, fichier et dossier : contrôles communs à la relecture et à l'enregistrement. */
+async function controlerDepot(formData: FormData) {
   const assoId = String(formData.get("asso"));
   const dossierId = String(formData.get("dossier"));
   const { userId, role } = await requireMember(assoId);
-  const echec = (code: string): ResultatImport => ({ ok: false, erreur: ERREURS[code] });
   if (role !== "bureau") return echec("droits");
 
   const fichier = formData.get("fichier");
@@ -88,19 +91,44 @@ export async function importerFichier(formData: FormData): Promise<ResultatImpor
     .maybeSingle();
   if (!dossier) return echec("droits");
 
+  const termes = formData.getAll("terme").map(String);
+  return { ok: true as const, assoId, dossierId, userId, fichier, termes };
+}
+
+function echecIngestion(cause: unknown): Echec {
+  console.error(cause);
+  if (cause instanceof ErreurIngestion && cause.cause instanceof ErreurFichier) {
+    return { ok: false, erreur: cause.cause.message, definitif: true };
+  }
+  if (cause instanceof ErreurIngestion && cause.cause instanceof QuotaError) {
+    return { ok: false, erreur: MESSAGE_QUOTA };
+  }
+  return echec(cause instanceof ErreurIngestion ? cause.etape : "enregistrement");
+}
+
+/** Texte tel qu'il serait mémorisé, pour relecture. N'écrit rien. */
+export async function relireFichier(formData: FormData): Promise<ResultatAnalyse> {
+  const depot = await controlerDepot(formData);
+  if (!depot.ok) return depot;
   try {
-    const { documentId, maskedCount } = await ingestFile(assoId, fichier, { dossierId, userId });
+    const { texte, maskedCount } = await analyserFichier(depot.fichier);
+    return { ok: true, texte, masques: maskedCount };
+  } catch (cause) {
+    return echecIngestion(cause);
+  }
+}
+
+/** Dépose un fichier et renvoie le résultat, sans redirection : le client enchaîne les envois. */
+export async function importerFichier(formData: FormData): Promise<ResultatImport> {
+  const depot = await controlerDepot(formData);
+  if (!depot.ok) return depot;
+  const { assoId, dossierId, userId, fichier, termes } = depot;
+  try {
+    const { documentId, maskedCount } = await ingestFile(assoId, fichier, { dossierId, userId, termes });
     revalidatePath("/cloud");
     return { ok: true, documentId, masques: maskedCount };
   } catch (cause) {
-    console.error(cause);
-    if (cause instanceof ErreurIngestion && cause.cause instanceof ErreurFichier) {
-      return { ok: false, erreur: cause.cause.message, definitif: true };
-    }
-    if (cause instanceof ErreurIngestion && cause.cause instanceof QuotaError) {
-      return { ok: false, erreur: MESSAGE_QUOTA };
-    }
-    return echec(cause instanceof ErreurIngestion ? cause.etape : "enregistrement");
+    return echecIngestion(cause);
   }
 }
 

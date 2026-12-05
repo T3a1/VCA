@@ -1,4 +1,4 @@
-export type TypeMasque = "secret" | "mot_de_passe" | "email" | "iban" | "carte" | "telephone";
+export type TypeMasque = "secret" | "mot_de_passe" | "email" | "iban" | "carte" | "telephone" | "manuel";
 
 export type Masquage = {
   texte: string;
@@ -14,7 +14,25 @@ const ETIQUETTES: Record<TypeMasque, string> = {
   iban: "[IBAN MASQUÉ]",
   carte: "[CARTE MASQUÉE]",
   telephone: "[TÉLÉPHONE MASQUÉ]",
+  manuel: "[PASSAGE MASQUÉ]",
 };
+
+const LIBELLES: Record<TypeMasque, string> = {
+  secret: "Secrets et clés",
+  mot_de_passe: "Mots de passe",
+  email: "Emails",
+  iban: "IBAN",
+  carte: "Cartes bancaires",
+  telephone: "Téléphones",
+  manuel: "Masqués à la main",
+};
+
+/** Rapport d'un document, relu depuis les étiquettes de son texte masqué. */
+export function rapportMasques(texte: string): { libelle: string; nombre: number }[] {
+  return (Object.keys(ETIQUETTES) as TypeMasque[])
+    .map((type) => ({ libelle: LIBELLES[type], nombre: texte.split(ETIQUETTES[type]).length - 1 }))
+    .filter((ligne) => ligne.nombre > 0);
+}
 
 type Regle = {
   type: TypeMasque;
@@ -70,8 +88,11 @@ function luhn(valeur: string): boolean {
   return somme % 10 === 0;
 }
 
-/** Masque les données sensibles d'un texte avant stockage ou indexation. */
-export function masquer(texte: string): Masquage {
+/**
+ * Masque les données sensibles d'un texte avant stockage ou indexation.
+ * `termes` : passages ajoutés à la relecture (2 caractères minimum, casse ignorée).
+ */
+export function masquer(texte: string, termes: string[] = []): Masquage {
   const rapport: Masquage["rapport"] = {};
   let maskedCount = 0;
 
@@ -85,6 +106,25 @@ export function masquer(texte: string): Masquage {
       maskedCount++;
       return debut + ETIQUETTES[type];
     });
+  }
+
+  // Les plus longs d'abord, pour qu'un terme inclus dans un autre ne le découpe pas.
+  for (const terme of termes.map((t) => t.trim()).sort((a, b) => b.length - a.length)) {
+    if (terme.length < 2) continue;
+    const motif = new RegExp(terme.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu");
+    // La capture du split isole les étiquettes déjà posées : on ne masque jamais dedans.
+    texte = texte
+      .split(/(\[[A-ZÀ-Ü ]+MASQUÉE?\])/)
+      .map((morceau, i) =>
+        i % 2
+          ? morceau
+          : morceau.replace(motif, () => {
+              rapport.manuel = (rapport.manuel ?? 0) + 1;
+              maskedCount++;
+              return ETIQUETTES.manuel;
+            }),
+      )
+      .join("");
   }
 
   return { texte, maskedCount, rapport };
