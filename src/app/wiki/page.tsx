@@ -12,7 +12,8 @@ const CATEGORIES = [
   { cle: "decision", label: "Décisions" },
 ] as const;
 
-export default async function Wiki() {
+export default async function Wiki({ searchParams }: { searchParams: Promise<{ erreur?: string }> }) {
+  const { erreur } = await searchParams;
   const membre = await requireMember();
   const supabase = await createClient();
   let requete = supabase.from("wiki_fiches").select("id, categorie, titre, genere_par_ia").order("titre");
@@ -27,6 +28,11 @@ export default async function Wiki() {
           <GenererWiki />
         )}
       </div>
+      {erreur && (
+        <p role="alert" className="mb-4 rounded-carte border border-terracotta bg-papier p-3 text-terracotta">
+          La génération a échoué (service IA indisponible ou clé manquante). Réessaie dans un instant.
+        </p>
+      )}
       {!fiches?.length && (
         <Card className="mb-6 text-center">
           <p className="text-xl font-semibold">Le wiki est vide pour l'instant</p>

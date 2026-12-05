@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AppLayout, Badge, Button, Card, Input } from "@/components/ui";
+import { AppLayout, Badge, Button, Card, Envoyer, Input } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
@@ -134,7 +134,7 @@ export default async function CloudPage({
                     accept={Object.keys(SOURCES).map((e) => `.${e}`).join(",")}
                     required
                   />
-                  <Button>Envoyer</Button>
+                  <Envoyer enCours="Analyse du fichier…">Envoyer</Envoyer>
                 </form>
               </Card>
             )}
