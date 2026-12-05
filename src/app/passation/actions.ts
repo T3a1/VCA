@@ -1,0 +1,88 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { askClaude } from "@/lib/ai";
+import { requireMember } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+import { POSTES, type ItemChecklist, type Message } from "./postes";
+
+async function contexte() {
+  const m = await requireMember();
+  if (!m.assoId || (m.role !== "bureau" && m.role !== "ancien")) throw new Error("droits");
+  return { assoId: m.assoId, userId: m.userId, supabase: await createClient() };
+}
+
+export async function demarrerPassation(poste: string) {
+  if (!POSTES[poste]) return { error: "Poste inconnu." };
+  try {
+    const { assoId, userId, supabase } = await contexte();
+    const checklist: ItemChecklist[] = POSTES[poste].checklist.map((label) => ({ label, fait: false }));
+    const { error } = await supabase.from("passations").insert({ asso_id: assoId, poste, sortant_id: userId, checklist });
+    if (error) return { error: "Création impossible." };
+    revalidatePath("/passation");
+    return {};
+  } catch {
+    return { error: "Réservé au bureau et aux anciens." };
+  }
+}
+
+export async function cocher(id: string, index: number, fait: boolean) {
+  try {
+    const { supabase } = await contexte();
+    const { data } = await supabase.from("passations").select("checklist").eq("id", id).single();
+    const liste = (data?.checklist ?? []) as ItemChecklist[];
+    if (!liste[index]) return;
+    liste[index].fait = fait;
+    await supabase.from("passations").update({ checklist: liste }).eq("id", id);
+    revalidatePath("/passation");
+  } catch {}
+}
+
+const SYSTEM_ENTRETIEN = (poste: string) => `Tu mènes un entretien de passation avec le sortant du poste « ${poste} » d'une association étudiante.
+Pose UNE seule question courte à la fois, en français : missions récurrentes, échéances, contacts clés, pièges à éviter, outils et accès, ce qu'il referait autrement.
+Rebondis sur ses réponses. Après 6 réponses environ, remercie-le et dis qu'il peut générer la fiche de poste. Ne demande jamais de mot de passe.`;
+
+export async function repondreEntretien(id: string, reponse?: string): Promise<{ messages?: Message[]; error?: string }> {
+  try {
+    const { supabase } = await contexte();
+    const { data } = await supabase.from("passations").select("poste, entretien").eq("id", id).single();
+    if (!data) return { error: "Passation introuvable." };
+    const messages = (data.entretien ?? []) as Message[];
+    const r = reponse?.trim();
+    if (r) messages.push({ role: "user", content: r.slice(0, 2000) });
+    const poste = POSTES[data.poste]?.label ?? data.poste;
+    const question = await askClaude({
+      system: SYSTEM_ENTRETIEN(poste),
+      maxTokens: 300,
+      messages: messages.length ? messages : [{ role: "user", content: "Commençons l'entretien." }],
+    });
+    messages.push({ role: "assistant", content: question.trim() });
+    await supabase.from("passations").update({ entretien: messages }).eq("id", id);
+    revalidatePath("/passation");
+    return { messages };
+  } catch {
+    return { error: "L'assistant est indisponible, réessaie dans un instant." };
+  }
+}
+
+export async function genererFiche(id: string): Promise<{ error?: string }> {
+  try {
+    const { supabase } = await contexte();
+    const { data } = await supabase.from("passations").select("poste, entretien").eq("id", id).single();
+    const messages = (data?.entretien ?? []) as Message[];
+    if (!data || messages.filter((m) => m.role === "user").length < 2) return { error: "Réponds d'abord à quelques questions." };
+    const poste = POSTES[data.poste]?.label ?? data.poste;
+    const transcript = messages.map((m) => `${m.role === "user" ? "Sortant" : "Entretien"} : ${m.content}`).join("\n");
+    const texte = await askClaude({
+      system: `Tu rédiges, en français et en markdown concis, à partir de l'entretien : d'abord une fiche de poste « ${poste} » (missions, échéances, contacts, outils), puis après une ligne contenant uniquement "---INFOS---" la liste des infos et accès à transmettre à l'entrant. N'invente rien, ne note aucun mot de passe.`,
+      maxTokens: 1500,
+      messages: [{ role: "user", content: transcript }],
+    });
+    const [fiche, infos] = texte.split("---INFOS---");
+    await supabase.from("passations").update({ fiche_poste: fiche.trim(), infos_a_transmettre: infos?.trim() ?? null }).eq("id", id);
+    revalidatePath("/passation");
+    return {};
+  } catch {
+    return { error: "Génération impossible, réessaie." };
+  }
+}
