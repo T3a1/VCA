@@ -65,7 +65,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T62 | Wiki : recherche par mot-clé et bouton « Demander à l'assistant » sur chaque fiche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
 - [~] T63 | PRIORITÉ : sur https://assohub.vercel.app vérifier connexion, dépôt, masquage, assistant, conflit, et corriger | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: -
 - [~] T64 | Recette en ligne : événements, passation, calendrier, Discord et rappels, avec corrections | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements, src/app/passation, src/app/calendrier | dep: -
-- [r] T65 | Tableau de bord de l'asso : prochains événements, conflits, échéances et passation en cours | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
+- [x] T65 | Tableau de bord de l'asso : prochains événements, conflits, échéances et passation en cours | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [ ] T66 | Mobile et messages d'erreur en ligne : événements, calendrier et passation utilisables sur téléphone, aucun écran d'erreur brut | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements, src/app/calendrier | dep: -
 - [x] T67 | P0 Assistant : conversation avec suivi (historique, questions de relance) testée sur 10 échanges | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T68 | P0 Import multiple et glisser-déposer avec progression et reprise sur erreur | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
