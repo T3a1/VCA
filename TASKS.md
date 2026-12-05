@@ -83,3 +83,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T80 | P0 Masquage : revue manuelle avant enregistrement et rapport par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [ ] T81 | P0 Calendrier : vue semaine et liste, filtres par asso, usage mobile | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
 - [ ] T82 | P0 Obligations en ligne : échéances calculées, statut, preuve jointe, vérifiées par type d'asso | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier/obligations | dep: -
+- [ ] T83 | P0 Système de design unifié : composants, états vides, mascottes sur toutes les pages | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
