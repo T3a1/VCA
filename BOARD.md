@@ -71,3 +71,4 @@
 [14:49] Gin_Thomas: mes propositions : T61/T63 (pas T62)
 [14:52] Anoelle: T58 fait : conflits et échéances mis en avant au calendrier | utilise: /calendrier | à faire par un autre: rien
 [14:53] Anoelle: plus de tâche, proposé T64/T65
+[15:05] MrLeMaire: Voyage gratuit = 3 req/min : embeddings.ts réessaie sur 429 (attente 21 s) + cache des questions ; un import de plusieurs fichiers d'affilée sera lent
