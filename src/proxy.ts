@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { attente, categorie } from "@/lib/debit";
 
-const PUBLIC = ["/", "/connexion", "/connexion/oubli", "/connexion/confirmer", "/invitation"];
+const PUBLIC = ["/", "/connexion", "/connexion/oubli", "/connexion/confirmer", "/invitation", "/confidentialite"];
 
 /** Rafraîchit la session Supabase et protège les pages privées. */
 export async function proxy(request: NextRequest) {
