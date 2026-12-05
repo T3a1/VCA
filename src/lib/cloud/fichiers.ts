@@ -16,3 +16,13 @@ export function verifierFichier(nom: string, taille: number): "fichier" | "taill
   const extension = nom.includes(".") ? nom.split(".").pop()!.toLowerCase() : "";
   return Object.hasOwn(SOURCES, extension) ? null : "format";
 }
+
+/**
+ * Vrai si le chemin Storage reste dans le dossier de l'asso. À vérifier avant toute signature avec la
+ * clé service role : la colonne qui porte le chemin est modifiable par le bureau de sa propre asso.
+ */
+export function cheminDeLAsso(chemin: string, assoId: string): boolean {
+  const [racine, ...reste] = chemin.split("/");
+  // Liste blanche : ni « .. », ni « \ », ni « % » que l'URL de signature réinterpréterait.
+  return racine === assoId && reste.length > 0 && reste.every((s) => /^[\w.-]+$/.test(s) && s !== "." && s !== "..");
+}

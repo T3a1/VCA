@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
 import { MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
-import { verifierFichier } from "@/lib/cloud/fichiers";
+import { cheminDeLAsso, verifierFichier } from "@/lib/cloud/fichiers";
 import { analyserFichier, ErreurIngestion, ingestFile } from "@/lib/cloud/ingest";
 import { ErreurFichier } from "@/lib/cloud/parsers";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -144,7 +144,7 @@ export async function telechargerFichier(formData: FormData) {
     .eq("id", String(formData.get("document")))
     .eq("asso_id", assoId)
     .maybeSingle();
-  if (!document?.storage_path) retour(assoId, undefined, "droits");
+  if (!document?.storage_path || !cheminDeLAsso(document.storage_path, assoId)) retour(assoId, undefined, "droits");
 
   const { data } = await createAdminClient()
     .storage.from("docs")

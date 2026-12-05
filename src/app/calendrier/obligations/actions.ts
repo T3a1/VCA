@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
+import { cheminDeLAsso } from "@/lib/cloud/fichiers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -90,7 +91,7 @@ export async function voirPreuve(formData: FormData) {
   const supabase = await createClient();
   const { data } = await supabase.from("obligations_asso").select("preuve_path, preuve_nom").match(cle).limit(1);
   const ligne = data?.[0];
-  if (!ligne?.preuve_path) redirect("/calendrier/obligations?erreur=droits");
+  if (!ligne?.preuve_path || !cheminDeLAsso(ligne.preuve_path, cle.asso_id)) redirect("/calendrier/obligations?erreur=droits");
   const lien = await createAdminClient()
     .storage.from("docs")
     .createSignedUrl(ligne.preuve_path, 60, { download: ligne.preuve_nom ?? true });
