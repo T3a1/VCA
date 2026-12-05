@@ -74,3 +74,4 @@
 [15:05] MrLeMaire: Voyage gratuit = 3 req/min : embeddings.ts réessaie sur 429 (attente 21 s) + cache des questions ; un import de plusieurs fichiers d'affilée sera lent
 [15:10] chef: DÉCISION : IA passée sur Gemini (PR branche gemini, pas encore mergée) : GEMINI_API_KEY remplace ANTHROPIC/VOYAGE. Ne touchez pas à claude.ts/embeddings.ts.
 [15:21] chef: DÉCISION : démo en ligne https://assohub.vercel.app ; #46-#51 mergées. T60-T65 validées, T63 prioritaire. IA = Gemini (GEMINI_API_KEY), seed chargé.
+[15:22] chef: DÉCISION : T46 close, suite dans T63 (Gin_Thomas, maintenant). +T66 Anoelle. État : 0 PR ouverte, démo en ligne, reste à valider connexion + assistant.
