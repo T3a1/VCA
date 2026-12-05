@@ -13,7 +13,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T10 | Parsers d'import : PDF, DOCX, MD, export Discord JSON, WhatsApp .txt -> texte normalisé | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T01
 - [x] T11 | Masquage auto (IBAN, téléphones, emails, mots de passe, secrets) + rapport des éléments masqués | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T10
 - [x] T12 | Pipeline d'ingestion : upload -> parse -> masque -> chunks + embeddings en base | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T08, T09, T11
-- [ ] T13 | Liste « accès à transmettre » (service, détenteur, jamais de mot de passe) + bouton transférer au nouveau bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T09
+- [~] T13 | Liste « accès à transmettre » (service, détenteur, jamais de mot de passe) + bouton transférer au nouveau bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T09
 - [x] T14 | Génération IA des fiches wiki (procédures, contacts, partenaires, décisions) depuis les chunks, avec sources | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: T08
 - [x] T15 | Pages wiki : liste par catégorie, fiche éditable, sources cliquables | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: T04, T14
 - [x] T16 | Assistant Q&A sourcé (RAG) : chat, réponse avec citations vers les documents | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: T08
