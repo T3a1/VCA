@@ -6,3 +6,5 @@ export { Modal } from "./Modal";
 export { Mascotte } from "./Mascotte";
 export { AppLayout, type LienNav } from "./AppLayout";
 export { Envoyer } from "./Envoyer";
+export { EtatVide } from "./EtatVide";
+export { Titre } from "./Titre";

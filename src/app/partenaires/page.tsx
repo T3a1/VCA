@@ -1,4 +1,4 @@
-import { Badge, Card, Envoyer, Input } from "@/components/ui";
+import { EtatVide, Badge, Card, Envoyer, Input } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { contexte } from "./acces";
 import { ajouterPartenaire, noterEchange } from "./actions";
@@ -41,7 +41,7 @@ export default async function PagePartenaires({ searchParams }: { searchParams: 
         <span className="surligne">Partenaires</span> — {asso.nom}
       </h1>
       {erreur && <p role="alert" className="font-semibold text-terracotta">Enregistrement impossible : vérifiez les champs et vos droits.</p>}
-      {partenaires.length === 0 && <Card>Aucun partenaire pour le moment.</Card>}
+      {partenaires.length === 0 && <EtatVide>Aucun partenaire pour le moment.</EtatVide>}
       {partenaires.map((p) => (
         <Card key={p.id} className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">

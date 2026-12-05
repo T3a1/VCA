@@ -1,4 +1,4 @@
-import { Badge, Card, Envoyer, Input } from "@/components/ui";
+import { EtatVide, Badge, Card, Envoyer, Input } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { publierContact } from "./actions";
 import { contexte, inactif } from "./commun";
@@ -21,7 +21,7 @@ export default async function PageAnciens({ searchParams }: { searchParams: Prom
         <span className="surligne">Anciens</span> — {asso.nom}
       </h1>
       {erreur && <p role="alert" className="font-semibold text-terracotta">Enregistrement impossible : vérifiez vos droits.</p>}
-      {membres.data.length === 0 && <Card>Aucun ancien enregistré.</Card>}
+      {membres.data.length === 0 && <EtatVide>Aucun ancien enregistré.</EtatVide>}
       {membres.data.map((m) => {
         const c = contacts.data.find((x) => x.user_id === m.user_id);
         const mail = c && /^[^\s@?&]+@[^\s@?&]+$/.test(c.contact);

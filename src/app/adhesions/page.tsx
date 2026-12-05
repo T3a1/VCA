@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Envoyer } from "@/components/ui";
+import { Badge, Button, Card, EtatVide, Envoyer } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { basculerPaiement, importer } from "./actions";
 import { contexte, inactif } from "./commun";
@@ -34,7 +34,7 @@ export default async function PageAdhesions({ searchParams }: { searchParams: Pr
           <Envoyer enCours="Import…">Importer</Envoyer>
         </form>
       </Card>
-      {data.length === 0 && <Card>Aucun adhérent.</Card>}
+      {data.length === 0 && <EtatVide>Aucun adhérent.</EtatVide>}
       {data.map((a) => (
         <Card key={a.id} className="flex flex-wrap items-center gap-3">
           <span className="font-semibold">{a.nom}</span>

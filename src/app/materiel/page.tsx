@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Envoyer, Input } from "@/components/ui";
+import { Badge, Button, Card, EtatVide, Envoyer, Input } from "@/components/ui";
 import { getContexte } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { ajouterMateriel, preter, rendre } from "./actions";
@@ -28,7 +28,7 @@ export default async function PageMateriel({ searchParams }: { searchParams: Pro
         <span className="surligne">Matériel</span> de l’espace
       </h1>
       {erreur && <p role="alert" className="font-semibold text-terracotta">Impossible : vérifiez le stock disponible, les champs et vos droits.</p>}
-      {inventaire.data.length === 0 && <Card>Aucun matériel déclaré.</Card>}
+      {inventaire.data.length === 0 && <EtatVide>Aucun matériel déclaré.</EtatVide>}
       {inventaire.data.map((m) => {
         const sorties = prets.filter((p) => p.materiel_id === m.id);
         const mien = m.asso_id === asso.id;
