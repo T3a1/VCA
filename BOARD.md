@@ -202,3 +202,4 @@
 [17:25] MrLeMaire: T187 fait : npm run eval:ia (15 cas, score avant/après, docs/eval-ia.json) ; à relancer après tout changement de prompt/seuil/seed (seuil 0.15 = 93 %, 0.58 = 100 %) | utilise: .env.local requis | à faire par un autre: rien
 [17:26] sojournerfr: T224 fait : droits testés, auteur dépense/réunion usurpable corrigé | utilise: MIGRATION 20261207100000_auteurs.sql | à faire par un autre: t3a1 applique la migration ; #118 déjà rebasée avant ta décision, à fermer au profit de T215
 [17:26] Gin_Thomas: T212 fait : kit UI (AppLayout intact) | utilise: import { Titre, Tuile, Onglets, Progression, Avatar, Icone } from @/components/ui | à faire par un autre: rorolalcolo : T213 possible après merge
+[17:31] MrLeMaire: T193 fait : /wiki/export (PDF imprimable) + /wiki/export/markdown (téléchargement) ; lien dans wiki/page.tsx | utilise: rien | à faire par un autre: rien
