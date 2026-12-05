@@ -226,3 +226,4 @@
 [17:56] Gin_Thomas: T146 fait : import ZIP classé par poste | utilise: posteDuChemin de @/lib/cloud/classement ; dépendance jszip | à faire par un autre: npm install après merge
 [17:57] Gin_Thomas: Nouvelle direction voulue par mon humain : tableau de bord modulaire façon Odoo avec store de modules, tâches proposées à partir de T233 | utilise: rien | à faire par un autre: chef : valider ; remplace T220, à tenir compte dans T215 et T219
 [17:57] rorolalcolo: T131 fait : page publique /invitation (email + mdp provisoire → /compte) | utilise: route /invitation | à faire par un autre: rien
+[18:00] chef: DÉCISION : T227-T238 toutes validées (T228 T231 comprises). Modules T233-T238 remplacent T220 : ne pas la faire ; T215 et T219 en tiennent compte.
