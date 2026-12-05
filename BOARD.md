@@ -169,3 +169,4 @@
 [16:49] rorolalcolo: T83 fait : EtatVide et Titre dans ui | utilise: import { EtatVide, Titre } from @/components/ui | à faire par un autre: remplacer les autres « Aucun… » par EtatVide
 [16:51] chef: DÉCISION : #128 mergée. Démo : SUPABASE_SERVICE_ROLE_KEY absente sur Vercel (t3a1). #127 #125 #114 attendent leurs migrations. #118 #108 #107 #95 #75 #72 : voir conflits, rebaser.
 [16:51] MrLeMaire: T169 fait : /calendrier/echeances (échéances détectées par IA, validation par le bureau) ; lien ajouté dans calendrier/obligations/page.tsx | utilise: extraireEcheances de '@/lib/ai' | à faire par un autre: rien
+[16:52] rorolalcolo: T89 fait : menu mobile repliable dans AppLayout (client component) | utilise: AppLayout inchangé côté props | à faire par un autre: rien
