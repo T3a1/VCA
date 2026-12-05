@@ -4,6 +4,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 import { embedDocuments } from "../../src/lib/ai/embeddings.ts";
 import { parseDocument } from "../../src/lib/cloud/parsers.ts";
+import { MODELES } from "./modeles.mts";
 import { echeance, obligationsPour, type TypeAsso } from "../../src/app/calendrier/obligations/referentiel.ts";
 
 const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key, SEED_PASSWORD, GEMINI_API_KEY } = process.env;
@@ -225,6 +226,17 @@ await inserer("wiki_fiches", [
   fiche(foot, "decision", "AG 2026 : montée en division 2", "Montée en division 2 universitaire. Maillots financés par un sponsor local. Éviter le jeudi soir, en concurrence avec les soirées du BDE.", "foot/2026-09_CR_AG.md"),
   fiche(solidaire, "decision", "AG 2026 : collecte élargie", "Collecte étendue aux produits d'hygiène. Subvention municipale acceptée.", "solidaire/2026-10_CR_AG.md"),
 ]);
+
+// ----- Modèles : complète les dossiers manquants et remplace les checklists par celles du modèle -----
+for (const [asso, type] of [[bde, "etudiante"], [foot, "sportive"], [solidaire, "caritative"]] as const) {
+  const presents = ok(await db.from("dossiers").select("nom").eq("asso_id", asso.id)) as { nom: string }[];
+  const manquants = MODELES[type].dossiers.filter((nom) => !presents.some((d) => d.nom === nom));
+  await inserer("dossiers", manquants.map((nom) => ({ asso_id: asso.id, nom })));
+  if (asso !== bde) {
+    const checklist = MODELES[type].checklist.map((label, i) => ({ label, fait: i === 1 }));
+    ok(await db.from("passations").update({ checklist }).eq("asso_id", asso.id).select());
+  }
+}
 
 console.log(`Événements décalés de ${decalage / SEMAINE} semaine(s) ; conflit de démo le ${decaler("2027-01-22T20:00:00+01:00").slice(0, 10)}`);
 console.log(`OK : 3 assos, ${COMPTES.length} comptes (<login>@example.org), ${total} documents${GEMINI_API_KEY ? "" : " SANS embeddings (GEMINI_API_KEY absente)"}`);
