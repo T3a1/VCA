@@ -23,7 +23,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T20 | (P2) Rappels J-7/J-1 par email (Resend) + Discord via cron Vercel | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T18
 - [x] T21 | (P2) Calendrier partagé de l'espace : vue mois, événements de toutes les assos | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T17
 - [x] T22 | Détection de conflits entre assos (même soir/lieu) : fonction checkConflicts + alerte + suggestion de date | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: T02, T05
-- [r] T23 | (P2) Obligations par type d'asso (AG, préfecture, assurance, comptes, subventions) : référentiel + échéances | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T21
+- [x] T23 | (P2) Obligations par type d'asso (AG, préfecture, assurance, comptes, subventions) : référentiel + échéances | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T21
 - [ ] T24 | (P2) Mode passation : checklist par poste (président, trésorier, secrétaire, respo event) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: T06
 - [ ] T25 | (P2) Entretien guidé IA avec le sortant -> fiche de poste + infos à transmettre | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: T24, T08
 - [ ] T26 | (P2) Clôturer la passation : rôles actuel/ancien basculés + accès transférés (via T13) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/passation | dep: T25, T13
