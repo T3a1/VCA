@@ -215,3 +215,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T212 | (proposée) P0 Kit UI : en-tête de page, tuile chiffre, onglets, barre de progression, avatar, icônes SVG | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T213 | (proposée) P0 Juice : survol et clic des boutons et cartes, apparition en cascade, modale animée, compteurs, prefers-reduced-motion | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T214 | (proposée) P0 Accueil tableau de bord : chiffres réels, prochaines échéances, activité récente, actions rapides par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T212
+- [ ] T215 | (proposée) P0 Navigation : icônes, rubriques repliables, page active, sélecteur d'asso, barre basse mobile (après T209) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: T212
