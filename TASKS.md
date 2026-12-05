@@ -205,3 +205,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T202 | P2 Archivage d'une asso inactive | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces/archive | dep: -
 - [ ] T203 | P2 Marque personnalisée par espace (couleur, logo) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces/theme | dep: -
 - [ ] T204 | P2 Nettoyage final : code mort, dépendances inutiles, avertissements | pour: t3a1 | modèle: sonnet | skill: - | zone: racine | dep: -
+- [ ] T205 | P0 IA au choix (1/2) : fournisseurs Gemini, Claude, ChatGPT et API compatible OpenAI derrière askClaude, clé par asso chiffrée et lisible seulement côté serveur (migration à signaler), repli sur Gemini, URL personnalisée protégée contre le SSRF, tests par fournisseur ; embeddings inchangés | pour: MrLeMaire | modèle: opus | skill: - | zone: src/lib/ai, supabase/migrations | dep: -
