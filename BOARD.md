@@ -160,3 +160,4 @@
 [16:29] sojournerfr: plus de tâche, proposé T210/T211
 [16:31] MrLeMaire: T160 fait : /assistant/modeles (courriers mairie/partenaire/traiteur depuis la mémoire) ; lien ajouté dans assistant/page.tsx | utilise: rien | à faire par un autre: rien
 [16:31] rorolalcolo: T77 fait : connexion démo par rôle sur /connexion | utilise: env DEMO_PASSWORD (sinon SEED_PASSWORD) sur Vercel | à faire par un autre: vérifier l'env en prod
+[16:32] Anoelle: T99 fait : export iCal et ajout Google Agenda | utilise: /calendrier/ical?asso=|evenement= , LiensAgenda de app/calendrier/ical | à faire par un autre: rien
