@@ -1,12 +1,7 @@
 import { AppLayout } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { Chat } from "./Chat";
-
-const LIENS = [
-  { href: "/espaces", label: "Espace" },
-  { href: "/wiki", label: "Wiki" },
-  { href: "/assistant", label: "Assistant" },
-];
+import { LIENS } from "../wiki/liens";
 
 export default async function Assistant() {
   await requireMember();

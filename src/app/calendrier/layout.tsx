@@ -1,11 +1,6 @@
 import { AppLayout } from "@/components/ui";
-
-const liens = [
-  { href: "/espaces", label: "Espaces" },
-  { href: "/evenements", label: "Événements" },
-  { href: "/calendrier", label: "Calendrier" },
-];
+import { LIENS } from "../wiki/liens";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <AppLayout liens={liens}>{children}</AppLayout>;
+  return <AppLayout liens={LIENS}>{children}</AppLayout>;
 }

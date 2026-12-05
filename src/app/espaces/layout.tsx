@@ -2,15 +2,7 @@ import { AppLayout, Button } from "@/components/ui";
 import { seDeconnecter } from "@/lib/auth/actions";
 import { getContexte } from "@/lib/espaces";
 import { choisirAsso } from "@/lib/espaces/actions";
-
-const LIENS = [
-  { href: "/espaces", label: "Espace" },
-  { href: "/cloud", label: "Cloud" },
-  { href: "/wiki", label: "Wiki" },
-  { href: "/assistant", label: "Assistant" },
-  { href: "/evenements", label: "Événements" },
-  { href: "/calendrier", label: "Calendrier" },
-];
+import { LIENS } from "../wiki/liens";
 
 export default async function EspacesLayout({ children }: { children: React.ReactNode }) {
   const { mesAssos, active } = await getContexte();
