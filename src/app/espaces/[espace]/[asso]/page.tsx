@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Badge, Card } from "@/components/ui";
+import { Badge } from "@/components/ui";
+import { getCurrentMember } from "@/lib/auth";
 import { getContexte } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
+import { Membres } from "../../Membres";
 import { PremiersPas } from "../../PremiersPas";
 import { TableauDeBord } from "../../TableauDeBord";
 
@@ -20,6 +22,7 @@ export default async function PageAsso({
   const asso = assos.find((a) => a.espace_id === espace?.id && a.slug === assoSlug);
   if (!espace || !asso) notFound();
 
+  const moi = await getCurrentMember(asso.id);
   const supabase = await createClient();
   const { data: membres, error } = await supabase
     .from("membres")
@@ -42,20 +45,16 @@ export default async function PageAsso({
       {demarrage && <PremiersPas />}
       <TableauDeBord assoId={asso.id} />
       <h2 className="mt-8 text-2xl">Membres</h2>
-      <Card className="mt-4">
-        {membres.length === 0 && <p>Aucun membre pour le moment.</p>}
-        <ul className="flex flex-col gap-2">
-          {membres.map((m) => (
-            <li key={m.id} className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold">
-                {(m.profiles as unknown as { nom: string } | null)?.nom}
-              </span>
-              <Badge ton={m.role === "bureau" ? "terracotta" : "sable"}>{m.role}</Badge>
-              {m.poste && <span className="text-sm">{m.poste.replaceAll("_", " ")}</span>}
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <Membres
+        assoId={asso.id}
+        gere={moi?.role === "bureau" || moi?.role === "admin_espace"}
+        membres={membres.map((m) => ({
+          id: m.id,
+          role: m.role,
+          poste: m.poste,
+          nom: (m.profiles as unknown as { nom: string } | null)?.nom ?? "",
+        }))}
+      />
     </>
   );
 }
