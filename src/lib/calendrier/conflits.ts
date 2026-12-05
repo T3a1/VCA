@@ -1,5 +1,18 @@
 // Logique pure : utilisable aussi côté client.
 
+// Calendrier universitaire indicatif (démo « Campus Lille ») : à adapter chaque année.
+export const PERIODES = [
+  { nom: "Vacances de Noël", du: "2026-12-19", au: "2027-01-03" },
+  { nom: "Partiels du 1er semestre", du: "2027-01-04", au: "2027-01-15" },
+  { nom: "Vacances d’hiver", du: "2027-02-20", au: "2027-02-28" },
+  { nom: "Vacances de printemps", du: "2027-04-17", au: "2027-05-02" },
+  { nom: "Partiels du 2nd semestre", du: "2027-05-10", au: "2027-05-21" },
+  { nom: "Vacances d’été", du: "2027-07-01", au: "2027-08-31" },
+];
+
+/** Période (partiels, vacances) contenant ce jour "AAAA-MM-JJ", sinon undefined. */
+export const periode = (jour: string) => PERIODES.find((p) => jour >= p.du && jour <= p.au);
+
 export type Event = {
   id: string;
   asso_id: string;
@@ -55,15 +68,15 @@ function decaler(d: Date, n: number) {
 }
 
 /**
- * Premier créneau libre après `debut` : même jour de semaine d'abord, sinon n'importe quel jour.
+ * Premier créneau libre après `debut`, hors partiels et vacances : même jour de semaine d'abord, sinon n'importe quel jour.
  * `events` doit couvrir les 8 semaines suivantes.
  */
 export function suggererDate(events: Event[], debut: Date, fin: Date, lieu?: string | null) {
-  const jours = [7, 14, 21, 28, ...Array.from({ length: 56 }, (_, i) => i + 1)];
+  const jours = [7, 14, 21, 28, 35, 42, 49, 56, ...Array.from({ length: 56 }, (_, i) => i + 1)];
   for (const n of jours) {
     const d = decaler(debut, n);
     const f = new Date(d.getTime() + (fin.getTime() - debut.getTime()));
-    if (!events.some((e) => motifConflit(e, d, f, lieu))) return { debut: d, fin: f };
+    if (!periode(soiree(d)) && !events.some((e) => motifConflit(e, d, f, lieu))) return { debut: d, fin: f };
   }
   return null;
 }

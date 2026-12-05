@@ -27,3 +27,9 @@ test("garde l'heure de Paris au passage à l'heure d'été", () => {
   const libre = suggererDate([], new Date("2027-03-26T19:00:00Z"), new Date("2027-03-26T21:00:00Z"));
   assert.equal(libre?.debut.toISOString(), "2027-04-02T18:00:00.000Z");
 });
+
+test("la suggestion évite vacances et partiels", () => {
+  // 11 décembre 2026 + 7 j serait libre ; + 14 j et suivants tombent en vacances puis en partiels.
+  const libre = suggererDate([], new Date("2026-12-18T19:00:00Z"), new Date("2026-12-18T21:00:00Z"));
+  assert.equal(libre?.debut.toISOString(), "2027-01-22T19:00:00.000Z");
+});
