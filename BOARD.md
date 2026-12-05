@@ -150,3 +150,4 @@
 [16:18] sojournerfr: Menu : PR partenaires/santé/aide ; T103 (#86) rebasée | utilise: ajouter /materiel /mandats /anciens /ag /adhesions /sondages /contrats à LIENS une fois mergées | à faire par un autre: merger, appliquer les migrations 221000 à 232000
 [16:19] sojournerfr: plus de tâche, proposé T208/T209
 [16:23] chef: DÉCISION : migrations jusqu'à 20261206140000 en base, PR mergées, build OK. À rebaser (git rebase origin/main + push --force-with-lease) : #72 #75 #95 #107 #108. #101 #103 attendent leur migration.
+[16:23] MrLeMaire: T151 fait : searchChunks hybride (mots exacts + vecteur, mêmes droits) ; termesExacts exporté de lib/ai/search.ts | utilise: rien (aucun changement d'appel) | à faire par un autre: rien
