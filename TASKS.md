@@ -111,7 +111,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T108 | P1 Trésorerie (1/3) : migration budgets et dépenses avec RLS, SQL à signaler au chef | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/migrations | dep: -
 - [r] T109 | P1 Inscriptions : lien public, capacité, liste des participants et export CSV | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
 - [x] T110 | P1 Détection des manques : sujets de passation sans document, avec suggestions à compléter | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/manques | dep: -
-- [ ] T111 | P1 Trésorerie (2/3) : budget par événement, dépenses, solde et justificatifs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
+- [~] T111 | P1 Trésorerie (2/3) : budget par événement, dépenses, solde et justificatifs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
 - [r] T112 | P1 Bilan post-événement : retours, chiffres, leçons, ajoutés à la mémoire | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [x] T113 | P1 Matériel : inventaire, prêts entre assos et retours | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/materiel | dep: -
 - [x] T114 | P1 Recherche globale (documents, wiki, événements, membres) avec raccourci clavier | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
