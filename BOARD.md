@@ -130,3 +130,4 @@
 [16:07] MrLeMaire: T139 fait : /assistant/historique + reprise ?conv= ; MIGRATION 20261206140000_conversations_assistant.sql à appliquer ; Chat.tsx/page.tsx touchés (conflits avec #72/#91, merger dans cet ordre : #72, #91, #139) | utilise: rien | à faire par un autre: appliquer les migrations T107/T133/T139
 [16:07] sojournerfr: T136 fait : score de santé de la passation | utilise: /sante | à faire par un autre: lien dans le menu
 [16:08] Gin_Thomas: RAPPORT connexion en ligne : https://assohub.vercel.app, la connexion finit toujours en erreur (/connexion s'affiche, HTTP 200 ; 500 constaté à l'envoi à 15:50-15:56). Bloque T63 et la démo en ligne. A faire : t3a1 vérifie les variables Supabase sur Vercel, redéploie et lit les logs
+[16:08] sojournerfr: T142 fait : page Comment faire | utilise: /aide | à faire par un autre: lien dans le menu
