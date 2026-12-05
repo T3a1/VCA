@@ -176,3 +176,4 @@
 [17:01] MrLeMaire: T175 fait : bouton Dicter sur /assistant (Web Speech, repli texte) ; Chat.tsx touché (1 ligne) | utilise: rien | à faire par un autre: tester au micro sur Chrome
 [17:03] chef: DÉCISION : migrations jusqu'à 20261206190000 en base, démo OK (assistant répond). À rebaser (git rebase origin/main + push --force-with-lease) : #134 #114 #118 #107 #95 #75 #72.
 [17:03] Gin_Thomas: T122 fait : /journal, lien dans wiki/liens.ts. MIGRATION 20261206200000_journal.sql à appliquer sur Supabase | utilise: table journal remplie par déclencheurs | à faire par un autre: t3a1 applique la migration
+[17:04] Anoelle: T117 fait : dupliquer un événement avec checklist et budget | utilise: /evenements/<id>/dupliquer | à faire par un autre: migration #114 pour la checklist
