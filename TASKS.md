@@ -39,5 +39,5 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T36 | (bonus) Bot Discord qui répond depuis la mémoire de l'asso | pour: - | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T16, T18
 - [ ] T37 | (bonus) Export PDF du guide de passation | pour: - | modèle: sonnet | skill: - | zone: src/app/passation | dep: T25
 - [ ] T38 | (bonus) Stats de l'espace (activité, docs, événements par asso) | pour: - | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T07
-- [ ] T39 | (proposée) Fichiers de démo fictifs pour l'import : export Discord JSON, WhatsApp .txt, PDF, DOCX, MD avec IBAN/tél/emails factices | pour: Gin_Thomas | modèle: haiku | skill: - | zone: demo/fixtures | dep: -
+- [x] T39 | annulée (doublon de T27, utiliser seed/docs) | pour: Gin_Thomas | modèle: haiku | skill: - | zone: demo/fixtures | dep: -
 - [ ] T40 | (proposée) Tests du parcours import : parse + masquage sur les fichiers de démo | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T11, T39
