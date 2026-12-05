@@ -126,7 +126,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T123 | P1 Réunions (1/2) : migration et ordre du jour avec RLS, SQL à signaler au chef | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/reunions | dep: -
 - [x] T124 | P1 Annuaire des anciens avec « contacter le sortant » | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/anciens | dep: -
 - [ ] T125 | P1 Accessibilité : contrastes, focus, libellés et score Lighthouse mesuré | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
-- [~] T126 | P1 Admin d'espace : indicateurs, assos à risque et export | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
+- [x] T126 | P1 Admin d'espace : indicateurs, assos à risque et export | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [x] T127 | P1 Détection des contradictions entre documents (montants, contacts, dates) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/coherence | dep: -
 - [r] T128 | P1 Versions de documents : remplacer un fichier en gardant l'historique | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [x] T129 | P1 Réunions (2/2) : compte rendu structuré par IA depuis des notes, décisions et actions | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/reunions | dep: -
