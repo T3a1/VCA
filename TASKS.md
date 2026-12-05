@@ -150,7 +150,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T147 | P1 Visuel d'affiche généré dans la DA, téléchargeable | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements/affiche | dep: -
 - [x] T148 | P1 Tests d'utilisabilité avec 3 personnes externes et corrections prioritaires | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/recette | dep: -
 - [~] T149 | P1 Notifications visuelles et confirmations homogènes | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
-- [ ] T150 | P1 Demandes des assos vers l'admin d'espace (salle, subvention) avec suivi | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/demandes | dep: -
+- [~] T150 | P1 Demandes des assos vers l'admin d'espace (salle, subvention) avec suivi | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/demandes | dep: -
 - [x] T151 | P1 Recherche hybride mot-clé et vecteur pour noms propres et montants | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T152 | P1 Import d'un export Slack et de mails .eml | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [x] T153 | P1 Page publique d'un événement avec image de partage | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/agenda | dep: -
