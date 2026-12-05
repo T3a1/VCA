@@ -56,6 +56,9 @@ export default async function Connexion({ searchParams }: { searchParams: Promis
       <Link href="/connexion/oubli" className="font-semibold underline">
         Mot de passe oublié ?
       </Link>
+      <Link href="/invitation" className="font-semibold underline">
+        J’ai reçu une invitation
+      </Link>
     </main>
   );
 }

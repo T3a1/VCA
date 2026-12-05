@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 const MESSAGES: Record<string, { texte: string; erreur?: boolean }> = {
   nom: { texte: "Nom enregistré." },
   "mot-de-passe": { texte: "Mot de passe changé." },
+  invitation: { texte: "Bienvenue ! Remplace ton mot de passe provisoire par le tien." },
   recuperation: { texte: "Choisis ton nouveau mot de passe." },
   "nom-vide": { texte: "Le nom ne peut pas être vide.", erreur: true },
   court: { texte: "Le nouveau mot de passe doit faire au moins 8 caractères.", erreur: true },
