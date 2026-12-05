@@ -136,7 +136,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T133 | P1 Retour utile/inutile sur les réponses et liste des questions sans réponse | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T134 | P1 Étiquettes et filtres par année, poste et type | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [ ] T135 | P1 Tâches de bureau : actions assignées, statut et vue « mes tâches » | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/taches | dep: -
-- [ ] T136 | P1 Score de santé de la passation par asso avec points à traiter | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/sante | dep: -
+- [~] T136 | P1 Score de santé de la passation par asso avec points à traiter | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/sante | dep: -
 - [ ] T137 | P1 Métadonnées, image de partage, favicon et manifeste installable | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app (métadonnées) | dep: -
 - [ ] T138 | P1 Suivi des erreurs : journal serveur et page d'erreur avec référence | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/erreurs | dep: -
 - [~] T139 | P1 Historique des conversations par membre, reprise et suppression | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
