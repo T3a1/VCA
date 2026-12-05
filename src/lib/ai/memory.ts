@@ -1,4 +1,5 @@
 import { askClaude } from "./claude";
+import { streamTexte } from "./stream";
 import { searchChunks, type LecteurRole } from "./search";
 
 export type MemorySource = { documentId: string; title: string; excerpt: string };
@@ -59,4 +60,53 @@ export async function askMemory(
   }));
 
   return { answer, sources };
+}
+
+export type FluxMemoire = { type: "delta"; texte: string } | { type: "fin"; sources: MemorySource[] };
+
+/** Même contrat qu'askMemory, mais la réponse arrive en morceaux ; la fin du flux porte les sources citées. */
+export async function* askMemoryStream(
+  assoId: string,
+  question: string,
+  role: LecteurRole,
+  historique: EchangePrecedent[] = [],
+  signal?: AbortSignal,
+): AsyncGenerator<FluxMemoire> {
+  const recents = historique.slice(-3);
+  const requete = recents.length ? `${recents[recents.length - 1].question}\n${question}` : question;
+  const chunks = (await searchChunks(assoId, requete, role, NB_CHUNKS)).filter((c) => c.similarity >= SEUIL);
+  if (chunks.length === 0) {
+    yield { type: "delta", texte: "Je n'ai rien trouvé dans les documents de l'asso à ce sujet." };
+    yield { type: "fin", sources: [] };
+    return;
+  }
+  const conversation = recents.length
+    ? `Conversation précédente (pour comprendre la question, les faits viennent des extraits) :\n${recents
+        .map((e) => `Q : ${e.question}\nR : ${e.answer.slice(0, 500)}`)
+        .join("\n")}\n\n`
+    : "";
+  const extraits = chunks.map((c, i) => `[${i + 1}] (${c.titre})\n${c.contenu}`).join("\n\n");
+  let answer = "";
+  for await (const texte of streamTexte({
+    system: SYSTEM,
+    maxTokens: 700,
+    signal,
+    messages: [{ role: "user", content: `${conversation}Question : ${question}\n\nExtraits :\n\n${extraits}` }],
+  })) {
+    answer += texte;
+    yield { type: "delta", texte };
+  }
+  const cites = new Set(
+    [...answer.matchAll(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g)].flatMap((m) => m[1].split(/[,;]/).map((n) => Number(n) - 1)),
+  );
+  yield {
+    type: "fin",
+    sources: chunks
+      .filter((_, i) => cites.has(i))
+      .map((c) => ({
+        documentId: c.document_id,
+        title: c.titre,
+        excerpt: c.contenu.length > 220 ? `${c.contenu.slice(0, 220)}…` : c.contenu,
+      })),
+  };
 }

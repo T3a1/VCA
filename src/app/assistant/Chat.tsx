@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useRef, useState } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
-import type { MemoryAnswer } from "@/lib/ai";
-import { poserQuestion } from "./actions";
+import type { MemorySource } from "@/lib/ai";
 
 const SUGGESTIONS = [
   "Quel budget a été validé pour le gala ?",
@@ -13,28 +12,57 @@ const SUGGESTIONS = [
   "Quels sont les contacts clés à connaître ?",
 ];
 
-type Echange = { question: string; reponse?: MemoryAnswer; erreur?: string };
+type Echange = { question: string; reponse?: { answer: string; sources: MemorySource[] }; erreur?: string };
 
 export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
   const [echanges, setEchanges] = useState<Echange[]>([]);
   const [question, setQuestion] = useState(questionInitiale);
-  const [attente, demarrer] = useTransition();
+  const [attente, setAttente] = useState(false);
+  const arret = useRef<AbortController | null>(null);
 
-  function envoyer(e: React.FormEvent | null, texte?: string) {
+  const maj = (fn: (e: Echange) => Echange) =>
+    setEchanges((prev) => prev.map((x, i) => (i === prev.length - 1 ? fn(x) : x)));
+
+  async function envoyer(e: React.FormEvent | null, texte?: string) {
     e?.preventDefault();
     const q = (texte ?? question).trim();
     if (!q || attente) return;
+    const historique = echanges.flatMap((x) => (x.reponse ? [{ question: x.question, answer: x.reponse.answer }] : []));
     setQuestion("");
-    demarrer(async () => {
-      const res = await poserQuestion(
-        q,
-        echanges.flatMap((x) => (x.reponse ? [{ question: x.question, answer: x.reponse.answer }] : [])),
-      );
-      setEchanges((prev) => [
-        ...prev,
-        "error" in res ? { question: q, erreur: res.error } : { question: q, reponse: res },
-      ]);
-    });
+    setEchanges((prev) => [...prev, { question: q, reponse: { answer: "", sources: [] } }]);
+    setAttente(true);
+    const controleur = new AbortController();
+    arret.current = controleur;
+    try {
+      const res = await fetch("/api/assistant", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q, historique }),
+        signal: controleur.signal,
+      });
+      if (!res.ok || !res.body) throw new Error("indisponible");
+      const lecteur = res.body.getReader();
+      const decodeur = new TextDecoder();
+      let reste = "";
+      for (;;) {
+        const { done, value } = await lecteur.read();
+        if (done) break;
+        reste += decodeur.decode(value, { stream: true });
+        const lignes = reste.split("\n");
+        reste = lignes.pop() ?? "";
+        for (const ligne of lignes.filter(Boolean)) {
+          const m = JSON.parse(ligne) as { t: string; v?: string; sources?: MemorySource[] };
+          if (m.t === "delta") maj((x) => ({ ...x, reponse: { answer: (x.reponse?.answer ?? "") + m.v, sources: [] } }));
+          else if (m.t === "fin") maj((x) => ({ ...x, reponse: { answer: x.reponse?.answer ?? "", sources: m.sources ?? [] } }));
+          else if (m.t === "erreur") maj((x) => ({ question: x.question, erreur: m.v }));
+        }
+      }
+    } catch {
+      if (!controleur.signal.aborted) maj((x) => ({ question: x.question, erreur: "L'assistant est indisponible, réessaie dans un instant." }));
+    } finally {
+      setAttente(false);
+      arret.current = null;
+    }
   }
 
   return (
@@ -59,7 +87,9 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
               <p role="alert" className="text-terracotta">{x.erreur}</p>
             ) : (
               <>
-                <p className="whitespace-pre-wrap">{x.reponse?.answer}</p>
+                <p className="whitespace-pre-wrap">
+                  {x.reponse?.answer || (attente && i === echanges.length - 1 ? "L'assistant cherche dans les documents…" : "")}
+                </p>
                 {!!x.reponse?.sources.length && (
                   <ul className="mt-4 flex flex-col gap-2 border-t border-brun/20 pt-3">
                     {x.reponse.sources.map((s) => (
@@ -77,7 +107,6 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
           </Card>
         </div>
       ))}
-      {attente && <p className="text-brun/70">L'assistant cherche dans les documents…</p>}
       <form onSubmit={(e) => envoyer(e)} className="flex items-end gap-2">
         <div className="flex-1">
           <Input
@@ -89,7 +118,13 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
             maxLength={1000}
           />
         </div>
-        <Button disabled={attente || !question.trim()}>Demander</Button>
+        {attente ? (
+          <Button type="button" variant="secondaire" onClick={() => arret.current?.abort()}>
+            Arrêter
+          </Button>
+        ) : (
+          <Button disabled={!question.trim()}>Demander</Button>
+        )}
         {echanges.length > 0 && (
           <Button type="button" variant="secondaire" disabled={attente} onClick={() => setEchanges([])}>
             Nouvelle conversation

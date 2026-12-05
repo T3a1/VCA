@@ -5,5 +5,5 @@ export { searchChunks } from "./search";
 export type { MatchedChunk, LecteurRole } from "./search";
 export { genererWiki, genererFiches } from "./wiki";
 export type { WikiCategorie, WikiFicheGeneree } from "./wiki";
-export { askMemory } from "./memory";
-export type { EchangePrecedent, MemoryAnswer, MemorySource } from "./memory";
+export { askMemory, askMemoryStream } from "./memory";
+export type { EchangePrecedent, FluxMemoire, MemoryAnswer, MemorySource } from "./memory";
