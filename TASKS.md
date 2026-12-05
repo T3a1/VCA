@@ -193,7 +193,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T190 | P2 Assurances et contrats : échéances et alertes de renouvellement | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/contrats | dep: -
 - [ ] T191 | P2 Modèle économique et feuille de route après hackathon | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [ ] T192 | P2 API publique en lecture des événements de l'espace | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/api/public | dep: -
-- [~] T193 | P2 Export du wiki complet en Markdown et PDF | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki/export | dep: -
+- [r] T193 | P2 Export du wiki complet en Markdown et PDF | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki/export | dep: -
 - [ ] T194 | P2 Tests de bout en bout du Cloud et de la trésorerie | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: tests/cloud | dep: -
 - [ ] T195 | P2 Préférences de notification par membre | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/notifications | dep: -
 - [x] T196 | P2 Calendrier universitaire (partiels, vacances) pris en compte dans les suggestions | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: -
