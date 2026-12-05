@@ -176,3 +176,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T173 | P2 Page « Fonctionnalités » détaillée avec captures | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public)/fonctionnalites | dep: -
 - [ ] T174 | P2 Double authentification optionnelle pour le bureau | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/auth/mfa | dep: -
 - [ ] T175 | P2 Assistant dicté : question à la voix via le navigateur, avec repli texte | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
+- [ ] T176 | P2 Détection des doublons à l'import par empreinte | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
