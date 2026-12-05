@@ -28,9 +28,10 @@ export default async function Wiki({ searchParams }: { searchParams: Promise<{ e
     <Cadre>
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-4xl">Wiki</h1>
-        {membre.role === "bureau" && (
-          <GenererWiki />
-        )}
+        <div className="flex items-center gap-4">
+          <Link href="/wiki/decisions" className="font-semibold underline">Frise des décisions</Link>
+          {membre.role === "bureau" && <GenererWiki />}
+        </div>
       </div>
       <form action="/wiki" className="mb-6 flex max-w-xl items-end gap-2">
         <div className="flex-1">
