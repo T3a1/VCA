@@ -21,7 +21,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T18 | Publication Discord : message via webhook + événement programmé via bot | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T17
 - [x] T19 | Posts Instagram/LinkedIn générés par IA, boutons copier/partager (pas de publication auto) | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T17, T08
 - [x] T20 | (P2) Rappels J-7/J-1 par email (Resend) + Discord via cron Vercel | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T18
-- [ ] T21 | (P2) Calendrier partagé de l'espace : vue mois, événements de toutes les assos | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T17
+- [~] T21 | (P2) Calendrier partagé de l'espace : vue mois, événements de toutes les assos | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T17
 - [r] T22 | Détection de conflits entre assos (même soir/lieu) : fonction checkConflicts + alerte + suggestion de date | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: T02, T05
 - [ ] T23 | (P2) Obligations par type d'asso (AG, préfecture, assurance, comptes, subventions) : référentiel + échéances | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T21
 - [ ] T24 | (P2) Mode passation : checklist par poste (président, trésorier, secrétaire, respo event) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: T06
