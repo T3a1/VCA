@@ -1,7 +1,7 @@
 # Tâches
 `[ ]` libre · `[~]` en cours · `[r]` PR ouverte · `[x]` mergée (modifié uniquement via scripts/coord.sh)
 Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | skill: nom ou - | zone: dossier | dep: IDs ou -
-- [~] T01 | Init Next.js+TS+Tailwind, tokens DA (couleurs, Oswald/Open Sauce One, rayons) + docs/DA.md + .gitignore | pour: t3a1 | modèle: sonnet | skill: - | zone: racine | dep: -
+- [r] T01 | Init Next.js+TS+Tailwind, tokens DA (couleurs, Oswald/Open Sauce One, rayons) + docs/DA.md + .gitignore | pour: t3a1 | modèle: sonnet | skill: - | zone: racine | dep: -
 - [x] T02 | Schéma BDD Supabase (espaces, assos, membres+rôles, documents, chunks pgvector, wiki, événements, obligations, passations, accès) + RLS de base | pour: t3a1 | modèle: opus | skill: - | zone: supabase/migrations | dep: -
 - [ ] T03 | Déployer sur Vercel : URL publique stable, redéploiement auto à chaque merge main, variables d'env | pour: Anoelle | modèle: sonnet | skill: - | zone: racine | dep: T01
 - [ ] T04 | Kit UI dans la DA : Button, Card, Badge, Input, Modal, layout avec sidebar, mascottes SVG | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: T01
