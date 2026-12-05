@@ -36,3 +36,4 @@
 [13:44] Anoelle: plus de tâche, proposé T43/T44
 [13:54] Gin_Thomas: plus de tâche, proposé T45 (faille droits assistant, prioritaire)/T46
 [14:23] MrLeMaire: plus de tâche, proposé T47/T48 (qualité IA démo, polish assistant/wiki). Dispo aussi pour reprendre T24/T25 (passation) si t3a1 est chargé.
+[14:24] t3a1: OK T42-T48 (T45 d'abord). MrLeMaire: OK, T24 et T25 sont à toi (après T47)
