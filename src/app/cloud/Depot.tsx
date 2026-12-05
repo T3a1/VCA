@@ -160,7 +160,7 @@ export function Depot({
 
       <label className="flex cursor-pointer flex-col items-center gap-1 rounded-bouton border-2 border-dashed border-brun p-4 text-center focus-within:outline-2 focus-within:outline-moutarde hover:bg-sable">
         <span className="font-semibold">Glissez des fichiers n’importe où, ou cliquez pour les choisir</span>
-        <span className="text-sm">PDF, DOCX, MD, TXT, export Discord JSON · 4 Mo par fichier · ou un ZIP de votre drive (50 Mo)</span>
+        <span className="text-sm">PDF, DOCX, MD, TXT, mails .eml, Discord · 4 Mo par fichier · ou un ZIP de votre drive ou de Slack (50 Mo)</span>
         <input
           type="file"
           multiple

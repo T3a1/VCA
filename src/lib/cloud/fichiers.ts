@@ -5,6 +5,7 @@ export const SOURCES: Record<string, "pdf" | "docx" | "md" | "txt" | "discord"> 
   md: "md",
   txt: "txt",
   json: "discord",
+  eml: "txt",
 };
 
 export const TAILLE_MAX = 4 * 1024 * 1024; // limite de corps de requête Vercel

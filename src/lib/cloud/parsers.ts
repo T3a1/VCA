@@ -1,5 +1,6 @@
 import mammoth from 'mammoth';
 import { extractText, getDocumentProxy } from 'unpdf';
+import { lireMail, messagesSlack, type Message } from './messagerie.ts';
 
 /** Valeurs de l'enum SQL `source_type` produites par l'import. */
 export type SourceType = 'pdf' | 'docx' | 'md' | 'txt' | 'discord' | 'whatsapp';
@@ -10,8 +11,6 @@ export type ParsedDocument = {
   /** Date du dernier message (exports de discussion), format AAAA-MM-JJ. */
   dateDoc: string | null;
 };
-
-type Message = { date: string; heure: string; auteur: string; contenu: string };
 
 /** Problème venant du fichier lui-même : le message est destiné à l'utilisateur. */
 export class ErreurFichier extends Error {}
@@ -63,8 +62,17 @@ async function lire(fileName: string, data: Uint8Array): Promise<ParsedDocument>
     case 'md':
     case 'markdown':
       return plain('md', decode(data));
-    case 'json':
-      return conversation('discord', parseDiscord(decode(data)));
+    case 'json': {
+      const json = decode(data);
+      // Slack : un tableau de messages ; Discord : un objet { messages }.
+      return json.replace(/^\uFEFF/, '').trimStart().startsWith('[')
+        ? conversation('txt', parseSlack(json))
+        : conversation('discord', parseDiscord(json));
+    }
+    case 'eml': {
+      const { texte, date } = lireMail(data);
+      return { ...plain('txt', texte), dateDoc: date };
+    }
     case 'txt': {
       const texte = decode(data);
       const messages = parseWhatsApp(texte);
@@ -103,6 +111,16 @@ function conversation(source: SourceType, messages: Message[]): ParsedDocument {
   const texte = messages.map((m) => `[${m.date} ${m.heure}] ${m.auteur}: ${m.contenu}`).join('\n');
   const dates = messages.map((m) => m.date).sort();
   return { source, texte: normalize(texte), dateDoc: dates.at(-1) ?? null };
+}
+
+function parseSlack(json: string): Message[] {
+  let liste: unknown;
+  try {
+    liste = JSON.parse(json.replace(/^\uFEFF/, ''));
+  } catch {
+    throw new ErreurFichier('Export Slack illisible : JSON invalide');
+  }
+  return messagesSlack(Array.isArray(liste) ? liste : []);
 }
 
 type DiscordMessage = {
