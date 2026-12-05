@@ -41,7 +41,7 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
         maj(id, { etat: "ok", documentId: resultat.documentId, message: `${resultat.masques} élément(s) masqué(s)` });
         router.refresh();
       } else {
-        maj(id, { etat: "echec", message: resultat.erreur, reprise: true });
+        maj(id, { etat: "echec", message: resultat.erreur, reprise: !resultat.definitif });
       }
     } catch {
       maj(id, { etat: "echec", message: "Connexion interrompue.", reprise: true });

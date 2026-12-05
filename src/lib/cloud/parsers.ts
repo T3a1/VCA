@@ -13,7 +13,40 @@ export type ParsedDocument = {
 
 type Message = { date: string; heure: string; auteur: string; contenu: string };
 
+/** Problème venant du fichier lui-même : le message est destiné à l'utilisateur. */
+export class ErreurFichier extends Error {}
+
+/** Au-delà, l'indexation épuiserait le quota d'embeddings. */
+export const TEXTE_MAX = 500_000;
+
 export async function parseDocument(fileName: string, data: Uint8Array): Promise<ParsedDocument> {
+  if (data.length === 0) throw new ErreurFichier('Ce fichier est vide.');
+
+  let parsed: ParsedDocument;
+  try {
+    parsed = await lire(fileName, data);
+  } catch (cause) {
+    if (cause instanceof ErreurFichier) throw cause;
+    if (cause instanceof Error && cause.name === 'PasswordException') {
+      throw new ErreurFichier('PDF protégé par un mot de passe : retirez la protection puis redéposez-le.');
+    }
+    throw new ErreurFichier('Fichier corrompu ou illisible : ouvrez-le, enregistrez-le à nouveau puis redéposez-le.', { cause });
+  }
+
+  if (!parsed.texte) {
+    throw new ErreurFichier(
+      parsed.source === 'pdf'
+        ? 'Aucun texte dans ce PDF (document scanné ?) : déposez une version avec reconnaissance de texte (OCR).'
+        : 'Aucun texte à importer dans ce fichier.',
+    );
+  }
+  if (parsed.texte.length > TEXTE_MAX) {
+    throw new ErreurFichier('Document trop long : découpez-le en plusieurs fichiers.');
+  }
+  return parsed;
+}
+
+async function lire(fileName: string, data: Uint8Array): Promise<ParsedDocument> {
   const extension = fileName.split('.').pop()?.toLowerCase();
 
   switch (extension) {
@@ -38,12 +71,18 @@ export async function parseDocument(fileName: string, data: Uint8Array): Promise
       return messages.length > 0 ? conversation('whatsapp', messages) : plain('txt', texte);
     }
     default:
-      throw new Error(`Format non pris en charge : ${fileName}`);
+      throw new ErreurFichier(`Format non pris en charge : ${fileName}`);
   }
 }
 
 function decode(data: Uint8Array): string {
-  return new TextDecoder('utf-8').decode(data);
+  // Un octet nul trahit un binaire renommé en .txt, .md ou .json.
+  if (data.includes(0)) throw new ErreurFichier("Ce fichier n'est pas un fichier texte (contenu binaire).");
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(data);
+  } catch {
+    return new TextDecoder('windows-1252').decode(data); // anciens exports Windows
+  }
 }
 
 function normalize(texte: string): string {
@@ -78,10 +117,10 @@ function parseDiscord(json: string): Message[] {
   try {
     messages = JSON.parse(json.replace(/^﻿/, ''))?.messages;
   } catch {
-    throw new Error('Export Discord illisible : JSON invalide');
+    throw new ErreurFichier('Export Discord illisible : JSON invalide');
   }
   if (!Array.isArray(messages)) {
-    throw new Error('Export Discord illisible : liste « messages » absente');
+    throw new ErreurFichier('Export Discord illisible : liste « messages » absente');
   }
 
   return (messages as DiscordMessage[])

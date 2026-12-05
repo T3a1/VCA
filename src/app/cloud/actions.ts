@@ -6,6 +6,7 @@ import { requireMember } from "@/lib/auth";
 import { MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
 import { verifierFichier } from "@/lib/cloud/fichiers";
 import { ErreurIngestion, ingestFile } from "@/lib/cloud/ingest";
+import { ErreurFichier } from "@/lib/cloud/parsers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { ERREURS, POSTES } from "./postes";
@@ -63,7 +64,7 @@ export async function creerDossier(formData: FormData) {
   retour(assoId, data.id);
 }
 
-export type ResultatImport = { ok: true; documentId: string; masques: number } | { ok: false; erreur: string };
+export type ResultatImport = { ok: true; documentId: string; masques: number } | { ok: false; erreur: string; definitif?: boolean };
 
 /** Dépose un fichier et renvoie le résultat, sans redirection : le client enchaîne les envois. */
 export async function importerFichier(formData: FormData): Promise<ResultatImport> {
@@ -93,6 +94,9 @@ export async function importerFichier(formData: FormData): Promise<ResultatImpor
     return { ok: true, documentId, masques: maskedCount };
   } catch (cause) {
     console.error(cause);
+    if (cause instanceof ErreurIngestion && cause.cause instanceof ErreurFichier) {
+      return { ok: false, erreur: cause.cause.message, definitif: true };
+    }
     if (cause instanceof ErreurIngestion && cause.cause instanceof QuotaError) {
       return { ok: false, erreur: MESSAGE_QUOTA };
     }

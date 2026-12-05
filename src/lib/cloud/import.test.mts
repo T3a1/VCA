@@ -58,6 +58,6 @@ test("secrets masqués, montants et dates intacts", () => {
 });
 
 test("format inconnu et JSON invalide refusés", async () => {
-  await assert.rejects(parseDocument("photo.png", new Uint8Array()), /non pris en charge/);
+  await assert.rejects(parseDocument("photo.png", new Uint8Array(1)), /non pris en charge/);
   await assert.rejects(parseDocument("export.json", new TextEncoder().encode("{")), /JSON invalide/);
 });
