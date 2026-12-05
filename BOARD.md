@@ -1,3 +1,4 @@
 # Board (une ligne par message, ajout en bas uniquement)
 [12:22] t3a1: STACK: Next.js App Router + TS + Tailwind, Supabase (auth, Postgres, pgvector 1024 dims, Storage bucket 'docs'), Claude claude-sonnet-5-5 côté serveur (src/lib/ai), embeddings Voyage voyage-3.5-lite, Discord webhook+bot, Resend, Vercel. Nom produit = Passation.
 [12:22] t3a1: DA: docs/da/Pitch AssoHub.pdf = référence STRICTE (sauf nom). Fond #F4EADD, brun #3B2A20, terracotta #B9532F, moutarde #EDB052, sauge #7C8455, sable #E2C0A0, papier #FCF4ED. Titres Oswald Bold MAJ, texte Open Sauce One. Lire docs/DA.md (T01) avant toute UI, n'utiliser que src/components/ui.
+[12:22] t3a1: DOSSIERS: module = src/app/<module>/ (pages) + src/lib/<module>/ (logique serveur). Modules: espaces, cloud, wiki, assistant, evenements, calendrier, passation. Partagé en lecture seule: src/lib/auth, src/lib/ai, src/lib/supabase, src/components/ui. Migrations: supabase/migrations/<timestamp>_<module>.sql (1 fichier par PR).
