@@ -33,7 +33,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T30 | README complet (pitch 3 lignes, lancer en local, lien démo, équipe) + pitch oral chronométré et 10 questions/réponses jury (docs/pitch) | pour: rorolalcolo | modèle: haiku | skill: - | zone: README.md, docs/pitch | dep: -
 - [x] T31 | Slides de pitch « Passation » refaites dans la DA, lien public | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: T29
 - [x] T32 | Landing publique Passation (accroche, modules, CTA connexion démo) | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public) | dep: T04
-- [~] T33 | Parcours de démo complet (docs/demo.md) en ligne, sinon en local : corriger ou signaler chaque bug sur le board | pour: sojournerfr | modèle: sonnet | skill: - | zone: - | dep: -
+- [r] T33 | Parcours de démo complet (docs/demo.md) en ligne, sinon en local : corriger ou signaler chaque bug sur le board | pour: sojournerfr | modèle: sonnet | skill: - | zone: - | dep: -
 - [ ] T34 | Vidéo de démo de secours (lien non répertorié), en local si pas encore en ligne, + lien public de la présentation | pour: rorolalcolo | modèle: haiku | skill: - | zone: - | dep: -
 - [ ] T35 | Polish DA + responsive mobile de toutes les pages (landing, espaces, cloud, wiki, assistant, événements, calendrier) | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui, src/app/(public) | dep: -
 - [x] T36 | (bonus) Bot Discord qui répond depuis la mémoire de l'asso | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T16, T18
