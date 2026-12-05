@@ -124,7 +124,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T121 | P1 Frise des décisions de l'asso extraite des comptes rendus, avec sources | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki/decisions | dep: -
 - [ ] T122 | P1 Journal d'activité (qui a déposé, supprimé, transféré) avec RLS | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/journal | dep: -
 - [ ] T123 | P1 Réunions (1/2) : migration et ordre du jour avec RLS, SQL à signaler au chef | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/reunions | dep: -
-- [ ] T124 | P1 Annuaire des anciens avec « contacter le sortant » | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/anciens | dep: -
+- [~] T124 | P1 Annuaire des anciens avec « contacter le sortant » | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/anciens | dep: -
 - [ ] T125 | P1 Accessibilité : contrastes, focus, libellés et score Lighthouse mesuré | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T126 | P1 Admin d'espace : indicateurs, assos à risque et export | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [r] T127 | P1 Détection des contradictions entre documents (montants, contacts, dates) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/coherence | dep: -
