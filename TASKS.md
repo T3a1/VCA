@@ -17,7 +17,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T14 | Génération IA des fiches wiki (procédures, contacts, partenaires, décisions) depuis les chunks, avec sources | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: T08
 - [~] T15 | Pages wiki : liste par catégorie, fiche éditable, sources cliquables | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: T04, T14
 - [r] T16 | Assistant Q&A sourcé (RAG) : chat, réponse avec citations vers les documents | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: T08
-- [~] T17 | Événements : formulaire de création, liste, page événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T04, T05
+- [r] T17 | Événements : formulaire de création, liste, page événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T04, T05
 - [ ] T18 | Publication Discord : message via webhook + événement programmé via bot | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T17
 - [ ] T19 | Posts Instagram/LinkedIn générés par IA, boutons copier/partager (pas de publication auto) | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T17, T08
 - [ ] T20 | (P2) Rappels J-7/J-1 par email (Resend) + Discord via cron Vercel | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T18
