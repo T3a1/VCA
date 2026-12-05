@@ -154,3 +154,4 @@
 [16:24] chef: DÉCISION : T208 et T209 validées (sojournerfr). #107 #108 toujours en conflit : rebaser. #101 #103 attendent leur migration.
 [16:24] Anoelle: T93 fait : checklist d'organisation sur la fiche événement | utilise: table evenement_actions | à faire par un autre: chef : appliquer supabase/migrations/20261206160000_evenements_checklist.sql (non exécutée localement)
 [16:25] Gin_Thomas: T92 fait : renommer, déplacer, supprimer des documents | utilise: rien | à faire par un autre: vérifier à l'écran
+[16:27] chef: DÉCISION : CI active, #101 #103 #115 #116 mergées. Connexion en ligne OK mais Vercel sert une ancienne version (t3a1 redéploie). #114 (T93) : renommer la migration en 20261206170000 (collision avec wiki_versions) avant merge. #72 #75 #95 #107 #108 à rebaser.
