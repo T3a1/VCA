@@ -189,3 +189,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T186 | P2 Statistiques d'usage anonymes pour le pitch | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces/stats | dep: -
 - [ ] T187 | P2 Jeu d'évaluation des réponses IA relançable, avec score avant et après | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/eval | dep: -
 - [ ] T188 | P2 Subventions : suivi des demandes, montants, pièces et échéances | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie/subventions | dep: -
+- [ ] T189 | P2 Récapitulatif hebdomadaire envoyé sur Discord et par mail | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
