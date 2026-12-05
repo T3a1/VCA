@@ -18,6 +18,7 @@ export async function poserQuestion(question: string, historique: EchangePrecede
       historique.slice(-3).map((e) => ({ question: String(e.question).slice(0, 500), answer: String(e.answer).slice(0, 1500) })),
     );
   } catch (e) {
+    console.error("assistant", e);
     if (e instanceof QuotaError) return { error: MESSAGE_QUOTA };
     return { error: "L'assistant est indisponible, réessaie dans un instant." };
   }
