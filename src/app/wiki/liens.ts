@@ -10,6 +10,7 @@ export const LIENS = [
   { href: "/passation", label: "Passation" },
   { href: "/brief", label: "Brief" },
   { href: "/quiz", label: "Quiz" },
+  { href: "/journal", label: "Journal" },
   { href: "/partenaires", label: "Partenaires" },
   { href: "/sante", label: "Santé" },
   { href: "/aide", label: "Aide" },
