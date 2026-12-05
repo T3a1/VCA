@@ -2,9 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Button, Card } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
-import { publierSurDiscord } from "../actions";
+import { publierSurDiscord, supprimerEvenement } from "../actions";
 import { formaterPeriode } from "../dates";
-import { assosGerables, lireEvenement } from "../donnees";
+import { gereEvenement, lireEvenement } from "../donnees";
 import { PostsSociaux } from "./PostsSociaux";
 
 const retours: Record<string, string> = {
@@ -18,13 +18,13 @@ export default async function PageEvenement({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ discord?: string }>;
+  searchParams: Promise<{ discord?: string; erreur?: string }>;
 }) {
-  const membre = await requireMember();
+  await requireMember();
   const evenement = await lireEvenement((await params).id);
   if (!evenement) notFound();
-  const { discord } = await searchParams;
-  const gere = (await assosGerables(membre)).some((a) => a.id === evenement.asso_id);
+  const { discord, erreur } = await searchParams;
+  const gere = await gereEvenement(evenement);
   const publie = evenement.discord_message_id && evenement.discord_event_id;
 
   return (
@@ -55,6 +55,24 @@ export default async function PageEvenement({
         </form>
       )}
       {gere && <PostsSociaux evenementId={evenement.id} />}
+      {erreur && (
+        <p className="font-semibold text-terracotta">Suppression impossible : cochez la confirmation et vérifiez vos droits.</p>
+      )}
+      {gere && (
+        <Card className="flex flex-col items-start gap-3">
+          <Link href={`/evenements/${evenement.id}/modifier`} className="font-semibold text-terracotta underline">
+            Modifier l&apos;événement
+          </Link>
+          <form action={supprimerEvenement.bind(null, evenement.id)} className="flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-2">
+              <input type="checkbox" name="confirme" required />
+              Confirmer la suppression définitive
+            </label>
+            <Button type="submit" variant="secondaire">Supprimer</Button>
+          </form>
+          {publie && <p className="text-sm">L&apos;annonce déjà publiée sur Discord n&apos;est ni modifiée ni retirée.</p>}
+        </Card>
+      )}
     </div>
   );
 }

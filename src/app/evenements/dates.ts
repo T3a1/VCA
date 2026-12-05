@@ -21,3 +21,8 @@ export function formaterPeriode(debut: string, fin: string): string {
     minute: "2-digit",
   }).formatRange(new Date(debut), new Date(fin));
 }
+
+/** ISO -> valeur d'un champ datetime-local, en heure de Paris. */
+export function isoVersParis(iso: string): string {
+  return new Date(iso).toLocaleString("sv-SE", { timeZone: FUSEAU }).slice(0, 16).replace(" ", "T");
+}

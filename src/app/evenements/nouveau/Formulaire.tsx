@@ -2,10 +2,10 @@
 
 import { useActionState } from "react";
 import { Button, Card, Input } from "@/components/ui";
-import { creerEvenement, type EtatCreation } from "../actions";
+import { enregistrerEvenement, type EtatCreation } from "../actions";
 
 const erreurs: Record<string, string> = {
-  droits: "Vous n'avez pas le droit de créer un événement pour cette asso.",
+  droits: "Vous n'avez pas le droit de gérer les événements de cette asso.",
   champs: "Le titre, le début et la fin sont obligatoires.",
   dates: "La fin doit être après le début.",
   enregistrement: "L'enregistrement a échoué, réessayez.",
@@ -13,22 +13,29 @@ const erreurs: Record<string, string> = {
 
 const champ = "w-full rounded-bouton border border-brun bg-papier px-3 py-2";
 
-export function Formulaire({ assos }: { assos: { id: string; nom: string }[] }) {
+export function Formulaire({
+  assos,
+  initial = {},
+}: {
+  assos: { id: string; nom: string }[];
+  initial?: Record<string, string>;
+}) {
   // `envoi` remonte le formulaire après chaque réponse pour réafficher la saisie.
   const [{ etat, envoi }, envoyer, enCours] = useActionState(
     async (precedent: { etat: EtatCreation; envoi: number }, donnees: FormData) => ({
-      etat: await creerEvenement(precedent.etat, donnees),
+      etat: await enregistrerEvenement(precedent.etat, donnees),
       envoi: precedent.envoi + 1,
     }),
     { etat: {} as EtatCreation, envoi: 0 },
   );
-  const v = etat.valeurs ?? {};
+  const v = etat.valeurs ?? initial;
 
   return (
     <div className="flex flex-col gap-4">
       {etat.erreur && <p className="font-semibold text-terracotta">{erreurs[etat.erreur]}</p>}
       <Card ombre>
         <form key={envoi} action={envoyer} className="flex flex-col gap-4">
+          <input type="hidden" name="id" value={initial.id ?? ""} />
           <label className="flex flex-col gap-1 text-sm font-semibold">
             Association
             <select name="asso_id" defaultValue={v.asso_id} className={champ}>
@@ -60,11 +67,11 @@ export function Formulaire({ assos }: { assos: { id: string; nom: string }[] }) 
           )}
           <div className="flex flex-wrap gap-3">
             <Button type="submit" disabled={enCours}>
-              Créer l&apos;événement
+              {initial.id ? "Enregistrer" : "Créer l'événement"}
             </Button>
             {etat.alerte && (
               <Button type="submit" variant="secondaire" name="confirme" value={etat.alerte.jeton} disabled={enCours}>
-                Créer quand même
+                {initial.id ? "Enregistrer quand même" : "Créer quand même"}
               </Button>
             )}
           </div>

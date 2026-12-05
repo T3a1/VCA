@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
-import { requireMember } from "@/lib/auth";
-import { assosGerables } from "../donnees";
+import { assosGerables, membreActif } from "../donnees";
 import { Formulaire } from "./Formulaire";
 
 export default async function PageNouvelEvenement() {
-  const assos = await assosGerables(await requireMember());
+  const membre = await membreActif();
+  const assos = await assosGerables(membre);
   if (assos.length === 0) redirect("/evenements");
 
   return (
@@ -12,7 +12,7 @@ export default async function PageNouvelEvenement() {
       <h1 className="text-4xl">
         Nouvel <span className="surligne">événement</span>
       </h1>
-      <Formulaire assos={assos} />
+      <Formulaire assos={assos} initial={{ asso_id: membre.assoId ?? "" }} />
     </div>
   );
 }

@@ -1,12 +1,15 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
 import { requireMember } from "@/lib/auth";
 import { analyserCreneau } from "@/lib/calendrier";
 import { creerEvenementProgramme, envoyerMessage } from "@/lib/discord";
+import { COOKIE_ASSO, getContexte } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { formaterPeriode, parisVersIso } from "./dates";
-import { assosGerables, lireEvenement } from "./donnees";
+import { gereEvenement, lireEvenement } from "./donnees";
 
 export type EtatCreation = {
   erreur?: "droits" | "champs" | "dates" | "enregistrement";
@@ -14,17 +17,20 @@ export type EtatCreation = {
   valeurs?: Record<string, string>;
 };
 
-export async function creerEvenement(_etat: EtatCreation, formData: FormData): Promise<EtatCreation> {
+export async function enregistrerEvenement(_etat: EtatCreation, formData: FormData): Promise<EtatCreation> {
   const champ = (nom: string) => String(formData.get(nom) ?? "").trim();
   const valeurs = Object.fromEntries(
-    ["asso_id", "titre", "lieu", "debut", "fin", "description"].map((n) => [n, champ(n)]),
+    ["id", "asso_id", "titre", "lieu", "debut", "fin", "description"].map((n) => [n, champ(n)]),
   );
   const echec = (erreur: EtatCreation["erreur"]): EtatCreation => ({ erreur, valeurs });
 
-  const membre = await requireMember();
-  const assos = await assosGerables(membre);
-  const assoId = champ("asso_id");
-  if (!assos.some((a) => a.id === assoId)) return echec("droits");
+  // En modification, l'asso est celle de l'événement, pas celle envoyée par le formulaire.
+  const id = champ("id");
+  const existant = id ? await lireEvenement(id) : null;
+  if (id && !existant) return echec("droits");
+  const assoId = existant?.asso_id ?? champ("asso_id");
+  const membre = await requireMember(assoId);
+  if (!(await gereEvenement({ asso_id: assoId }))) return echec("droits");
 
   const titre = champ("titre");
   const debut = parisVersIso(champ("debut"));
@@ -37,6 +43,7 @@ export async function creerEvenement(_etat: EtatCreation, formData: FormData): P
   if (champ("confirme") !== jeton) {
     const { conflits, suggestion } = await analyserCreneau(membre.espaceId, debut, fin, {
       lieu: champ("lieu") || undefined,
+      excludeId: id || undefined,
     });
     if (conflits.length > 0) {
       const libre =
@@ -47,34 +54,55 @@ export async function creerEvenement(_etat: EtatCreation, formData: FormData): P
   }
 
   const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("evenements")
-    .insert({
-      asso_id: assoId,
-      espace_id: membre.espaceId,
-      titre,
-      description: champ("description") || null,
-      lieu: champ("lieu") || null,
-      debut,
-      fin,
-      created_by: membre.userId,
-    })
-    .select("id")
-    .single();
+  const saisie = {
+    titre,
+    description: champ("description") || null,
+    lieu: champ("lieu") || null,
+    debut,
+    fin,
+  };
+  const requete = id
+    ? supabase.from("evenements").update(saisie).eq("id", id)
+    : supabase
+        .from("evenements")
+        .insert({ ...saisie, asso_id: assoId, espace_id: membre.espaceId, created_by: membre.userId });
+  const { data, error } = await requete.select("id").single();
   if (error) return echec("enregistrement");
 
-  redirect(`/evenements/${data!.id}`);
+  revalidatePath("/evenements");
+  redirect(`/evenements/${data.id}`);
+}
+
+export async function supprimerEvenement(id: string, formData: FormData) {
+  const evenement = await lireEvenement(id);
+  if (!evenement) redirect("/evenements");
+  if (!(await gereEvenement(evenement)) || formData.get("confirme") !== "on") {
+    redirect(`/evenements/${id}?erreur=suppression`);
+  }
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("evenements").delete().eq("id", id).select("id");
+  if (error || data.length === 0) redirect(`/evenements/${id}?erreur=suppression`);
+  revalidatePath("/evenements");
+  redirect("/evenements");
+}
+
+/** Comme le sélecteur de /espaces, mais en restant sur les événements. */
+export async function changerAsso(formData: FormData) {
+  const { mesAssos } = await getContexte();
+  const asso = mesAssos.find((a) => a.id === formData.get("asso"));
+  if (asso) {
+    (await cookies()).set(COOKIE_ASSO, asso.id, { httpOnly: true, sameSite: "lax", path: "/" });
+  }
+  redirect("/evenements");
 }
 
 /** Publie sur Discord ce qui ne l'est pas encore : relancer après un échec ne crée pas de doublon. */
 export async function publierSurDiscord(id: string) {
   const retour = (etat: string): never => redirect(`/evenements/${id}?discord=${etat}`);
 
-  const membre = await requireMember();
   const evenement = await lireEvenement(id);
   if (!evenement) redirect("/evenements");
-  const assos = await assosGerables(membre);
-  if (!assos.some((a) => a.id === evenement.asso_id)) retour("droits");
+  if (!(await gereEvenement(evenement))) retour("droits");
 
   const infos = { ...evenement, asso: evenement.assos?.nom ?? null };
   const supabase = await createClient();
