@@ -11,6 +11,8 @@ const ERREURS: Record<string, string> = {
   taille: "Fichier trop lourd (4 Mo maximum).",
   format: "Format non pris en charge (PDF, DOCX, MD, TXT, export Discord JSON).",
   enregistrement: "L'enregistrement a échoué.",
+  lecture: "Fichier illisible : vérifiez qu'il n'est pas abîmé ou protégé.",
+  indexation: "L'indexation a échoué, réessayez dans un instant.",
 };
 
 export default async function CloudPage({

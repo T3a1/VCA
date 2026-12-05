@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
+import { ErreurIngestion, ingestFile } from "@/lib/cloud/ingest";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { POSTES, SOURCES, TAILLE_MAX } from "./postes";
@@ -79,24 +80,11 @@ export async function deposerFichier(formData: FormData) {
     .maybeSingle();
   if (!dossier) retour(assoId, undefined, "droits");
 
-  // Clé Storage sans accents ni caractères spéciaux ; le titre garde le nom d'origine.
-  const nomSur = fichier.name.normalize("NFD").replace(/[^\w.-]+/g, "_");
-  const chemin = `${assoId}/${crypto.randomUUID()}/${nomSur}`;
-  const storage = createAdminClient().storage.from("docs");
-  const envoi = await storage.upload(chemin, fichier, { contentType: fichier.type || undefined });
-  if (envoi.error) retour(assoId, dossierId, "enregistrement");
-
-  const { error } = await supabase.from("documents").insert({
-    asso_id: assoId,
-    dossier_id: dossierId,
-    titre: fichier.name,
-    source,
-    storage_path: chemin,
-    uploaded_by: userId,
-  });
-  if (error) {
-    await storage.remove([chemin]);
-    retour(assoId, dossierId, "enregistrement");
+  try {
+    await ingestFile(assoId, fichier, { dossierId, userId });
+  } catch (cause) {
+    console.error(cause);
+    retour(assoId, dossierId, cause instanceof ErreurIngestion ? cause.etape : "enregistrement");
   }
   retour(assoId, dossierId);
 }
