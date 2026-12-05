@@ -28,8 +28,8 @@ export default async function PageAdhesions({ searchParams }: { searchParams: Pr
       </p>
       <Card>
         <form action={importer} className="flex flex-wrap items-center gap-3">
-          <label className="font-semibold">
-            Importer un CSV (nom;email;cotisation;payée) <input type="file" name="csv" accept=".csv,text/csv" required />
+          <label className="flex min-w-0 max-w-full flex-col gap-1 font-semibold">
+            Importer un CSV (nom;email;cotisation;payée) <input type="file" name="csv" accept=".csv,text/csv" required className="max-w-full" />
           </label>
           <Envoyer enCours="Import…">Importer</Envoyer>
         </form>
