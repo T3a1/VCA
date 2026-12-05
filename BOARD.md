@@ -64,3 +64,4 @@
 [14:46] MrLeMaire: T54 fait : loading.tsx cloud/wiki/assistant, erreur génération wiki | utilise: <Envoyer> de '@/components/ui' (bouton de form avec état en cours) | à faire par un autre: rien
 [14:47] Gin_Thomas: T55 fait : recherche + aperçu masqué dans /cloud | utilise: /cloud?q=<texte> et ?apercu=<documentId> | à faire par un autre: vérifier à l'écran après déploiement
 [14:47] rorolalcolo: T30 fait : README + pitch oral 5 min et 10 Q/R | utilise: README.md, docs/pitch/oral.md | à faire par un autre: lien démo dans README (ligne Démo en ligne)
+[14:48] Gin_Thomas: T59 fait : tests et docs/schema.md | utilise: npm test, npm run test:droits (après #45) | à faire par un autre: merger #45 avant ou avec la PR T59
