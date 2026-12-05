@@ -21,7 +21,7 @@ export default async function Dashboard({ params }: { params: Promise<{ espace: 
   const annuaire = assos.filter((a) => a.espace_id === espace.id);
   const nomAsso = new Map(annuaire.map((a) => [a.id, a.nom]));
   const supabase = await createClient();
-  const [tous, passations, evenements] = await Promise.all([
+  const [tous, passations, evenements, docs, tousEvts] = await Promise.all([
     supabase.from("membres").select("user_id, asso_id").eq("espace_id", espace.id),
     supabase
       .from("passations")
@@ -35,8 +35,10 @@ export default async function Dashboard({ params }: { params: Promise<{ espace: 
       .gte("fin", new Date().toISOString())
       .order("debut")
       .limit(8),
+    supabase.from("documents").select("asso_id, created_at").in("asso_id", annuaire.map((a) => a.id)),
+    supabase.from("evenements").select("asso_id, debut").eq("espace_id", espace.id),
   ]);
-  const erreur = tous.error ?? passations.error ?? evenements.error;
+  const erreur = tous.error ?? passations.error ?? evenements.error ?? docs.error ?? tousEvts.error;
   if (erreur) throw new Error(`dashboard: ${erreur.message}`);
 
   const chiffres = [
@@ -44,6 +46,19 @@ export default async function Dashboard({ params }: { params: Promise<{ espace: 
     ["Membres", new Set(tous.data!.map((m) => m.user_id)).size],
     ["Passations en cours", passations.data!.length],
   ] as const;
+
+  const il_y_a_30j = Date.now() - 30 * 864e5;
+  const stats = annuaire
+    .map((a) => {
+      const d = docs.data!.filter((x) => x.asso_id === a.id);
+      const e = tousEvts.data!.filter((x) => x.asso_id === a.id);
+      const recent =
+        d.filter((x) => new Date(x.created_at).getTime() > il_y_a_30j).length +
+        e.filter((x) => new Date(x.debut).getTime() > il_y_a_30j).length;
+      return { a, docs: d.length, evts: e.length, recent };
+    })
+    .sort((x, y) => y.recent - x.recent || y.docs + y.evts - (x.docs + x.evts));
+  const maxActivite = Math.max(1, ...stats.map((s) => s.recent));
 
   return (
     <>
@@ -73,6 +88,25 @@ export default async function Dashboard({ params }: { params: Promise<{ espace: 
               </Link>
               <Badge>{a.type}</Badge>
               <span className="text-sm">{tous.data!.filter((m) => m.asso_id === a.id).length} membre(s)</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+
+      <h2 className="mt-8 text-2xl">Activité par asso</h2>
+      <Card className="mt-4">
+        <ul className="flex flex-col gap-3">
+          {stats.map(({ a, docs: nd, evts, recent }) => (
+            <li key={a.id}>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <span className="font-semibold">{a.nom}</span>
+                <span className="text-sm">
+                  {nd} doc(s) · {evts} événement(s) · {recent} sur 30 j
+                </span>
+              </div>
+              <div className="mt-1 h-3 rounded-full border-2 border-brun bg-papier">
+                <div className="h-full rounded-full bg-terracotta" style={{ width: `${(recent / maxActivite) * 100}%` }} />
+              </div>
             </li>
           ))}
         </ul>
