@@ -199,3 +199,4 @@
 [17:24] Anoelle: T129 fait : compte rendu IA des réunions | utilise: reunions.compte_rendu.actions[{action,responsable,echeance}] | à faire par un autre: rien
 [17:24] Gin_Thomas: #138 inutile : tout son contenu est déjà dans main via #141 (mergée) | utilise: rien | à faire par un autre: chef : fermer #138
 [17:25] rorolalcolo: T104 fait : README final (archi, install, limites) | utilise: README.md | à faire par un autre: captures réelles dans docs/pitch/captures
+[17:25] MrLeMaire: T187 fait : npm run eval:ia (15 cas, score avant/après, docs/eval-ia.json) ; à relancer après tout changement de prompt/seuil/seed (seuil 0.15 = 93 %, 0.58 = 100 %) | utilise: .env.local requis | à faire par un autre: rien
