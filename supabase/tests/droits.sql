@@ -35,6 +35,13 @@ insert into dossiers (id, asso_id, nom) values ('d1000000-0000-0000-0000-0000000
 insert into documents (asso_id, dossier_id, titre, source) values ('a1000000-0000-0000-0000-000000000000', 'd1000000-0000-0000-0000-000000000000', 'Banque', 'note');
 insert into acces (asso_id, service) values ('a1000000-0000-0000-0000-000000000000', 'Banque');
 
+-- ===== T61 : données incohérentes avant migration (réparées sans perte de ligne) =====
+update assos set discord_guild_id = 'g1' where id in ('a1000000-0000-0000-0000-000000000000', 'a2000000-0000-0000-0000-000000000000');
+insert into assos (id, espace_id, nom, slug, type, discord_guild_id) values ('a9000000-0000-0000-0000-000000000000', 'e2000000-0000-0000-0000-000000000000', 'A9', 'a9', 'etudiante', '  ');
+insert into documents (id, asso_id, dossier_id, titre, source) values ('f9000000-0000-0000-0000-000000000000', 'a9000000-0000-0000-0000-000000000000', 'd1000000-0000-0000-0000-000000000000', 'Intrus', 'note');
+insert into chunks (id, document_id, asso_id, contenu) values ('c9000000-0000-0000-0000-000000000000', 'f9000000-0000-0000-0000-000000000000', 'a1000000-0000-0000-0000-000000000000', 'x');
+\ir ../migrations/20261205200000_integrite_assos.sql
+
 create schema t;
 grant usage on schema t to authenticated;
 -- Attend une erreur (droit refusé / RLS) pour la requête donnée
@@ -47,6 +54,13 @@ end $$;
 create function t.vrai(ok boolean, msg text) returns void language plpgsql as $$
 begin if not coalesce(ok, false) then raise exception 'FAILLE : %', msg; end if; end $$;
 
+-- Attend une violation de contrainte (unicité / clé étrangère)
+create function t.viole(q text) returns void language plpgsql as $$
+begin
+  execute q;
+  raise exception 'FAILLE : % a réussi', q;
+exception when unique_violation or foreign_key_violation then null;
+end $$;
 -- Nombre de lignes modifiées par une requête update/delete
 create function t.nb(q text) returns bigint language plpgsql as $$
 declare n bigint;
@@ -88,5 +102,23 @@ select t.vrai((select count(*) from documents) + (select count(*) from acces) + 
 select t.vrai(t.nb($q$update assos set nom = 'pirate' where id = 'a1000000-0000-0000-0000-000000000000'$q$) = 0, 'autre asso modifie A1');
 
 reset role;
+
+-- ===== T61 : intégrité inter-asso =====
+select t.vrai((select count(*) from assos where discord_guild_id = 'g1') = 1 and (select discord_guild_id from assos where id = 'a1000000-0000-0000-0000-000000000000') = 'g1', 'doublon discord_guild_id conservé');
+select t.vrai((select discord_guild_id from assos where id = 'a9000000-0000-0000-0000-000000000000') is null, 'guild vide non normalisé');
+select t.vrai((select dossier_id from documents where id = 'f9000000-0000-0000-0000-000000000000') is null, 'document dans un dossier étranger');
+select t.vrai((select asso_id from chunks where id = 'c9000000-0000-0000-0000-000000000000') = 'a9000000-0000-0000-0000-000000000000', 'chunk dans une autre asso que son document');
+select t.viole($q$update assos set discord_guild_id = ' g1 ' where id = 'a2000000-0000-0000-0000-000000000000'$q$);
+update assos set discord_guild_id = '' where id = 'a2000000-0000-0000-0000-000000000000';
+select t.viole($q$update documents set dossier_id = 'd1000000-0000-0000-0000-000000000000' where id = 'f9000000-0000-0000-0000-000000000000'$q$);
+select t.viole($q$insert into chunks (document_id, asso_id, contenu) values ('f9000000-0000-0000-0000-000000000000', 'a1000000-0000-0000-0000-000000000000', 'x')$q$);
+update documents set asso_id = 'a2000000-0000-0000-0000-000000000000' where id = 'f9000000-0000-0000-0000-000000000000';
+select t.vrai((select asso_id from chunks where id = 'c9000000-0000-0000-0000-000000000000') = 'a2000000-0000-0000-0000-000000000000', 'chunk ne suit pas son document');
+insert into dossiers (id, asso_id, nom) values ('d9000000-0000-0000-0000-000000000000', 'a2000000-0000-0000-0000-000000000000', 'X');
+update documents set dossier_id = 'd9000000-0000-0000-0000-000000000000' where id = 'f9000000-0000-0000-0000-000000000000';
+delete from dossiers where id = 'd9000000-0000-0000-0000-000000000000';
+select t.vrai((select asso_id is not null and dossier_id is null from documents where id = 'f9000000-0000-0000-0000-000000000000'), 'suppression du dossier casse le document');
+delete from assos where id = 'a9000000-0000-0000-0000-000000000000';
+delete from documents where id = 'f9000000-0000-0000-0000-000000000000';
 \o
 select 'OK droits';
