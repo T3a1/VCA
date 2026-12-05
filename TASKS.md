@@ -71,7 +71,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T68 | P0 Import multiple et glisser-déposer avec progression et reprise sur erreur | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [x] T69 | P0 Événement de bout en bout en ligne : création, conflit, suggestion de date, Discord, posts | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [x] T70 | P0 Recette par rôle sur la démo en ligne (6 comptes) : grille de tests et bugs au board | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/recette | dep: -
-- [~] T71 | P0 Landing complète : problème, modules avec captures, témoignages fictifs signalés, bouton démo | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public) | dep: -
+- [r] T71 | P0 Landing complète : problème, modules avec captures, témoignages fictifs signalés, bouton démo | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public) | dep: -
 - [x] T72 | P0 Parcours en ligne vérifié par le chef après chaque lot, tag demo-ok et retour arrière documenté | pour: t3a1 | modèle: haiku | skill: - | zone: docs/exploitation | dep: -
 - [x] T73 | P0 Assistant : refus propre hors mémoire, citations vérifiées, aucun fait inventé sur 15 questions pièges | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [x] T74 | P0 Parsers robustes : PDF scanné, fichier vide, trop gros ou corrompu, messages clairs et tests | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
