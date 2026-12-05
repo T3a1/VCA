@@ -37,6 +37,7 @@ export const MODULES: Module[] = [
   { id: "espaces", nom: "Espace", description: "L'espace et ses associations.", icone: "personnes", categorie: "socle", routes: ["/espaces"] },
   { id: "cloud", nom: "Cloud", description: "Documents classés par poste, masqués à l'import.", icone: "dossier", categorie: "socle", routes: ["/cloud"] },
   { id: "aide", nom: "Aide", description: "Prendre en main l'application.", icone: "livre", categorie: "socle", routes: ["/aide", "/sante"] },
+  { id: "modules", nom: "Modules", description: "Le store : installer ou retirer des modules.", icone: "plus", categorie: "socle", routes: ["/modules"] },
 
   // Mémoire et transmission
   { id: "assistant", nom: "Assistant", description: "Poser une question, obtenir la réponse avec ses sources.", icone: "message", categorie: "memoire", routes: ["/assistant", "/brief"] },
