@@ -5,7 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { embedDocuments } from "../../src/lib/ai/embeddings.ts";
 import { parseDocument } from "../../src/lib/cloud/parsers.ts";
 
-const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key, SEED_PASSWORD, VOYAGE_API_KEY } = process.env;
+const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key, SEED_PASSWORD, GEMINI_API_KEY } = process.env;
 if (!url || !key || !SEED_PASSWORD) {
   throw new Error("Il faut NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY et SEED_PASSWORD");
 }
@@ -126,7 +126,7 @@ for (const [repertoire, asso] of LOTS) {
     });
 
     const morceaux = decouper(masque);
-    const embeddings = VOYAGE_API_KEY ? await embedDocuments(morceaux) : [];
+    const embeddings = GEMINI_API_KEY ? await embedDocuments(morceaux) : [];
     await inserer("chunks", morceaux.map((contenu, position) => ({
       document_id: doc.id, asso_id: asso.id, position, contenu, embedding: embeddings[position] ?? null,
     })));
@@ -160,4 +160,4 @@ await inserer("passations", {
   ],
 });
 
-console.log(`OK : 3 assos, ${COMPTES.length} comptes (<login>@example.org), ${total} documents${VOYAGE_API_KEY ? "" : " SANS embeddings (VOYAGE_API_KEY absente)"}`);
+console.log(`OK : 3 assos, ${COMPTES.length} comptes (<login>@example.org), ${total} documents${GEMINI_API_KEY ? "" : " SANS embeddings (GEMINI_API_KEY absente)"}`);
