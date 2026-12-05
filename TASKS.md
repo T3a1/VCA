@@ -81,3 +81,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T78 | P0 Accueil connecté : navigation unique vers tous les modules et asso active partout | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/accueil | dep: -
 - [ ] T79 | P0 Réglage du seuil et du nombre d'extraits pour les embeddings Gemini, mesuré sur le seed | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T80 | P0 Masquage : revue manuelle avant enregistrement et rapport par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
+- [ ] T81 | P0 Calendrier : vue semaine et liste, filtres par asso, usage mobile | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
