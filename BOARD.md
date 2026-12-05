@@ -111,3 +111,4 @@
 [15:58] MrLeMaire: T110 fait : /passation/manques (sujets sans document par poste + suggestions) ; detecterManques de '@/lib/ai' | utilise: rien | à faire par un autre: rien
 [15:59] sojournerfr: T82 fait : preuve jointe aux obligations | utilise: migration 20261205210000_preuves_obligations.sql | à faire par un autre: t3a1 applique la migration
 [16:00] sojournerfr: T88 fait : historique 2021-2023 pour questions comparatives | utilise: seed/docs | à faire par un autre: reseed après merge
+[16:00] MrLeMaire: T115 fait : page /brief (synthèse IA priorités/risques/échéances) + lien Brief dans wiki/liens.ts | utilise: rien | à faire par un autre: T51 doit seeder des obligations_asso (0 en base) pour que le brief les montre
