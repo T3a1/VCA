@@ -172,3 +172,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T169 | P2 Extraction automatique des échéances trouvées dans les documents, à valider | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/echeances | dep: -
 - [ ] T170 | P2 Corbeille avec restauration pendant 30 jours | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/corbeille | dep: -
 - [ ] T171 | P2 QR code de pointage à l'entrée et statistiques de présence | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
+- [ ] T172 | P2 Modèles d'asso (BDE, sport, solidaire) : dossiers et checklists préremplis | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed | dep: -
