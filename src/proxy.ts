@@ -28,7 +28,8 @@ export async function proxy(request: NextRequest) {
     connecte = !!user;
   }
 
-  if (!connecte && !PUBLIC.includes(pathname)) {
+  // Les inscriptions publiques se font sans compte.
+  if (!connecte && !PUBLIC.includes(pathname) && !pathname.startsWith("/inscription/e/")) {
     return NextResponse.redirect(new URL("/connexion", request.url));
   }
   return response;

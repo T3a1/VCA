@@ -66,6 +66,9 @@ export default async function PageEvenement({
       )}
       {gere && (
         <Card className="flex flex-col items-start gap-3">
+          <Link href={`/inscription/gestion/${evenement.id}`} className="font-semibold text-terracotta underline">
+            Inscriptions et participants
+          </Link>
           <Link href={`/evenements/${evenement.id}/modifier`} className="font-semibold text-terracotta underline">
             Modifier l&apos;événement
           </Link>
