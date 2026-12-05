@@ -57,7 +57,7 @@ export function Relecture({
       {termes.length > 0 && (
         <div className="flex flex-wrap gap-2">
           {termes.map((terme) => (
-            <button key={terme} type="button" className="underline" onClick={() => setTermes(termes.filter((t) => t !== terme))}>
+            <button key={terme} type="button" aria-label={`Retirer le terme ${terme}`} className="underline" onClick={() => setTermes(termes.filter((t) => t !== terme))}>
               {terme} ✕
             </button>
           ))}

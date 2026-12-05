@@ -9,7 +9,7 @@ export function Input({
   const champ = (
     <input
       id={id}
-      className={`w-full rounded-bouton border border-brun bg-papier px-3 py-2 placeholder:text-brun/50 focus:outline-2 focus:outline-moutarde ${className}`}
+      className={`w-full rounded-bouton border border-brun bg-papier px-3 py-2 placeholder:text-brun/70 focus-visible:outline-3 focus-visible:outline-terracotta ${className}`}
       {...props}
     />
   );

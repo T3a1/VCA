@@ -18,6 +18,12 @@ export function AppLayout({
   const [ouvert, setOuvert] = useState(false);
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
+      <a
+        href="#contenu"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-bouton focus:bg-moutarde focus:px-3 focus:py-2 focus:font-semibold focus:text-brun"
+      >
+        Aller au contenu
+      </a>
       <aside className="flex shrink-0 flex-col bg-brun p-3 text-papier md:w-60 md:p-5 print:hidden">
         <div className="flex items-center justify-between">
           <Link href="/accueil" className="font-titre text-2xl font-bold uppercase text-moutarde">
@@ -35,6 +41,7 @@ export function AppLayout({
         </div>
         <nav
           id="nav-principale"
+          aria-label="Navigation principale"
           className={`mt-4 flex-col gap-1 md:mt-8 md:flex ${ouvert ? "flex" : "hidden"}`}
           onClick={() => setOuvert(false)}
         >
@@ -46,7 +53,7 @@ export function AppLayout({
         </nav>
         <Mascotte className="mt-auto hidden w-32 self-end md:block" />
       </aside>
-      <main className="min-w-0 flex-1 p-4 md:p-8">
+      <main id="contenu" tabIndex={-1} className="min-w-0 flex-1 p-4 focus:outline-none md:p-8">
         {entete}
         {children}
       </main>

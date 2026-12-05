@@ -209,7 +209,7 @@ export default async function PageCalendrier({
                 {duJour.map((e) => (
                   <Carte key={e.id} e={e} ton={ton(e.assos?.nom ?? "Asso")} conflit={enConflit.has(e.id)} />
                 ))}
-                {duJour.length === 0 && <p className="px-2 text-sm text-brun/60">—</p>}
+                {duJour.length === 0 && <p className="px-2 text-sm text-brun/70">—</p>}
               </section>
             );
           })}
