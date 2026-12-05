@@ -1,25 +1,13 @@
 import Link from "next/link";
 import { Badge, Button, Card } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
-import { createClient } from "@/lib/supabase/server";
+import { getAssoActive } from "@/lib/espaces";
 import { basculerObligation } from "./actions";
-import { echeance, obligationsPour, type TypeAsso } from "./referentiel";
+import { chargerObligations, dateFr, delai } from "./donnees";
 
 export default async function PageObligations() {
-  const membre = await requireMember();
-  const supabase = await createClient();
-  let requete = supabase.from("assos").select("id, nom, type").eq("espace_id", membre.espaceId);
-  if (membre.role !== "admin_espace") requete = requete.eq("id", membre.assoId!);
-  const { data: assos, error } = await requete.order("nom");
-  if (error) throw new Error(`assos: ${error.message}`);
-
-  const { data: suivi, error: erreurSuivi } = await supabase
-    .from("obligations_asso")
-    .select("asso_id, titre, echeance, fait")
-    .in("asso_id", assos.map((a) => a.id));
-  if (erreurSuivi) throw new Error(`obligations: ${erreurSuivi.message}`);
-
-  const aujourdhui = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  const membre = await requireMember((await getAssoActive())?.id);
+  const assos = await chargerObligations(membre);
   const peutCocher = membre.role === "bureau" || membre.role === "admin_espace";
 
   return (
@@ -34,27 +22,18 @@ export default async function PageObligations() {
       </header>
       <p className="text-sm">Échéances indicatives : vérifiez vos statuts et les dates de vos financeurs.</p>
 
-      {assos.map((asso) => {
-        const lignes = obligationsPour(asso.type as TypeAsso)
-          .map((o) => {
-            const date = echeance(o.mois, aujourdhui);
-            const fait = suivi.some((s) => s.asso_id === asso.id && s.titre === o.titre && s.echeance === date && s.fait);
-            return { ...o, date, fait };
-          })
-          .sort((a, b) => a.date.localeCompare(b.date));
-        return (
+      {assos.map((asso) => (
           <Card key={asso.id} className="flex flex-col gap-3">
             <h2 className="text-2xl">{asso.nom}</h2>
             <ul className="flex flex-col divide-y divide-brun/30">
-              {lignes.map((l) => (
-                <li key={l.titre} className="flex flex-wrap items-center justify-between gap-3 py-2">
+              {asso.lignes.map((l) => (
+                <li key={l.titre} className={`flex flex-wrap items-center justify-between gap-3 py-2 ${l.urgente ? "border-l-4 border-l-terracotta pl-3" : ""}`}>
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold">{l.titre}</p>
                     <p className="text-sm">{l.description}</p>
                   </div>
-                  <Badge ton={l.fait ? "sauge" : l.date < aujourdhui ? "terracotta" : "moutarde"}>
-                    {l.fait ? "Fait" : l.date < aujourdhui ? "En retard" : "À faire"} ·{" "}
-                    {new Date(l.date).toLocaleDateString("fr-FR", { timeZone: "UTC" })}
+                  <Badge ton={l.fait ? "sauge" : l.urgente ? "terracotta" : "moutarde"}>
+                    {l.fait ? "Fait" : l.urgente ? delai(l.reste) : "À faire"} · {dateFr(l.date)}
                   </Badge>
                   {peutCocher && (
                     <form action={basculerObligation}>
@@ -69,8 +48,7 @@ export default async function PageObligations() {
               ))}
             </ul>
           </Card>
-        );
-      })}
+      ))}
     </div>
   );
 }
