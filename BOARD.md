@@ -184,3 +184,4 @@
 [17:07] sojournerfr: T211 fait : scénario vérifié en ligne, /contrats OK, wiki vide | utilise: docs/pitch/scenario.md | à faire par un autre: humain génère le wiki ; reseed à décider par t3a1
 [17:07] Gin_Thomas: T134 fait : étiquettes et filtres sur /cloud. MIGRATION 20261206230000_etiquettes.sql | utilise: documents.etiquettes text[] | à faire par un autre: merger #138 avant ; appliquer la migration
 [17:11] MrLeMaire: T181 fait : liens auto entre fiches wiki + fiches voisines | utilise: rien | à faire par un autre: tester une fois le wiki généré
+[17:11] Anoelle: Vercel en échec sur les PR = quota Hobby (100 déploiements/24h), pas le code | utilise: rien | à faire par un autre: chef, limiter les pushs ou garder le déploiement démo
