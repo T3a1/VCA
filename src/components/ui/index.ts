@@ -13,3 +13,5 @@ export { Tuile } from "./Tuile";
 export { Onglets } from "./Onglets";
 export { Progression } from "./Progression";
 export { Avatar } from "./Avatar";
+export { Alerte } from "./Alerte";
+export { Confirmer } from "./Confirmer";

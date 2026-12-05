@@ -2,9 +2,11 @@
 
 import { useActionState } from "react";
 import { POSTES } from "@/app/passation/postes";
+import { Alerte } from "@/components/ui/Alerte";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Confirmer } from "@/components/ui/Confirmer";
 import { Input } from "@/components/ui/Input";
 import { ROLES_ASSO } from "@/lib/espaces/membres";
 import { inviter, modifierMembre, type Retour } from "./membres-actions";
@@ -38,16 +40,14 @@ function Choix({ role = "membre", poste }: { role?: string; poste?: string | nul
 function Message({ etat }: { etat: Retour }) {
   if (etat.erreur) {
     return (
-      <p role="alert" className="text-terracotta">
-        {etat.erreur}
-      </p>
+      <Alerte ton="erreur">{etat.erreur}</Alerte>
     );
   }
   if (!etat.message) return null;
   return (
-    <p role="status">
+    <Alerte ton="succes">
       {etat.message} {etat.motDePasse && <code className="select-all font-bold">{etat.motDePasse}</code>}
-    </p>
+    </Alerte>
   );
 }
 
@@ -73,17 +73,16 @@ export function Membres({ assoId, membres, gere }: { assoId: string; membres: Me
                   <Button variant="secondaire" name="action" value="modifier" disabled={modificationEnCours}>
                     Enregistrer
                   </Button>
-                  <Button
-                    variant="secondaire"
+                  <Confirmer
                     name="action"
                     value="retirer"
                     disabled={modificationEnCours}
-                    onClick={(e) => {
-                      if (!confirm(`Retirer ${m.nom} de l'asso ?`)) e.preventDefault();
-                    }}
+                    titre="Retirer un membre"
+                    question={`Retirer ${m.nom} de l'asso ?`}
+                    confirmation="Retirer"
                   >
                     Retirer
-                  </Button>
+                  </Confirmer>
                 </form>
               ) : (
                 <>
