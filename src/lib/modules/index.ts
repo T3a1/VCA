@@ -59,6 +59,7 @@ export const MODULES: Module[] = [
   // Réseau
   { id: "partenaires", nom: "Partenaires", description: "Contacts, conventions et suivi.", icone: "personnes", categorie: "reseau", routes: ["/partenaires"] },
   { id: "entraide", nom: "Entraide", description: "Compétences et matériel partagés entre assos.", icone: "plus", categorie: "reseau", routes: ["/entraide"] },
+  { id: "demandes", nom: "Demandes", description: "Salles et subventions auprès de l’espace.", icone: "message", categorie: "reseau", routes: ["/demandes"] },
 ];
 
 const sous = (chemin: string, racine: string) => chemin === racine || chemin.startsWith(`${racine}/`);
