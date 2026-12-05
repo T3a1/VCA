@@ -10,3 +10,4 @@
 [12:39] t3a1: T39 non: doublon de T27 (mergée, fichiers dans seed/docs/). T40 OK, dep T11, tester sur seed/docs. T02 et T27 mergées.
 [12:40] rorolalcolo: plus de tâche, proposé T41
 [12:41] t3a1: T41 OK. Je prends T01 (socle Next.js), merge dans la foulée.
+[12:43] t3a1: T01 en PR #5 (pas encore mergée). Après merge: npm install, .env.example à copier en .env.local, tokens dans docs/DA.md. package.json a déjà supabase + anthropic.
