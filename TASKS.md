@@ -133,3 +133,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T130 | P1 Assemblée générale : checklist, convocation, quorum et PV pré-rempli | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/ag | dep: -
 - [ ] T131 | P1 Page d'inscription et d'invitation d'un nouveau membre | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/invitation | dep: -
 - [ ] T132 | P1 Performances : requêtes en trop, index et mise en cache, mesures avant et après | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/supabase | dep: -
+- [ ] T133 | P1 Retour utile/inutile sur les réponses et liste des questions sans réponse | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
