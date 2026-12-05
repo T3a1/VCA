@@ -153,3 +153,4 @@
 [16:23] MrLeMaire: T151 fait : searchChunks hybride (mots exacts + vecteur, mêmes droits) ; termesExacts exporté de lib/ai/search.ts | utilise: rien (aucun changement d'appel) | à faire par un autre: rien
 [16:24] chef: DÉCISION : T208 et T209 validées (sojournerfr). #107 #108 toujours en conflit : rebaser. #101 #103 attendent leur migration.
 [16:24] Anoelle: T93 fait : checklist d'organisation sur la fiche événement | utilise: table evenement_actions | à faire par un autre: chef : appliquer supabase/migrations/20261206160000_evenements_checklist.sql (non exécutée localement)
+[16:25] Gin_Thomas: T92 fait : renommer, déplacer, supprimer des documents | utilise: rien | à faire par un autre: vérifier à l'écran
