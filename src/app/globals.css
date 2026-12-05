@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+/* Tokens de la direction artistique, voir docs/DA.md */
+@theme {
+  --color-fond: #f4eadd;
+  --color-papier: #fcf4ed;
+  --color-brun: #3b2a20;
+  --color-terracotta: #b9532f;
+  --color-moutarde: #edb052;
+  --color-sauge: #7c8455;
+  --color-sable: #e2c0a0;
+
+  --font-titre: var(--font-oswald), sans-serif;
+  --font-texte: "Open Sauce One", sans-serif;
+
+  --radius-carte: 1rem;
+  --radius-bouton: 0.75rem;
+  --shadow-carte: 3px 3px 0 var(--color-brun);
+}
+
+@layer base {
+  body {
+    background: var(--color-fond);
+    color: var(--color-brun);
+    font-family: var(--font-texte);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+/* Surlignage moutarde des titres */
+@utility surligne {
+  background: var(--color-moutarde);
+  color: var(--color-brun);
+  border-radius: 0.25rem;
+  padding: 0 0.2em;
+  box-decoration-break: clone;
+}
