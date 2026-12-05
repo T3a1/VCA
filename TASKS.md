@@ -113,7 +113,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T110 | P1 Détection des manques : sujets de passation sans document, avec suggestions à compléter | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/manques | dep: -
 - [ ] T111 | P1 Trésorerie (2/3) : budget par événement, dépenses, solde et justificatifs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
 - [ ] T112 | P1 Bilan post-événement : retours, chiffres, leçons, ajoutés à la mémoire | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
-- [ ] T113 | P1 Matériel : inventaire, prêts entre assos et retours | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/materiel | dep: -
+- [~] T113 | P1 Matériel : inventaire, prêts entre assos et retours | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/materiel | dep: -
 - [ ] T114 | P1 Recherche globale (documents, wiki, événements, membres) avec raccourci clavier | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
 - [x] T115 | P1 Page « Brief du nouveau bureau » : synthèse IA des priorités, risques et échéances | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/brief | dep: -
 - [ ] T116 | P1 Trésorerie (3/3) : graphiques prévu/réel et export CSV pour le bilan | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
