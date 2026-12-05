@@ -1,13 +1,25 @@
-import { envoyerRappels } from "@/lib/discord/rappels";
+import { envoyerRappels, journalDesEnvois } from "@/lib/discord/rappels";
 
-/** Cron Vercel quotidien (voir vercel.json). Vercel envoie `Authorization: Bearer $CRON_SECRET`. */
+/**
+ * Cron Vercel quotidien (voir vercel.json). Vercel envoie `Authorization: Bearer $CRON_SECRET`.
+ * Pour tester : `?simulation=1&date=AAAA-MM-JJ` (rien n'est envoyé) ; `?journal=1` liste les envois.
+ */
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
     return Response.json({ error: "Non autorisé" }, { status: 401 });
   }
+  const params = new URL(request.url).searchParams;
+  const simulation = params.get("simulation") === "1";
+  const date = params.get("date");
+  // Une date choisie ne sert qu'à simuler : on n'envoie jamais un rappel « comme si ».
+  const maintenant = date ? new Date(`${date}T08:00:00Z`) : new Date();
+  if ((date && !simulation) || Number.isNaN(maintenant.getTime())) {
+    return Response.json({ error: "date=AAAA-MM-JJ s'utilise avec simulation=1" }, { status: 400 });
+  }
   try {
-    return Response.json({ data: await envoyerRappels() });
+    const data = params.get("journal") === "1" ? await journalDesEnvois() : await envoyerRappels(maintenant, { simulation });
+    return Response.json({ data });
   } catch (erreur) {
     console.error(erreur);
     return Response.json({ error: "Échec des rappels" }, { status: 500 });
