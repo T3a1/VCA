@@ -140,7 +140,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T137 | P1 Métadonnées, image de partage, favicon et manifeste installable | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app (métadonnées) | dep: -
 - [ ] T138 | P1 Suivi des erreurs : journal serveur et page d'erreur avec référence | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/erreurs | dep: -
 - [r] T139 | P1 Historique des conversations par membre, reprise et suppression | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
-- [~] T140 | P1 Accès à transmettre : rappels des accès sans repreneur et attestation de transfert | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/acces | dep: -
+- [r] T140 | P1 Accès à transmettre : rappels des accès sans repreneur et attestation de transfert | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/acces | dep: -
 - [ ] T141 | P1 Bot Discord : commandes prochains événements et échéances | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
 - [x] T142 | P1 Guide intégré par rôle : aide contextuelle et page « Comment faire » | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/aide | dep: -
 - [ ] T143 | P1 Page « Confidentialité et sécurité » : masquage, droits, usage de l'IA, mentions | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public)/confidentialite | dep: -
