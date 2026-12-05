@@ -28,6 +28,7 @@ export default async function PageObligations({ searchParams }: { searchParams: 
       </header>
       {erreur && <p role="alert" className="font-semibold text-terracotta">{ERREURS[erreur] ?? ERREURS.droits}</p>}
       <p className="text-sm">Échéances indicatives : vérifiez vos statuts et les dates de vos financeurs.</p>
+      <p><Link className="font-semibold underline" href="/calendrier/echeances">Échéances repérées dans vos documents par l’IA</Link></p>
 
       {assos.map((asso) => (
           <Card key={asso.id} className="flex flex-col gap-3">

@@ -12,3 +12,5 @@ export { detecterManques } from "./manques";
 export type { Manque, ManquesPoste } from "./manques";
 export { detecterContradictions } from "./coherence";
 export type { Contradiction } from "./coherence";
+export { extraireEcheances } from "./echeances";
+export type { EcheanceProposee } from "./echeances";
