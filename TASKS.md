@@ -186,3 +186,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T183 | P2 Co-organisation d'un événement entre plusieurs assos | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [ ] T184 | P2 Tests de bout en bout du parcours principal dans un navigateur | pour: sojournerfr | modèle: sonnet | skill: - | zone: tests/e2e | dep: -
 - [ ] T185 | P2 Kit presse : logo, visuels, une page de résumé | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/presse | dep: -
+- [ ] T186 | P2 Statistiques d'usage anonymes pour le pitch | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces/stats | dep: -
