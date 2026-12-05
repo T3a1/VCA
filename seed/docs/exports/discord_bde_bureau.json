@@ -1,0 +1,85 @@
+{
+  "guild": {
+    "id": "1000",
+    "name": "BDE Les Beffrois"
+  },
+  "channel": {
+    "id": "2000",
+    "name": "bureau"
+  },
+  "messages": [
+    {
+      "id": "3000",
+      "timestamp": "2024-03-18T09:12:00+01:00",
+      "author": {
+        "id": "camille",
+        "name": "camille"
+      },
+      "content": "Bilan à chaud : Saveurs du Nord est arrivé avec 1h30 de retard, on change l'an prochain."
+    },
+    {
+      "id": "3001",
+      "timestamp": "2024-03-18T09:20:00+01:00",
+      "author": {
+        "id": "yanis",
+        "name": "yanis"
+      },
+      "content": "Et on a payé 52 couverts pour rien. Jamais de nombre ferme à la signature."
+    },
+    {
+      "id": "3002",
+      "timestamp": "2025-01-14T18:02:00+01:00",
+      "author": {
+        "id": "sarah",
+        "name": "sarah"
+      },
+      "content": "Les Tanneurs ferment à 1h, 150 € l'heure sup. Je visite l'Orangerie jeudi."
+    },
+    {
+      "id": "3003",
+      "timestamp": "2025-01-17T12:45:00+01:00",
+      "author": {
+        "id": "hugo",
+        "name": "hugo"
+      },
+      "content": "L'Orangerie c'est 300 € de plus mais ouverte jusqu'à 4h. On prend."
+    },
+    {
+      "id": "3004",
+      "timestamp": "2025-11-03T20:10:00+01:00",
+      "author": {
+        "id": "louise",
+        "name": "louise"
+      },
+      "content": "Rappel : FSDIE avant le 15 novembre, on s'est fait avoir en 2024."
+    },
+    {
+      "id": "3005",
+      "timestamp": "2026-03-15T11:00:00+01:00",
+      "author": {
+        "id": "mehdi",
+        "name": "mehdi"
+      },
+      "content": "Gala complet ! Seul point noir, le vestiaire : 40 min d'attente."
+    },
+    {
+      "id": "3006",
+      "timestamp": "2026-11-28T19:30:00+01:00",
+      "author": {
+        "id": "mehdi",
+        "name": "mehdi"
+      },
+      "content": "Soirée d'intégration prévue jeudi 17 décembre à la salle polyvalente, ça vous va ?"
+    },
+    {
+      "id": "3007",
+      "timestamp": "2026-11-28T19:42:00+01:00",
+      "author": {
+        "id": "louise",
+        "name": "louise"
+      },
+      "content": "Attention le foot joue souvent le jeudi, à vérifier avec eux."
+    }
+  ],
+  "messageCount": 8
+}
