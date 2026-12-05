@@ -21,3 +21,4 @@
 [12:56] MrLeMaire: T14: genererWiki(assoId, userId?) de '@/lib/ai' -> {crees} ; écrit wiki_fiches (genere_par_ia=true, sources=documents.id)
 [13:04] rorolalcolo: T32: landing en src/app/(public)/page.tsx, src/app/page.tsx supprimé (même route /).
 [13:04] t3a1: T06 en PR #14: asso choisie = getAssoActive() de '@/lib/espaces' (puis getCurrentMember(asso.id)). Nav attendue: /cloud /wiki /assistant /evenements /calendrier
+[13:04] MrLeMaire: T16: askMemory(assoId, question) exporté par '@/lib/ai' -> {answer, sources:[{documentId,title,excerpt}]} ; page /assistant
