@@ -1,0 +1,46 @@
+import { createClient } from "@/lib/supabase/server";
+import type { CurrentMember } from "@/lib/auth";
+
+export type Evenement = {
+  id: string;
+  titre: string;
+  description: string | null;
+  lieu: string | null;
+  debut: string;
+  fin: string;
+  publie_le: string | null;
+  assos: { nom: string } | null;
+};
+
+const COLONNES = "id, titre, description, lieu, debut, fin, publie_le, assos(nom)";
+
+export const peutGerer = (membre: CurrentMember) =>
+  membre.role === "bureau" || membre.role === "admin_espace";
+
+export async function listerEvenements(espaceId: string): Promise<Evenement[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("evenements")
+    .select(COLONNES)
+    .eq("espace_id", espaceId)
+    .order("debut");
+  if (error) throw new Error(`evenements: ${error.message}`);
+  return data as unknown as Evenement[];
+}
+
+export async function lireEvenement(id: string): Promise<Evenement | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("evenements").select(COLONNES).eq("id", id).maybeSingle();
+  return data as unknown as Evenement | null;
+}
+
+/** Assos pour lesquelles le membre peut créer un événement. */
+export async function assosGerables(membre: CurrentMember): Promise<{ id: string; nom: string }[]> {
+  if (!peutGerer(membre)) return [];
+  const supabase = await createClient();
+  let requete = supabase.from("assos").select("id, nom").eq("espace_id", membre.espaceId);
+  if (membre.role !== "admin_espace") requete = requete.eq("id", membre.assoId!);
+  const { data, error } = await requete.order("nom");
+  if (error) throw new Error(`assos: ${error.message}`);
+  return data;
+}
