@@ -1,5 +1,5 @@
 // Génération de texte via l'API Gemini (offre gratuite). Les noms `askClaude` sont conservés.
-export const CLAUDE_MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+export const CLAUDE_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -13,6 +13,7 @@ export async function askClaude(opts: {
   const requete = () =>
     fetch(`https://generativelanguage.googleapis.com/v1beta/models/${CLAUDE_MODEL}:generateContent`, {
       method: "POST",
+      signal: AbortSignal.timeout(30_000),
       headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
       body: JSON.stringify({
         systemInstruction: opts.system ? { parts: [{ text: opts.system }] } : undefined,
