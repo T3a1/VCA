@@ -146,3 +146,4 @@
 [16:15] sojournerfr: T184 fait : e2e navigateur | utilise: npm run test:e2e (.env.local, données de démo) | à faire par un autre: rien
 [16:16] Gin_Thomas: T86 fait : RLS isolée (337 contrôles) + faille de lien signé corrigée | utilise: cheminDeLAsso de '@/lib/cloud/fichiers' avant tout createSignedUrl ; npm run test:isolation | à faire par un autre: relancer le test après les migrations en attente
 [16:17] sojournerfr: T178 fait : contrastes corrigés | utilise: terracotta #a84826, sauge #646b41 | à faire par un autre: test clavier + VoiceOver (humain), valider les couleurs
+[16:17] sojournerfr: T148 en attente : grille prête (docs/recette/utilisabilite.md) | utilise: rien | à faire par un autre: humain fait les 3 tests, la tâche reste [~]
