@@ -68,7 +68,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T65 | Tableau de bord de l'asso : prochains événements, conflits, échéances et passation en cours | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [x] T66 | Mobile et messages d'erreur en ligne : événements, calendrier et passation utilisables sur téléphone, aucun écran d'erreur brut | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements, src/app/calendrier | dep: -
 - [x] T67 | P0 Assistant : conversation avec suivi (historique, questions de relance) testée sur 10 échanges | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
-- [r] T68 | P0 Import multiple et glisser-déposer avec progression et reprise sur erreur | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
+- [x] T68 | P0 Import multiple et glisser-déposer avec progression et reprise sur erreur | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [x] T69 | P0 Événement de bout en bout en ligne : création, conflit, suggestion de date, Discord, posts | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [x] T70 | P0 Recette par rôle sur la démo en ligne (6 comptes) : grille de tests et bugs au board | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/recette | dep: -
 - [ ] T71 | P0 Landing complète : problème, modules avec captures, témoignages fictifs signalés, bouton démo | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public) | dep: -
