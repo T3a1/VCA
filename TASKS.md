@@ -94,3 +94,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T91 | P0 Génération du wiki complète et idempotente (pas de doublons, mise à jour des fiches) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T92 | P0 Documents : renommer, déplacer, supprimer avec leurs extraits et confirmation | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [ ] T93 | P0 Checklist d'organisation par événement avec responsables et échéances | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
+- [ ] T94 | P0 Scénario de démo minuté sur les vraies données avec plan B pour chaque étape | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/pitch | dep: -
