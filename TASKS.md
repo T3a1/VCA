@@ -174,3 +174,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T171 | P2 QR code de pointage à l'entrée et statistiques de présence | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
 - [ ] T172 | P2 Modèles d'asso (BDE, sport, solidaire) : dossiers et checklists préremplis | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed | dep: -
 - [ ] T173 | P2 Page « Fonctionnalités » détaillée avec captures | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public)/fonctionnalites | dep: -
+- [ ] T174 | P2 Double authentification optionnelle pour le bureau | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/auth/mfa | dep: -
