@@ -138,3 +138,4 @@
 [16:10] sojournerfr: T190 fait : contrats et assurances | utilise: /contrats, migration 20261205232000_contrats.sql | à faire par un autre: t3a1 applique la migration
 [16:11] sojournerfr: T196 fait : suggestions hors partiels/vacances | utilise: PERIODES et periode() dans lib/calendrier/conflits | à faire par un autre: rien
 [16:12] MrLeMaire: T145 fait : /wiki/[id]/versions (diff + restaurer) ; MIGRATION 20261206160000_wiki_versions.sql (trigger d'archivage) à appliquer | utilise: rien | à faire par un autre: appliquer la migration
+[16:12] sojournerfr: T200 fait : FAQ nouveaux élus | utilise: docs/guide/faq.md | à faire par un autre: relecture humaine
