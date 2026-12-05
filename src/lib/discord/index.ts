@@ -26,11 +26,23 @@ async function poster(url: string, corps: unknown, headers: Record<string, strin
 
 const horodatage = (iso: string) => `<t:${Math.floor(Date.parse(iso) / 1000)}:F>`;
 
-/** Poste l'annonce via le webhook et renvoie l'id du message. */
-export async function envoyerMessage(e: EvenementDiscord): Promise<string> {
+/** Poste un texte via le webhook et renvoie l'id du message. */
+export async function envoyerWebhook(contenu: string): Promise<string> {
   const webhook = process.env.DISCORD_WEBHOOK_URL;
   if (!webhook) throw new Error("DISCORD_WEBHOOK_URL manquante");
 
+  const url = new URL(webhook);
+  url.searchParams.set("wait", "true"); // sans ça, Discord ne renvoie pas le message
+  // allowed_mentions vide : un titre contenant @everyone ne notifie personne.
+  const { id } = await poster(url.toString(), {
+    content: contenu.slice(0, 2000),
+    allowed_mentions: { parse: [] },
+  });
+  return id;
+}
+
+/** Poste l'annonce d'un événement et renvoie l'id du message. */
+export async function envoyerMessage(e: EvenementDiscord): Promise<string> {
   const contenu = [
     `📣 **${e.titre}**${e.asso ? ` — ${e.asso}` : ""}`,
     `🗓️ ${horodatage(e.debut)} → ${horodatage(e.fin)}`,
@@ -38,14 +50,9 @@ export async function envoyerMessage(e: EvenementDiscord): Promise<string> {
     e.description && `\n${e.description}`,
   ]
     .filter(Boolean)
-    .join("\n")
-    .slice(0, 2000);
+    .join("\n");
 
-  const url = new URL(webhook);
-  url.searchParams.set("wait", "true"); // sans ça, Discord ne renvoie pas le message
-  // allowed_mentions vide : un titre contenant @everyone ne notifie personne.
-  const { id } = await poster(url.toString(), { content: contenu, allowed_mentions: { parse: [] } });
-  return id;
+  return envoyerWebhook(contenu);
 }
 
 /** Crée l'événement programmé du serveur (type externe) et renvoie son id. */
