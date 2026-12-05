@@ -212,3 +212,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T209 | P0 Menu regroupé avec les nouveaux modules mergés | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/wiki/liens.ts, src/components/ui | dep: -
 - [r] T210 | P0 Rejouer test:e2e et la recette par rôle sur https://assohub.vercel.app (connexion réparée) | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/recette, tests/e2e | dep: -
 - [r] T211 | P1 Vérifier /contrats et le scénario minuté ; demo:reset SEULEMENT après accord de t3a1 | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/pitch | dep: -
+- [ ] T212 | (proposée) P0 Kit UI : en-tête de page, tuile chiffre, onglets, barre de progression, avatar, icônes SVG | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
