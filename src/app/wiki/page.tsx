@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { AppLayout, Badge, Button, Card, Input } from "@/components/ui";
+import { Cadre } from "@/app/accueil/Cadre";
+import { Badge, Button, Card, Input } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
+import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { GenererWiki } from "./GenererWiki";
-import { LIENS } from "./liens";
 
 const CATEGORIES = [
   { cle: "procedure", label: "Procédures" },
@@ -15,7 +16,7 @@ const CATEGORIES = [
 export default async function Wiki({ searchParams }: { searchParams: Promise<{ erreur?: string; q?: string }> }) {
   const { erreur, q: recherche } = await searchParams;
   const mot = (recherche ?? "").trim().replace(/[%,()]/g, " ").slice(0, 60);
-  const membre = await requireMember();
+  const membre = await requireMember((await getAssoActive())?.id);
   const supabase = await createClient();
   let requete = supabase.from("wiki_fiches").select("id, categorie, titre, genere_par_ia").order("titre");
   if (mot) requete = requete.or(`titre.ilike.%${mot}%,contenu.ilike.%${mot}%`);
@@ -23,7 +24,7 @@ export default async function Wiki({ searchParams }: { searchParams: Promise<{ e
   const { data: fiches } = await requete;
 
   return (
-    <AppLayout liens={LIENS}>
+    <Cadre>
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-4xl">Wiki</h1>
         {membre.role === "bureau" && (
@@ -74,6 +75,6 @@ export default async function Wiki({ searchParams }: { searchParams: Promise<{ e
           );
         })}
       </div>
-    </AppLayout>
+    </Cadre>
   );
 }

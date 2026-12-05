@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { AppLayout, Badge, Button, Card, Input, Mascotte } from "@/components/ui";
+import { Cadre } from "@/app/accueil/Cadre";
+import { Badge, Button, Card, Input, Mascotte } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
-import { LIENS } from "../wiki/liens";
 import { Apercu } from "./Apercu";
 import { BoutonEnvoi } from "./BoutonEnvoi";
 import { creerDossier, creerDossiersParPoste, deposerFichier, telechargerFichier } from "./actions";
@@ -35,10 +35,10 @@ export default async function CloudPage({
 
   if (!assoId) {
     return (
-      <AppLayout liens={LIENS}>
+      <Cadre>
         <h1 className="text-4xl">Cloud</h1>
         <p className="mt-4">Choisissez une association pour voir ses dossiers.</p>
-      </AppLayout>
+      </Cadre>
     );
   }
 
@@ -78,7 +78,7 @@ export default async function CloudPage({
   const bureau = role === "bureau";
 
   return (
-    <AppLayout liens={LIENS}>
+    <Cadre>
       <h1 className="text-3xl md:text-4xl">
         Cloud de <span className="surligne">passation</span>
       </h1>
@@ -225,6 +225,6 @@ export default async function CloudPage({
           </section>
         )}
       </div>
-    </AppLayout>
+    </Cadre>
   );
 }

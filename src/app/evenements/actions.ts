@@ -2,11 +2,9 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
 import { requireMember } from "@/lib/auth";
 import { analyserCreneau } from "@/lib/calendrier";
 import { creerEvenementProgramme, envoyerMessage, publicationManquantes } from "@/lib/discord";
-import { COOKIE_ASSO, getContexte } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { formaterPeriode, parisVersIso } from "./dates";
 import { gereEvenement, lireEvenement } from "./donnees";
@@ -83,16 +81,6 @@ export async function supprimerEvenement(id: string, formData: FormData) {
   const { data, error } = await supabase.from("evenements").delete().eq("id", id).select("id");
   if (error || data.length === 0) redirect(`/evenements/${id}?erreur=suppression`);
   revalidatePath("/evenements");
-  redirect("/evenements");
-}
-
-/** Comme le sélecteur de /espaces, mais en restant sur les événements. */
-export async function changerAsso(formData: FormData) {
-  const { mesAssos } = await getContexte();
-  const asso = mesAssos.find((a) => a.id === formData.get("asso"));
-  if (asso) {
-    (await cookies()).set(COOKIE_ASSO, asso.id, { httpOnly: true, sameSite: "lax", path: "/" });
-  }
   redirect("/evenements");
 }
 

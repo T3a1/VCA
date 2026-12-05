@@ -1,10 +1,9 @@
-import { AppLayout } from "@/components/ui";
+import { Cadre } from "@/app/accueil/Cadre";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { getAssoActive } from "@/lib/espaces";
 import Link from "next/link";
 import { Passation, type PassationData } from "./Passation";
-import { LIENS } from "@/app/wiki/liens";
 import { Demarrer } from "./Demarrer";
 
 
@@ -18,7 +17,7 @@ export default async function PagePassation() {
   const passations = (data ?? []) as PassationData[];
   const peut = m.role === "bureau" || m.role === "ancien";
   return (
-    <AppLayout liens={LIENS}>
+    <Cadre>
       <h1 className="mb-2 text-4xl">Passation{asso ? ` — ${asso.nom}` : ""}</h1>
       <p className="mb-3 text-brun/80">Checklist par poste, entretien guidé avec le sortant, fiche de poste.</p>
       <p className="mb-6 flex flex-wrap gap-4 font-semibold text-terracotta">
@@ -35,6 +34,6 @@ export default async function PagePassation() {
           {passations.map((p) => <Passation key={p.id} p={p} />)}
         </div>
       )}
-    </AppLayout>
+    </Cadre>
   );
 }

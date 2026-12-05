@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AppLayout, Badge, Button, Card, Input } from "@/components/ui";
+import { Cadre } from "@/app/accueil/Cadre";
+import { Badge, Button, Card, Input } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { enregistrerFiche } from "../actions";
-import { LIENS } from "../liens";
 
 export default async function Fiche({
   params,
@@ -14,11 +14,12 @@ export default async function Fiche({
   searchParams: Promise<{ edition?: string }>;
 }) {
   const [{ id }, { edition }] = await Promise.all([params, searchParams]);
-  const membre = await requireMember();
+  await requireMember();
   const supabase = await createClient();
 
   const { data: fiche } = await supabase.from("wiki_fiches").select("*").eq("id", id).maybeSingle();
   if (!fiche) notFound();
+  const membre = await requireMember(fiche.asso_id);
 
   const { data: docs } = fiche.sources?.length
     ? await supabase.from("documents").select("id, titre").in("id", fiche.sources)
@@ -28,7 +29,7 @@ export default async function Fiche({
   const enEdition = peutEditer && edition === "1";
 
   return (
-    <AppLayout liens={LIENS}>
+    <Cadre>
       <Link href="/wiki" className="text-sm underline">← Wiki</Link>
       <div className="mt-2 mb-6 flex items-center gap-3">
         <h1 className="text-4xl">{fiche.titre}</h1>
@@ -83,6 +84,6 @@ export default async function Fiche({
           )}
         </div>
       )}
-    </AppLayout>
+    </Cadre>
   );
 }

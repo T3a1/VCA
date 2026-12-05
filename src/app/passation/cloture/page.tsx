@@ -1,8 +1,8 @@
-import { AppLayout, Badge, Button, Card } from "@/components/ui";
+import { Cadre } from "@/app/accueil/Cadre";
+import { Badge, Button, Card } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
-import { LIENS } from "../../wiki/liens";
 import { cloturerPassation } from "./actions";
 
 const ERREURS: Record<string, string> = {
@@ -42,7 +42,7 @@ export default async function CloturePage({
   const autorise = role === "bureau" || role === "admin_espace";
 
   return (
-    <AppLayout liens={LIENS}>
+    <Cadre>
       <div className="flex max-w-2xl flex-col gap-6">
         <h1 className="text-4xl">
           Clôturer la <span className="surligne">passation</span>
@@ -88,6 +88,6 @@ export default async function CloturePage({
           params.ok === undefined && <p>{ERREURS.droits}</p>
         )}
       </div>
-    </AppLayout>
+    </Cadre>
   );
 }

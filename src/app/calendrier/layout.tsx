@@ -1,6 +1,5 @@
-import { AppLayout } from "@/components/ui";
-import { LIENS } from "../wiki/liens";
+import { Cadre } from "@/app/accueil/Cadre";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <AppLayout liens={LIENS}>{children}</AppLayout>;
+  return <Cadre>{children}</Cadre>;
 }

@@ -10,7 +10,7 @@ export async function seConnecter(formData: FormData) {
     password: String(formData.get("password") ?? ""),
   });
   if (error) redirect("/connexion?erreur=identifiants");
-  redirect("/espaces");
+  redirect("/accueil");
 }
 
 export async function seDeconnecter() {

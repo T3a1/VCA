@@ -1,4 +1,5 @@
 export const LIENS = [
+  { href: "/accueil", label: "Accueil" },
   { href: "/espaces", label: "Espace" },
   { href: "/cloud", label: "Cloud" },
   { href: "/wiki", label: "Wiki" },

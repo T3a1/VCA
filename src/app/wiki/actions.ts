@@ -4,12 +4,13 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { genererWiki } from "@/lib/ai";
 import { requireMember } from "@/lib/auth";
+import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 
 const PEUT_ECRIRE = ["bureau", "ancien"];
 
 export async function enregistrerFiche(formData: FormData) {
-  const membre = await requireMember();
+  const membre = await requireMember((await getAssoActive())?.id);
   if (!PEUT_ECRIRE.includes(membre.role)) redirect("/wiki");
   const id = String(formData.get("id") ?? "");
   const titre = String(formData.get("titre") ?? "").trim();
@@ -27,7 +28,7 @@ export async function enregistrerFiche(formData: FormData) {
 }
 
 export async function regenererWiki() {
-  const membre = await requireMember();
+  const membre = await requireMember((await getAssoActive())?.id);
   if (membre.role !== "bureau" || !membre.assoId) redirect("/wiki");
   try {
     await genererWiki(membre.assoId, membre.userId);

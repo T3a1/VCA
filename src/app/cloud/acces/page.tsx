@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { AppLayout, Badge, Button, Card, Input } from "@/components/ui";
+import { Cadre } from "@/app/accueil/Cadre";
+import { Badge, Button, Card, Input } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
-import { LIENS } from "../../wiki/liens";
 import { POSTES } from "../postes";
 import { ajouterAcces, transfererAcces } from "./actions";
 
@@ -26,10 +26,10 @@ export default async function AccesPage({
 
   if (!assoId || (role !== "bureau" && role !== "ancien")) {
     return (
-      <AppLayout liens={LIENS}>
+      <Cadre>
         <h1 className="text-4xl">Accès à transmettre</h1>
         <p className="mt-4">Cette liste est réservée au bureau et aux anciens de l'association.</p>
-      </AppLayout>
+      </Cadre>
     );
   }
 
@@ -58,7 +58,7 @@ export default async function AccesPage({
   const nomPoste = (poste: string) => POSTES.find((p) => p.poste === poste)?.nom ?? poste;
 
   return (
-    <AppLayout liens={LIENS}>
+    <Cadre>
       <Link href={`/cloud?asso=${assoId}`} className="font-semibold underline">
         Retour au cloud
       </Link>
@@ -148,6 +148,6 @@ export default async function AccesPage({
           </form>
         </Card>
       )}
-    </AppLayout>
+    </Cadre>
   );
 }
