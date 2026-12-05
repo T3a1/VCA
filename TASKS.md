@@ -130,3 +130,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T127 | P1 Détection des contradictions entre documents (montants, contacts, dates) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/coherence | dep: -
 - [ ] T128 | P1 Versions de documents : remplacer un fichier en gardant l'historique | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [ ] T129 | P1 Réunions (2/2) : compte rendu structuré par IA depuis des notes, décisions et actions | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/reunions | dep: -
+- [ ] T130 | P1 Assemblée générale : checklist, convocation, quorum et PV pré-rempli | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/ag | dep: -
