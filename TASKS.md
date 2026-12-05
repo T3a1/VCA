@@ -116,7 +116,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T113 | P1 Matériel : inventaire, prêts entre assos et retours | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/materiel | dep: -
 - [x] T114 | P1 Recherche globale (documents, wiki, événements, membres) avec raccourci clavier | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
 - [x] T115 | P1 Page « Brief du nouveau bureau » : synthèse IA des priorités, risques et échéances | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/brief | dep: -
-- [ ] T116 | P1 Trésorerie (3/3) : graphiques prévu/réel et export CSV pour le bilan | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
+- [~] T116 | P1 Trésorerie (3/3) : graphiques prévu/réel et export CSV pour le bilan | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
 - [ ] T117 | P1 Dupliquer un ancien événement avec checklist et budget indicatif | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [x] T118 | P1 Mandats et élections : dates, composition du bureau, historique des anciens | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/mandats | dep: -
 - [ ] T119 | P1 Visite guidée interactive à la première connexion | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/visite | dep: -
