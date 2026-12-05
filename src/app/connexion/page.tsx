@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { seConnecter } from "@/lib/auth/actions";
 
 const ERREURS: Record<string, string> = {
@@ -32,6 +33,9 @@ export default async function Connexion({ searchParams }: { searchParams: Promis
           Se connecter
         </button>
       </form>
+      <Link href="/connexion/oubli" className="font-semibold underline">
+        Mot de passe oublié ?
+      </Link>
     </main>
   );
 }

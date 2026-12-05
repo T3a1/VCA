@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { seDeconnecter } from "@/lib/auth/actions";
 import { getContexte } from "@/lib/espaces";
@@ -31,9 +32,14 @@ export async function Entete() {
       ) : (
         <span />
       )}
-      <form action={seDeconnecter}>
-        <Button variant="secondaire">Se déconnecter</Button>
-      </form>
+      <div className="flex flex-wrap items-center gap-3">
+        <Link href="/compte" className="font-semibold underline">
+          Mon compte
+        </Link>
+        <form action={seDeconnecter}>
+          <Button variant="secondaire">Se déconnecter</Button>
+        </form>
+      </div>
     </header>
   );
 }
