@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { cache } from "react";
+import { createClient, getUtilisateur } from "@/lib/supabase/server";
 
 export const COOKIE_ASSO = "asso_active";
 
@@ -19,11 +20,9 @@ export type Asso = {
  * `mesAssos` : celles dont il est membre, toutes celles de l'espace pour un admin.
  * `active` : celle choisie dans le sélecteur, sinon la première.
  */
-export async function getContexte() {
+export const getContexte = cache(async () => {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUtilisateur();
   if (!user) redirect("/connexion");
 
   const [espaces, assos, membres] = await Promise.all([
@@ -50,7 +49,7 @@ export async function getContexte() {
     active,
     membres: membres.data!,
   };
-}
+});
 
 /** Asso choisie dans le sélecteur, à utiliser par les autres modules. */
 export async function getAssoActive(): Promise<Asso | null> {

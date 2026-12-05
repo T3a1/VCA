@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { cache } from "react";
+import { createClient, getUtilisateur } from "@/lib/supabase/server";
 
 export type Role = "admin_espace" | "bureau" | "ancien" | "membre";
 
@@ -16,11 +17,9 @@ export type CurrentMember = {
  * Avec `assoId` : son rôle dans cette asso (un admin de l'espace y a accès en `admin_espace`).
  * Sans : sa première appartenance à une asso, sinon son rôle d'admin d'espace.
  */
-export async function getCurrentMember(assoId?: string): Promise<CurrentMember | null> {
+export const getCurrentMember = cache(async (assoId?: string): Promise<CurrentMember | null> => {
   const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const user = await getUtilisateur();
   if (!user) return null;
 
   const { data, error } = await supabase
@@ -47,7 +46,7 @@ export async function getCurrentMember(assoId?: string): Promise<CurrentMember |
     role: membre.role as Role,
     poste: membre.poste,
   };
-}
+});
 
 /** Comme getCurrentMember, mais redirige vers /connexion si absent. */
 export async function requireMember(assoId?: string): Promise<CurrentMember> {

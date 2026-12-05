@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 
 /** Client Supabase de l'utilisateur connecté (RLS appliquée). Serveur uniquement. */
 export async function createClient() {
@@ -21,3 +22,12 @@ export async function createClient() {
     },
   );
 }
+
+/** Utilisateur connecté, vérifié une seule fois par rendu (cache React, jamais partagé entre requêtes). */
+export const getUtilisateur = cache(async () => {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  return user;
+});
