@@ -117,3 +117,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T114 | P1 Recherche globale (documents, wiki, événements, membres) avec raccourci clavier | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
 - [ ] T115 | P1 Page « Brief du nouveau bureau » : synthèse IA des priorités, risques et échéances | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/brief | dep: -
 - [ ] T116 | P1 Trésorerie (3/3) : graphiques prévu/réel et export CSV pour le bilan | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
+- [ ] T117 | P1 Dupliquer un ancien événement avec checklist et budget indicatif | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
