@@ -229,3 +229,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T226 | P0 Sécurité finale : secrets dans l'historique, en-têtes HTTP, routes API sans session, rapport et corrections | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/securite, src/app/api | dep: -
 - [ ] T227 | (proposée) P1 Assistant : panneau latéral montrant le passage source surligné à côté de la réponse | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T228 | (proposée) P1 Frise de l'asso : événements, documents et décisions par année, filtrable | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/frise | dep: T212
+- [ ] T229 | (proposée) P1 Assistant partout : bulle sur chaque page avec questions suggérées selon l'écran | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/bulle | dep: -
