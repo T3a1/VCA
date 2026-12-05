@@ -187,7 +187,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T184 | P2 Tests de bout en bout du parcours principal dans un navigateur | pour: sojournerfr | modèle: sonnet | skill: - | zone: tests/e2e | dep: -
 - [ ] T185 | P2 Kit presse : logo, visuels, une page de résumé | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/presse | dep: -
 - [ ] T186 | P2 Statistiques d'usage anonymes pour le pitch | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces/stats | dep: -
-- [~] T187 | P2 Jeu d'évaluation des réponses IA relançable, avec score avant et après | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/eval | dep: -
+- [r] T187 | P2 Jeu d'évaluation des réponses IA relançable, avec score avant et après | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/eval | dep: -
 - [ ] T188 | P2 Subventions : suivi des demandes, montants, pièces et échéances | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie/subventions | dep: -
 - [ ] T189 | P2 Récapitulatif hebdomadaire envoyé sur Discord et par mail | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
 - [x] T190 | P2 Assurances et contrats : échéances et alertes de renouvellement | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/contrats | dep: -
