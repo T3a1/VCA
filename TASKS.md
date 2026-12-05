@@ -108,7 +108,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T105 | P0 Page de santé : base, clé IA, Discord, avec diagnostic réservé à l'admin | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/api/sante | dep: -
 - [ ] T106 | P0 Dossier de rendu : 3 liens vérifiés en navigation privée, repo public, sans secret | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/rendu | dep: -
 - [r] T107 | P1 Résumé automatique de chaque document importé, affiché dans le wiki et la recherche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
-- [r] T108 | P1 Trésorerie (1/3) : migration budgets et dépenses avec RLS, SQL à signaler au chef | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/migrations | dep: -
+- [x] T108 | P1 Trésorerie (1/3) : migration budgets et dépenses avec RLS, SQL à signaler au chef | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/migrations | dep: -
 - [r] T109 | P1 Inscriptions : lien public, capacité, liste des participants et export CSV | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
 - [x] T110 | P1 Détection des manques : sujets de passation sans document, avec suggestions à compléter | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/manques | dep: -
 - [r] T111 | P1 Trésorerie (2/3) : budget par événement, dépenses, solde et justificatifs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
