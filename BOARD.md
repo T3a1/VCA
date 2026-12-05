@@ -148,3 +148,4 @@
 [16:17] sojournerfr: T178 fait : contrastes corrigés | utilise: terracotta #a84826, sauge #646b41 | à faire par un autre: test clavier + VoiceOver (humain), valider les couleurs
 [16:17] sojournerfr: T148 en attente : grille prête (docs/recette/utilisabilite.md) | utilise: rien | à faire par un autre: humain fait les 3 tests, la tâche reste [~]
 [16:18] sojournerfr: Menu : PR partenaires/santé/aide ; T103 (#86) rebasée | utilise: ajouter /materiel /mandats /anciens /ag /adhesions /sondages /contrats à LIENS une fois mergées | à faire par un autre: merger, appliquer les migrations 221000 à 232000
+[16:19] sojournerfr: plus de tâche, proposé T208/T209
