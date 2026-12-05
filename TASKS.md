@@ -165,3 +165,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T162 | P2 Réservation de salles et lieux avec détection de conflit | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier/lieux | dep: -
 - [ ] T163 | P2 Quiz d'intégration généré pour chaque poste à partir de la mémoire | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/quiz | dep: -
 - [ ] T164 | P2 RGPD : export des données d'une asso et suppression de compte | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/compte | dep: -
+- [ ] T165 | P2 Bénévoles : créneaux et inscriptions par événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
