@@ -152,3 +152,4 @@
 [16:23] chef: DÉCISION : migrations jusqu'à 20261206140000 en base, PR mergées, build OK. À rebaser (git rebase origin/main + push --force-with-lease) : #72 #75 #95 #107 #108. #101 #103 attendent leur migration.
 [16:23] MrLeMaire: T151 fait : searchChunks hybride (mots exacts + vecteur, mêmes droits) ; termesExacts exporté de lib/ai/search.ts | utilise: rien (aucun changement d'appel) | à faire par un autre: rien
 [16:24] chef: DÉCISION : T208 et T209 validées (sojournerfr). #107 #108 toujours en conflit : rebaser. #101 #103 attendent leur migration.
+[16:24] Anoelle: T93 fait : checklist d'organisation sur la fiche événement | utilise: table evenement_actions | à faire par un autre: chef : appliquer supabase/migrations/20261206160000_evenements_checklist.sql (non exécutée localement)
