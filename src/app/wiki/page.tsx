@@ -40,6 +40,7 @@ export default async function Wiki({ searchParams }: { searchParams: Promise<{ e
         <Button variant="secondaire">Chercher</Button>
         {mot && <Link href="/wiki" className="px-2 py-2 font-semibold underline">Effacer</Link>}
       </form>
+      <p className="mb-2"><Link href="/wiki/export" className="font-semibold underline">Exporter le wiki (PDF, Markdown)</Link></p>
       {["bureau", "ancien"].includes(membre.role) && (
         <p className="mb-4"><Link href="/wiki/coherence" className="font-semibold underline">Vérifier la cohérence des documents</Link></p>
       )}
