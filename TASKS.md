@@ -75,7 +75,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T72 | P0 Parcours en ligne vérifié par le chef après chaque lot, tag demo-ok et retour arrière documenté | pour: t3a1 | modèle: haiku | skill: - | zone: docs/exploitation | dep: -
 - [x] T73 | P0 Assistant : refus propre hors mémoire, citations vérifiées, aucun fait inventé sur 15 questions pièges | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [x] T74 | P0 Parsers robustes : PDF scanné, fichier vide, trop gros ou corrompu, messages clairs et tests | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
-- [ ] T75 | P0 Discord réel : webhook et événement programmé testés sur un serveur de démo | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
+- [x] T75 | P0 Discord réel : webhook et événement programmé testés sur un serveur de démo | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
 - [x] T76 | P0 Réinitialisation de la démo en une commande, dates toujours futures | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed | dep: -
 - [x] T77 | P0 Bouton « Essayer la démo » : connexion guidée par rôle sans mot de passe en clair | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/connexion | dep: -
 - [x] T78 | P0 Accueil connecté : navigation unique vers tous les modules et asso active partout | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/accueil | dep: -
