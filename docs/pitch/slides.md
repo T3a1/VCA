@@ -28,7 +28,7 @@ Une plateforme unique qui centralise la gestion du BDE et guide les nouveaux bur
 Découvrir → Comprendre → Agir → Transmettre
 
 ## 6. La passation en direct
-Démo : l'ancien bureau prépare la passation, le nouveau bureau pose une question à l'assistant et retrouve la source.
+Démo (≈ 5 min, voir `demo.md`) : Sarah transmet, Mehdi demande « Quel traiteur pour le gala et à quel prix ? » à l'assistant et retrouve la source.
 
 ## 7. Fonctionnalités clés
 - Événements : planification, billetterie, check-lists
