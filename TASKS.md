@@ -150,3 +150,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T147 | P1 Visuel d'affiche généré dans la DA, téléchargeable | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements/affiche | dep: -
 - [ ] T148 | P1 Tests d'utilisabilité avec 3 personnes externes et corrections prioritaires | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/recette | dep: -
 - [ ] T149 | P1 Notifications visuelles et confirmations homogènes | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
+- [ ] T150 | P1 Demandes des assos vers l'admin d'espace (salle, subvention) avec suivi | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/demandes | dep: -
