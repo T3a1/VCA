@@ -24,7 +24,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T21 | (P2) Calendrier partagé de l'espace : vue mois, événements de toutes les assos | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T17
 - [x] T22 | Détection de conflits entre assos (même soir/lieu) : fonction checkConflicts + alerte + suggestion de date | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: T02, T05
 - [x] T23 | (P2) Obligations par type d'asso (AG, préfecture, assurance, comptes, subventions) : référentiel + échéances | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T21
-- [ ] T24 | Passation de bout en bout (1/2) : checklist par poste + entretien guidé IA avec le sortant -> fiche de poste enregistrée | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: -
+- [~] T24 | Passation de bout en bout (1/2) : checklist par poste + entretien guidé IA avec le sortant -> fiche de poste enregistrée | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: -
 - [x] T25 | annulée (fusionnée dans T24) | pour: MrLeMaire | modèle: haiku | skill: - | zone: - | dep: -
 - [ ] T26 | Passation (2/2) : clôture dans src/app/passation/cloture (rôles actuel/ancien basculés, accès transférés via T13, droits vérifiés) + liens Passation et Calendrier dans toutes les sidebars | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/passation/cloture, layouts | dep: -
 - [x] T27 | Contenu fictif Campus Lille : BDE, club de foot, asso caritative, 3 ans de docs (CR d'AG, devis traiteur gala, procédures) + export Discord JSON + WhatsApp .txt | pour: sojournerfr | modèle: sonnet | skill: - | zone: seed/docs | dep: -
