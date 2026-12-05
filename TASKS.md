@@ -152,3 +152,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T149 | P1 Notifications visuelles et confirmations homogènes | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T150 | P1 Demandes des assos vers l'admin d'espace (salle, subvention) avec suivi | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/demandes | dep: -
 - [ ] T151 | P1 Recherche hybride mot-clé et vecteur pour noms propres et montants | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
+- [ ] T152 | P1 Import d'un export Slack et de mails .eml | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
