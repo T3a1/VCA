@@ -1,11 +1,28 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { attente, categorie } from "@/lib/debit";
 
 const PUBLIC = ["/", "/connexion", "/connexion/oubli", "/connexion/confirmer"];
 
 /** Rafraîchit la session Supabase et protège les pages privées. */
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  const limite = request.headers.has("next-router-prefetch") ? null : categorie(request.method, pathname);
+  if (limite) {
+    // Sur Vercel, x-forwarded-for est posé par la plateforme.
+    const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "inconnue";
+    const secondes = attente(`${limite.nom}:${ip}`, limite.max);
+    if (secondes) {
+      return new NextResponse(`Trop de requêtes, réessayez dans ${secondes} s.`, {
+        status: 429,
+        headers: { "Retry-After": String(secondes), "Content-Type": "text/plain; charset=utf-8" },
+      });
+    }
+  }
+  // Les routes /api vérifient elles-mêmes leurs droits.
+  if (pathname.startsWith("/api/")) return NextResponse.next();
+
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   let response = NextResponse.next({ request });
@@ -34,5 +51,5 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
-// Les routes /api vérifient elles-mêmes leurs droits (cron, webhooks).
-export const config = { matcher: ["/((?!api|_next|.*\\..*).*)"] };
+// Les routes /api vérifient elles-mêmes leurs droits (cron, webhooks) : seul /api/assistant passe ici, pour sa limite.
+export const config = { matcher: ["/((?!api|_next|.*\\..*).*)", "/api/assistant"] };
