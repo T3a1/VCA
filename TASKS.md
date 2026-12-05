@@ -15,7 +15,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T12 | Pipeline d'ingestion : upload -> parse -> masque -> chunks + embeddings en base | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T08, T09, T11
 - [ ] T13 | Liste « accès à transmettre » (service, détenteur, jamais de mot de passe) + bouton transférer au nouveau bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T09
 - [x] T14 | Génération IA des fiches wiki (procédures, contacts, partenaires, décisions) depuis les chunks, avec sources | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: T08
-- [ ] T15 | Pages wiki : liste par catégorie, fiche éditable, sources cliquables | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: T04, T14
+- [~] T15 | Pages wiki : liste par catégorie, fiche éditable, sources cliquables | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: T04, T14
 - [r] T16 | Assistant Q&A sourcé (RAG) : chat, réponse avec citations vers les documents | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: T08
 - [~] T17 | Événements : formulaire de création, liste, page événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T04, T05
 - [ ] T18 | Publication Discord : message via webhook + événement programmé via bot | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T17
