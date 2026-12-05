@@ -5,7 +5,7 @@ import { getContexte } from "@/lib/espaces";
 
 export default async function PageEspace({ params }: { params: Promise<{ espace: string }> }) {
   const { espace: slug } = await params;
-  const { espaces, assos, mesAssos } = await getContexte();
+  const { espaces, assos, mesAssos, membres } = await getContexte();
   const espace = espaces.find((e) => e.slug === slug);
   if (!espace) notFound();
   const annuaire = assos.filter((a) => a.espace_id === espace.id);
@@ -16,6 +16,11 @@ export default async function PageEspace({ params }: { params: Promise<{ espace:
         <span className="surligne">{espace.nom}</span>
       </h1>
       {espace.description && <p className="mt-2">{espace.description}</p>}
+      {membres.some((m) => m.role === "admin_espace" && m.espace_id === espace.id) && (
+        <Link href={`/espaces/${espace.slug}/admin`} className="mt-3 inline-block font-semibold underline">
+          Tableau de bord admin →
+        </Link>
+      )}
       <h2 className="mt-8 text-2xl">Annuaire des assos</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {annuaire.map((a) => (
