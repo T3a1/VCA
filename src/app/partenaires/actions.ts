@@ -39,3 +39,31 @@ export async function noterEchange(f: FormData) {
   });
   terminer(error);
 }
+
+export async function ajouterConvention(f: FormData) {
+  const { asso, ecrit } = await contexte();
+  const titre = texte(f, "titre");
+  const echeance = texte(f, "echeance");
+  if (!ecrit || !titre || !echeance) return terminer(true);
+  const { error } = await (await createClient()).from("conventions").insert({
+    asso_id: asso.id,
+    partenaire_id: String(f.get("partenaire")),
+    titre,
+    echeance,
+    contreparties: texte(f, "contreparties", 1000),
+  });
+  terminer(error);
+}
+
+/** Note une relance du jour, ou marque la convention honorée. */
+export async function suivreConvention(f: FormData) {
+  const { asso, ecrit } = await contexte();
+  if (!ecrit) return terminer(true);
+  const aujourdhui = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
+  const { error } = await (await createClient())
+    .from("conventions")
+    .update(f.get("action") === "honoree" ? { honoree: true } : { relance_le: aujourdhui })
+    .eq("id", String(f.get("convention")))
+    .eq("asso_id", asso.id);
+  terminer(error);
+}

@@ -2,6 +2,7 @@ import { Badge, Card, Envoyer, Input } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { contexte } from "./acces";
 import { ajouterPartenaire, noterEchange } from "./actions";
+import { Conventions, type Convention } from "./Conventions";
 
 type Partenaire = {
   id: string;
@@ -18,7 +19,13 @@ export default async function PagePartenaires({ searchParams }: { searchParams: 
   const { asso, lit, ecrit } = await contexte();
   if (!lit) return <Card>Les partenaires sont réservés au bureau et aux anciens de l’association.</Card>;
 
-  const { data, error } = await (await createClient())
+  const supabase = await createClient();
+  // Absentes (liste vide) tant que leur migration n'est pas appliquée.
+  const { data: conventions } = await supabase
+    .from("conventions")
+    .select("id, partenaire_id, titre, contreparties, echeance, relance_le, honoree")
+    .eq("asso_id", asso.id);
+  const { data, error } = await supabase
     .from("partenaires")
     .select("id, nom, categorie, contact_nom, email, telephone, partenaire_echanges(id, jour, resume)")
     .eq("asso_id", asso.id)
@@ -51,6 +58,11 @@ export default async function PagePartenaires({ searchParams }: { searchParams: 
                 </li>
               ))}
           </ul>
+          <Conventions
+            partenaire={p.id}
+            conventions={(conventions ?? []).filter((c) => c.partenaire_id === p.id) as Convention[]}
+            ecrit={ecrit && !!conventions}
+          />
           {ecrit && (
             <form action={noterEchange} className="flex flex-wrap items-end gap-2">
               <input type="hidden" name="partenaire" value={p.id} />
