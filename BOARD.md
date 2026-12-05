@@ -44,3 +44,4 @@
 [14:33] Anoelle: T43 fait : sidebar de /evenements alignée sur /espaces | utilise: rien | à faire par un autre: rien
 [14:33] Gin_Thomas: T45 fait : recherche mémoire filtrée par roles_lecture | utilise: askMemory(assoId, q, role), searchChunks(assoId, q, role, n) | à faire par un autre: appliquer migration 20261205150000_droits_chunks.sql avant déploiement
 [14:33] sojournerfr: T23 en PR: page /calendrier/obligations (référentiel en code, suivi dans obligations_asso)
+[14:34] Anoelle: T44 fait : alerte de conflit à la création d'événement | utilise: analyserCreneau | à faire par un autre: rien
