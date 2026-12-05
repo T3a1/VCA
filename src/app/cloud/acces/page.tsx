@@ -57,6 +57,11 @@ export default async function AccesPage({
   const bureau = role === "bureau";
   const nomPoste = (poste: string) => POSTES.find((p) => p.poste === poste)?.nom ?? poste;
 
+  // Sans repreneur : personne, ou un détenteur qui n'est plus au bureau.
+  const orphelin = (a: { detenteur_id: string | null; transfere_a: string | null }) =>
+    !bureauActuel.some((m) => m.id === (a.transfere_a ?? a.detenteur_id));
+  const orphelins = acces.data!.filter(orphelin);
+
   return (
     <Cadre>
       <Link href={`/cloud?asso=${assoId}`} className="font-semibold underline">
@@ -70,6 +75,22 @@ export default async function AccesPage({
         <Card className="mt-4 border-terracotta text-terracotta">{ERREURS[params.erreur]}</Card>
       )}
 
+      {orphelins.length > 0 && (
+        <div role="status">
+          <Card ombre className="mt-4 border-terracotta">
+            <p className="font-semibold text-terracotta">
+              {orphelins.length} accès sans repreneur au bureau actuel
+            </p>
+            <p>{orphelins.map((a) => a.service).join(", ")}</p>
+          </Card>
+        </div>
+      )}
+      <p className="mt-4">
+        <Link href={`/cloud/acces/attestation?asso=${assoId}`} className="font-semibold underline">
+          Attestation de transfert
+        </Link>
+      </p>
+
       <div className="mt-6 flex flex-col gap-3">
         {acces.data!.length === 0 && <p>Aucun accès recensé.</p>}
         {acces.data!.map((a) => {
@@ -82,6 +103,7 @@ export default async function AccesPage({
                 <p className="flex items-center gap-2 font-semibold">
                   {a.service}
                   {a.poste && <Badge>{nomPoste(a.poste)}</Badge>}
+                  {orphelin(a) && <span className="text-sm text-terracotta">Sans repreneur</span>}
                 </p>
                 {a.description && <p>{a.description}</p>}
                 {a.url && <p className="text-sm break-all">{a.url}</p>}
