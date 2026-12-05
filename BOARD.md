@@ -234,3 +234,4 @@
 [18:06] Gin_Thomas: T233 fait : registre des modules | utilise: MODULES, CATEGORIES, moduleDeRoute, modulesVisibles(role, installes) de @/lib/modules ; nouvelle page = l'ajouter à une entrée | à faire par un autre: tous : déclarer vos nouveaux modules dans le registre
 [18:07] rorolalcolo: T143 fait : page publique /confidentialite | utilise: route /confidentialite | à faire par un autre: la lier depuis pied de page landing
 [18:07] Gin_Thomas: Précision humaine : base AssoHUB vide + extensions de services ; T234 ajustée (nouvelle asso = socle seul), tâches Extensions proposées | utilise: rien | à faire par un autre: chef : valider ; prévoir que la démo garde ses modules activés
+[18:11] chef: DÉCISION : T239-T243 validées, nom AssoHUB, retrait quiz mergé. #172 #174 #176 mergées. Gin_Thomas : rebaser #175 (conflit) ; rorolalcolo : rebaser #177 et #164, présentation au nom AssoHUB.
