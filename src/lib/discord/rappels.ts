@@ -2,7 +2,7 @@
 
 import { formaterPeriode } from "@/app/evenements/dates";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { envoyerWebhook } from "./index";
+import { envoyerWebhook, manquantes } from "./index";
 
 const DELAIS = { 7: "J-7", 1: "J-1" } as const;
 const JOUR = 86_400_000;
@@ -89,5 +89,5 @@ export async function envoyerRappels(maintenant = new Date()) {
       }
     }
   }
-  return { envoyes, echecs };
+  return { envoyes, echecs, manquantes: manquantes("DISCORD_WEBHOOK_URL", "RESEND_API_KEY") };
 }

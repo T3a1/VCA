@@ -29,7 +29,12 @@ export async function enregistrerFiche(formData: FormData) {
 export async function regenererWiki() {
   const membre = await requireMember();
   if (membre.role !== "bureau" || !membre.assoId) redirect("/wiki");
-  await genererWiki(membre.assoId, membre.userId);
+  try {
+    await genererWiki(membre.assoId, membre.userId);
+  } catch (cause) {
+    console.error(cause);
+    redirect("/wiki?erreur=generation");
+  }
   revalidatePath("/wiki");
   redirect("/wiki");
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Button, Card } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
+import { publicationManquantes } from "@/lib/discord";
 import { publierSurDiscord, supprimerEvenement } from "../actions";
 import { formaterPeriode } from "../dates";
 import { gereEvenement, lireEvenement } from "../donnees";
@@ -11,6 +12,7 @@ const retours: Record<string, string> = {
   ok: "Événement publié sur Discord.",
   echec: "La publication Discord a échoué (en partie ou en totalité), réessayez.",
   droits: "Vous n'avez pas le droit de publier cet événement.",
+  config: "Discord n'est pas entièrement configuré : la publication est incomplète.",
 };
 
 export default async function PageEvenement({
@@ -49,6 +51,9 @@ export default async function PageEvenement({
       </Card>
       {discord && <p className="font-semibold text-terracotta">{retours[discord]}</p>}
       {publie && <Badge ton="sauge" className="self-start">Publié sur Discord</Badge>}
+      {gere && !publie && publicationManquantes().length > 0 && (
+        <p className="text-sm">Configuration manquante : {publicationManquantes().join(", ")}</p>
+      )}
       {gere && !publie && (
         <form action={publierSurDiscord.bind(null, evenement.id)}>
           <Button type="submit">Publier sur Discord</Button>

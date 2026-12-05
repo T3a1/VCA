@@ -5,3 +5,4 @@ export { Input } from "./Input";
 export { Modal } from "./Modal";
 export { Mascotte } from "./Mascotte";
 export { AppLayout, type LienNav } from "./AppLayout";
+export { Envoyer } from "./Envoyer";

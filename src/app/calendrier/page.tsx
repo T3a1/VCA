@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui";
+import { Badge, Card } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
-import { listerEvenements } from "../evenements/donnees";
+import { getAssoActive } from "@/lib/espaces";
+import { messageAlerte, motifConflit } from "@/lib/calendrier/conflits";
+import { listerEvenements, type Evenement } from "../evenements/donnees";
+import { chargerObligations, dateFr, delai } from "./obligations/donnees";
 
 const FUSEAU = "Europe/Paris";
 const TONS = ["terracotta", "moutarde", "sauge", "sable"] as const;
@@ -17,13 +20,33 @@ function decalerMois(mois: string, n: number) {
   return new Date(Date.UTC(a, m - 1 + n, 1)).toISOString().slice(0, 7);
 }
 
+/** Jour de la soirée (avant 5 h, on est encore la veille). */
+const soiree = (iso: string) => jourParis(new Date(Date.parse(iso) - 5 * 3_600_000));
+
+/** Paires d'événements à venir qui se gênent, tous mois confondus. */
+function conflitsAVenir(evenements: Evenement[]) {
+  const futurs = evenements.filter((e) => Date.parse(e.fin) > Date.now());
+  return futurs.flatMap((a, i) =>
+    futurs.slice(i + 1).flatMap((b) => {
+      const autre = { ...b, espace_id: "" };
+      const motif = motifConflit(autre, new Date(a.debut), new Date(a.fin), a.lieu);
+      return motif ? [{ a, b, motif, message: messageAlerte(autre, motif) }] : [];
+    }),
+  );
+}
+
 export default async function PageCalendrier({ searchParams }: { searchParams: Promise<{ mois?: string }> }) {
-  const membre = await requireMember();
+  const membre = await requireMember((await getAssoActive())?.id);
   const { mois: demande } = await searchParams;
   const aujourdhui = jourParis(new Date());
   const mois = /^\d{4}-(0[1-9]|1[0-2])$/.test(demande ?? "") ? demande! : aujourdhui.slice(0, 7);
 
   const evenements = await listerEvenements(membre.espaceId);
+  const conflits = conflitsAVenir(evenements);
+  const enConflit = new Set(conflits.flatMap((c) => [c.a.id, c.b.id]));
+  const urgentes = (await chargerObligations(membre))
+    .flatMap((asso) => asso.lignes.filter((l) => l.urgente).map((l) => ({ ...l, asso: asso.nom })))
+    .sort((a, b) => a.date.localeCompare(b.date));
   const nomsAssos = [...new Set(evenements.map((e) => e.assos?.nom ?? "Asso"))].sort();
   const ton = (nom: string) => TONS[nomsAssos.indexOf(nom) % TONS.length];
 
@@ -40,7 +63,7 @@ export default async function PageCalendrier({ searchParams }: { searchParams: P
         <h1 className="text-4xl">
           <span className="surligne">Calendrier</span> {titre}
         </h1>
-        <nav className="flex gap-2">
+        <nav className="flex flex-wrap gap-2">
           <Link className={bouton} href="/calendrier/obligations">Obligations</Link>
           <Link className={bouton} href={`/calendrier?mois=${decalerMois(mois, -1)}`}>← Précédent</Link>
           <Link className={bouton} href="/calendrier">Aujourd’hui</Link>
@@ -48,13 +71,58 @@ export default async function PageCalendrier({ searchParams }: { searchParams: P
         </nav>
       </header>
 
+      {conflits.length > 0 && (
+        <div role="alert" className="flex flex-col gap-2 rounded-carte border-2 border-terracotta bg-papier p-4">
+          <h2 className="text-2xl text-terracotta">Conflits à régler</h2>
+          {conflits.map((c) => (
+            <p key={c.a.id + c.b.id}>
+              <strong>« {c.a.titre} » ({c.a.assos?.nom})</strong> — {c.message} ({c.b.assos?.nom}){" "}
+              <Link className="font-semibold text-terracotta underline" href={`/calendrier?mois=${soiree(c.a.debut).slice(0, 7)}`}>
+                Voir le mois
+              </Link>
+            </p>
+          ))}
+          <p className="text-sm">Ouvrez l’un des événements pour changer sa date ou son lieu.</p>
+        </div>
+      )}
+
+      {urgentes.length > 0 && (
+        <Card className="flex flex-col gap-2">
+          <h2 className="text-2xl">Échéances proches</h2>
+          {urgentes.slice(0, 5).map((u) => (
+            <p key={u.asso + u.titre} className="flex flex-wrap items-center gap-2">
+              <Badge ton="terracotta">{delai(u.reste)}</Badge>
+              <span className="font-semibold">{u.titre}</span>
+              <span className="text-sm">{u.asso} · {dateFr(u.date)}</span>
+            </p>
+          ))}
+          <Link className="self-start font-semibold text-terracotta underline" href="/calendrier/obligations">
+            Toutes les obligations
+          </Link>
+        </Card>
+      )}
+
+      <div className="flex flex-col gap-2 md:hidden">
+        {evenements.filter((e) => soiree(e.debut).startsWith(mois)).map((e) => (
+          <Link key={e.id} href={`/evenements/${e.id}`}>
+            <Card className={`flex flex-col items-start gap-1 ${enConflit.has(e.id) ? "border-2 border-terracotta" : ""}`}>
+              <Badge ton={ton(e.assos?.nom ?? "Asso")}>{e.assos?.nom ?? "Asso"}</Badge>
+              <strong>{e.titre}</strong>
+              <span className="text-sm">{dateFr(soiree(e.debut))} à {heure(e.debut)}{e.lieu ? ` · ${e.lieu}` : ""}</span>
+              {enConflit.has(e.id) && <span className="font-semibold text-terracotta">⚠ En conflit</span>}
+            </Card>
+          </Link>
+        ))}
+        {!evenements.some((e) => soiree(e.debut).startsWith(mois)) && <p>Aucun événement ce mois-ci.</p>}
+      </div>
+
       <div className="flex flex-wrap gap-2">
         {nomsAssos.map((nom) => (
           <Badge key={nom} ton={ton(nom)}>{nom}</Badge>
         ))}
       </div>
 
-      <div className="grid grid-cols-7 border-l border-t border-brun bg-papier">
+      <div className="hidden grid-cols-7 border-l border-t border-brun bg-papier md:grid">
         {JOURS.map((j) => (
           <div key={j} className="border-b border-r border-brun bg-sable p-2 font-titre uppercase">{j}</div>
         ))}
@@ -73,7 +141,8 @@ export default async function PageCalendrier({ searchParams }: { searchParams: P
               </span>
               {duJour.map((e) => (
                 <Link key={e.id} href={`/evenements/${e.id}`} title={`${e.titre}${e.lieu ? ` · ${e.lieu}` : ""}`}>
-                  <Badge ton={ton(e.assos?.nom ?? "Asso")} className="block truncate">
+                  <Badge ton={ton(e.assos?.nom ?? "Asso")} className={`block truncate ${enConflit.has(e.id) ? "ring-2 ring-brun" : ""}`}>
+                    {enConflit.has(e.id) && "⚠ "}
                     {heure(e.debut)} {e.titre}
                   </Badge>
                 </Link>
