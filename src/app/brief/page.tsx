@@ -1,3 +1,4 @@
+import { sansMarkdown } from "@/lib/texte";
 import Link from "next/link";
 import { AppLayout, Card } from "@/components/ui";
 import { MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
@@ -40,7 +41,7 @@ export default async function Brief() {
       <div className="flex max-w-4xl flex-col gap-6">
         {texte && (
           <Card ombre>
-            <p className="whitespace-pre-wrap">{texte}</p>
+            <p className="whitespace-pre-wrap">{sansMarkdown(texte)}</p>
           </Card>
         )}
         {erreur && <p role="alert" className="text-terracotta">{erreur}</p>}

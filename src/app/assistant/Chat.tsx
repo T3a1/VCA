@@ -1,5 +1,6 @@
 "use client";
 
+import { sansMarkdown } from "@/lib/texte";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
@@ -61,7 +62,7 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
               <p role="alert" className="text-terracotta">{x.erreur}</p>
             ) : (
               <>
-                <p className="whitespace-pre-wrap">{x.reponse?.answer}</p>
+                <p className="whitespace-pre-wrap">{sansMarkdown(x.reponse?.answer ?? "")}</p>
                 <Retour question={x.question} reponse={x.reponse?.answer ?? ""} trouve={!!x.reponse?.sources.length} />
                 {!!x.reponse?.sources.length && (
                   <ul className="mt-4 flex flex-col gap-2 border-t border-brun/20 pt-3">

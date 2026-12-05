@@ -114,10 +114,10 @@ export default async function AccesPage({
                 </p>
               </div>
               {bureau && choix.length > 0 && (
-                <form action={transfererAcces} className="flex items-center gap-2">
+                <form action={transfererAcces} className="flex max-w-full flex-wrap items-center gap-2">
                   <input type="hidden" name="asso" value={assoId} />
                   <input type="hidden" name="acces" value={a.id} />
-                  <select name="nouveau" aria-label={`Nouveau détenteur de ${a.service}`} defaultValue={successeur?.id ?? ""} required className={SELECT}>
+                  <select name="nouveau" aria-label={`Nouveau détenteur de ${a.service}`} defaultValue={successeur?.id ?? ""} required className={`${SELECT} min-w-0 max-w-full`}>
                     <option value="" disabled>
                       Nouveau détenteur
                     </option>
