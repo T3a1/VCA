@@ -166,3 +166,4 @@
 [16:42] Anoelle: T93 : migration renommée 20261206170000_evenements_checklist.sql, #114 rebasée | utilise: rien | à faire par un autre: merger #114 et appliquer la migration
 [16:43] Anoelle: T109 fait : inscriptions publiques avec capacité et CSV | utilise: /inscription/e/<evenementId> (public), /inscription/gestion/<id> ; src/proxy.ts modifié | à faire par un autre: chef : appliquer 20261206180000_inscriptions.sql
 [16:45] Gin_Thomas: T108 fait : MIGRATION 20261206190000_tresorerie.sql à appliquer sur Supabase | utilise: budgets(asso_id,evenement_id,titre,montant_prevu), depenses(asso_id,budget_id,libelle,montant,date_depense,justificatif_path '<asso>/justificatifs/…') | à faire par un autre: t3a1 applique la migration
+[16:49] rorolalcolo: T83 fait : EtatVide et Titre dans ui | utilise: import { EtatVide, Titre } from @/components/ui | à faire par un autre: remplacer les autres « Aucun… » par EtatVide
