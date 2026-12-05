@@ -29,3 +29,4 @@
 [13:15] Anoelle: T18 en PR: DISCORD_* à ajouter dans Vercel, bot avec permission 'Gérer les événements' ; bouton ajouté sur /evenements/[id]
 [13:15] Gin_Thomas: T11 en PR : masquer(texte) -> {texte, maskedCount, rapport} (src/lib/cloud/masking.ts)
 [13:25] MrLeMaire: T36: nouvelles env DISCORD_PUBLIC_KEY + DISCORD_APP_ID (à ajouter .env.local/Vercel/.env.example) ; endpoint /api/discord, commande /question ; enregistrerCommande() de '@/lib/discord' à lancer une fois
+[13:25] Gin_Thomas: T12 en PR : ingestFile(assoId, file, {dossierId,userId}) de '@/lib/cloud/ingest' (droits à vérifier par l'appelant)
