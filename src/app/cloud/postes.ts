@@ -7,13 +7,12 @@ export const POSTES: { poste: string | null; nom: string }[] = [
   { poste: "respo_event", nom: "Événements" },
 ];
 
-/** Extensions acceptées et valeur `source_type` correspondante. */
-export const SOURCES: Record<string, "pdf" | "docx" | "md" | "txt" | "discord"> = {
-  pdf: "pdf",
-  docx: "docx",
-  md: "md",
-  txt: "txt",
-  json: "discord",
+export const ERREURS: Record<string, string> = {
+  droits: "Vous n'avez pas les droits pour cette action.",
+  fichier: "Fichier absent, vide ou introuvable.",
+  taille: "Fichier trop lourd (4 Mo maximum).",
+  format: "Format non pris en charge (PDF, DOCX, MD, TXT, export Discord JSON).",
+  enregistrement: "L'enregistrement a échoué.",
+  lecture: "Fichier illisible : vérifiez qu'il n'est pas abîmé ou protégé.",
+  indexation: "L'indexation a échoué, réessayez dans un instant.",
 };
-
-export const TAILLE_MAX = 4 * 1024 * 1024; // limite de corps de requête Vercel

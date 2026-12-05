@@ -3,10 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
+import { MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
+import { verifierFichier } from "@/lib/cloud/fichiers";
 import { ErreurIngestion, ingestFile } from "@/lib/cloud/ingest";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
-import { POSTES, SOURCES, TAILLE_MAX } from "./postes";
+import { ERREURS, POSTES } from "./postes";
 
 function retour(assoId: string, dossierId?: string, erreur?: string, apercu?: string): never {
   const params = new URLSearchParams({ asso: assoId });
@@ -61,16 +63,20 @@ export async function creerDossier(formData: FormData) {
   retour(assoId, data.id);
 }
 
-export async function deposerFichier(formData: FormData) {
+export type ResultatImport = { ok: true; documentId: string; masques: number } | { ok: false; erreur: string };
+
+/** Dépose un fichier et renvoie le résultat, sans redirection : le client enchaîne les envois. */
+export async function importerFichier(formData: FormData): Promise<ResultatImport> {
   const assoId = String(formData.get("asso"));
   const dossierId = String(formData.get("dossier"));
-  const { userId } = await requireBureau(assoId);
+  const { userId, role } = await requireMember(assoId);
+  const echec = (code: string): ResultatImport => ({ ok: false, erreur: ERREURS[code] });
+  if (role !== "bureau") return echec("droits");
 
   const fichier = formData.get("fichier");
-  if (!(fichier instanceof File) || fichier.size === 0) retour(assoId, dossierId, "fichier");
-  if (fichier.size > TAILLE_MAX) retour(assoId, dossierId, "taille");
-  const source = SOURCES[fichier.name.split(".").pop()?.toLowerCase() ?? ""];
-  if (!source) retour(assoId, dossierId, "format");
+  if (!(fichier instanceof File)) return echec("fichier");
+  const refus = verifierFichier(fichier.name, fichier.size);
+  if (refus) return echec(refus);
 
   const supabase = await createClient();
   const { data: dossier } = await supabase
@@ -79,17 +85,19 @@ export async function deposerFichier(formData: FormData) {
     .eq("id", dossierId)
     .eq("asso_id", assoId)
     .maybeSingle();
-  if (!dossier) retour(assoId, undefined, "droits");
+  if (!dossier) return echec("droits");
 
-  let documentId: string;
   try {
-    ({ documentId } = await ingestFile(assoId, fichier, { dossierId, userId }));
+    const { documentId, maskedCount } = await ingestFile(assoId, fichier, { dossierId, userId });
+    revalidatePath("/cloud");
+    return { ok: true, documentId, masques: maskedCount };
   } catch (cause) {
     console.error(cause);
-    retour(assoId, dossierId, cause instanceof ErreurIngestion ? cause.etape : "enregistrement");
+    if (cause instanceof ErreurIngestion && cause.cause instanceof QuotaError) {
+      return { ok: false, erreur: MESSAGE_QUOTA };
+    }
+    return echec(cause instanceof ErreurIngestion ? cause.etape : "enregistrement");
   }
-  // Ouvre l'aperçu : le masquage est visible dès la fin du dépôt.
-  retour(assoId, dossierId, undefined, documentId);
 }
 
 export async function telechargerFichier(formData: FormData) {

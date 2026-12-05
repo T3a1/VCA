@@ -5,19 +5,9 @@ import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { Apercu } from "./Apercu";
-import { BoutonEnvoi } from "./BoutonEnvoi";
-import { creerDossier, creerDossiersParPoste, deposerFichier, telechargerFichier } from "./actions";
-import { SOURCES } from "./postes";
-
-const ERREURS: Record<string, string> = {
-  droits: "Vous n'avez pas les droits pour cette action.",
-  fichier: "Fichier absent ou introuvable.",
-  taille: "Fichier trop lourd (4 Mo maximum).",
-  format: "Format non pris en charge (PDF, DOCX, MD, TXT, export Discord JSON).",
-  enregistrement: "L'enregistrement a échoué.",
-  lecture: "Fichier illisible : vérifiez qu'il n'est pas abîmé ou protégé.",
-  indexation: "L'indexation a échoué, réessayez dans un instant.",
-};
+import { Depot } from "./Depot";
+import { creerDossier, creerDossiersParPoste, telechargerFichier } from "./actions";
+import { ERREURS } from "./postes";
 
 export default async function CloudPage({
   searchParams,
@@ -161,21 +151,7 @@ export default async function CloudPage({
             </div>
 
             {bureau && !q && (
-              <Card>
-                <form action={deposerFichier} className="flex flex-wrap items-end gap-3">
-                  <input type="hidden" name="asso" value={assoId} />
-                  <input type="hidden" name="dossier" value={actif.id} />
-                  <Input
-                    id="fichier"
-                    name="fichier"
-                    type="file"
-                    label="Déposer un fichier (4 Mo max)"
-                    accept={Object.keys(SOURCES).map((e) => `.${e}`).join(",")}
-                    required
-                  />
-                  <BoutonEnvoi />
-                </form>
-              </Card>
+              <Depot key={actif.id} assoId={assoId} dossierId={actif.id} />
             )}
 
                 </>

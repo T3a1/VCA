@@ -1,0 +1,138 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useRef, useState } from "react";
+import { Button, Card } from "@/components/ui";
+import { SOURCES, verifierFichier } from "@/lib/cloud/fichiers";
+import { importerFichier } from "./actions";
+import { ERREURS } from "./postes";
+
+type Ligne = {
+  id: string;
+  fichier: File;
+  etat: "attente" | "envoi" | "ok" | "echec";
+  message?: string;
+  documentId?: string;
+  /** Faux si le fichier lui-même est refusé : réessayer ne changerait rien. */
+  reprise?: boolean;
+};
+
+/** Dépôt de plusieurs fichiers (sélection ou glisser-déposer), envoyés un par un. */
+export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string }) {
+  const router = useRouter();
+  const [lignes, setLignes] = useState<Ligne[]>([]);
+  const [survol, setSurvol] = useState(false);
+  // Un seul envoi à la fois : les ajouts et reprises s'enchaînent sur cette file.
+  const file = useRef(Promise.resolve());
+
+  const maj = (id: string, valeurs: Partial<Ligne>) =>
+    setLignes((l) => l.map((ligne) => (ligne.id === id ? { ...ligne, ...valeurs } : ligne)));
+
+  async function envoyer({ id, fichier }: Ligne) {
+    maj(id, { etat: "envoi", message: undefined });
+    const donnees = new FormData();
+    donnees.set("asso", assoId);
+    donnees.set("dossier", dossierId);
+    donnees.set("fichier", fichier);
+    try {
+      const resultat = await importerFichier(donnees);
+      if (resultat.ok) {
+        maj(id, { etat: "ok", documentId: resultat.documentId, message: `${resultat.masques} élément(s) masqué(s)` });
+        router.refresh();
+      } else {
+        maj(id, { etat: "echec", message: resultat.erreur, reprise: true });
+      }
+    } catch {
+      maj(id, { etat: "echec", message: "Connexion interrompue.", reprise: true });
+    }
+  }
+
+  const programmer = (ligne: Ligne) => {
+    maj(ligne.id, { etat: "attente" });
+    file.current = file.current.then(() => envoyer(ligne));
+  };
+
+  function ajouter(liste: FileList | null) {
+    const nouvelles = Array.from(liste ?? [], (fichier): Ligne => {
+      const refus = verifierFichier(fichier.name, fichier.size);
+      return {
+        id: crypto.randomUUID(),
+        fichier,
+        etat: refus ? "echec" : "attente",
+        message: refus ? ERREURS[refus] : undefined,
+      };
+    });
+    setLignes((l) => [...l, ...nouvelles]);
+    for (const ligne of nouvelles) if (ligne.etat === "attente") programmer(ligne);
+  }
+
+  const traites = lignes.filter((l) => l.etat === "ok" || l.etat === "echec").length;
+
+  return (
+    <Card className="flex flex-col gap-3">
+      <label
+        onDragOver={(e) => {
+          e.preventDefault();
+          setSurvol(true);
+        }}
+        onDragLeave={() => setSurvol(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setSurvol(false);
+          ajouter(e.dataTransfer.files);
+        }}
+        className={`flex cursor-pointer flex-col items-center gap-1 rounded-bouton border-2 border-dashed border-brun p-6 text-center focus-within:outline-2 focus-within:outline-moutarde ${survol ? "bg-sable" : ""}`}
+      >
+        <span className="font-semibold">Glissez des fichiers ici, ou cliquez pour les choisir</span>
+        <span className="text-sm">PDF, DOCX, MD, TXT, export Discord JSON · 4 Mo par fichier</span>
+        <input
+          type="file"
+          multiple
+          className="sr-only"
+          accept={Object.keys(SOURCES).map((e) => `.${e}`).join(",")}
+          onChange={(e) => {
+            ajouter(e.target.files);
+            e.target.value = "";
+          }}
+        />
+      </label>
+
+      {lignes.length > 0 && (
+        <>
+          <div className="flex items-center gap-3 text-sm font-semibold" aria-live="polite">
+            <progress className="h-2 flex-1 accent-terracotta" max={lignes.length} value={traites} />
+            {traites} / {lignes.length}
+          </div>
+          <ul className="flex flex-col gap-2 text-sm">
+            {lignes.map((l) => (
+              <li key={l.id} className="flex flex-wrap items-center justify-between gap-2">
+                <span className="min-w-0 font-semibold break-all">{l.fichier.name}</span>
+                <span className={`flex flex-wrap items-center gap-2 ${l.etat === "echec" ? "text-terracotta" : ""}`}>
+                  {l.etat === "attente" && "En attente"}
+                  {l.etat === "envoi" && "Masquage et indexation…"}
+                  {l.etat === "ok" && `Ajouté · ${l.message}`}
+                  {l.etat === "echec" && l.message}
+                  {l.documentId && (
+                    <Link
+                      href={`/cloud?asso=${assoId}&dossier=${dossierId}&apercu=${l.documentId}`}
+                      scroll={false}
+                      className="font-semibold text-brun underline"
+                    >
+                      Aperçu
+                    </Link>
+                  )}
+                  {l.etat === "echec" && l.reprise && (
+                    <Button variant="secondaire" onClick={() => programmer(l)}>
+                      Réessayer
+                    </Button>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </Card>
+  );
+}

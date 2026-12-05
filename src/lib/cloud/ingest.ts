@@ -11,7 +11,7 @@ export class ErreurIngestion extends Error {
     readonly etape: EtapeIngestion,
     cause: unknown,
   ) {
-    super(`Ingestion (${etape}) : ${cause instanceof Error ? cause.message : JSON.stringify(cause)}`);
+    super(`Ingestion (${etape}) : ${cause instanceof Error ? cause.message : JSON.stringify(cause)}`, { cause });
   }
 }
 
