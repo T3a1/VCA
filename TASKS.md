@@ -182,3 +182,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T179 | P2 Interface en anglais pour les écrans principaux | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/i18n | dep: -
 - [ ] T180 | P2 Sauvegarde et restauration des données d'une asso | pour: t3a1 | modèle: sonnet | skill: - | zone: scripts/sauvegarde | dep: -
 - [ ] T181 | P2 Wiki : liens automatiques entre fiches et fiches voisines | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
+- [ ] T182 | P2 Notes de frais : dépôt par un membre, validation par le trésorier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie/frais | dep: -
