@@ -96,3 +96,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T93 | P0 Checklist d'organisation par événement avec responsables et échéances | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [ ] T94 | P0 Scénario de démo minuté sur les vraies données avec plan B pour chaque étape | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [ ] T95 | P0 Slides finales avec captures réelles et lien public | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
+- [ ] T96 | P0 Gestion du compte : mot de passe oublié, profil, déconnexion | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/auth | dep: -
