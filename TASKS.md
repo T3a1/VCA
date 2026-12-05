@@ -126,3 +126,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T123 | P1 Réunions (1/2) : migration et ordre du jour avec RLS, SQL à signaler au chef | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/reunions | dep: -
 - [ ] T124 | P1 Annuaire des anciens avec « contacter le sortant » | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/anciens | dep: -
 - [ ] T125 | P1 Accessibilité : contrastes, focus, libellés et score Lighthouse mesuré | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
+- [ ] T126 | P1 Admin d'espace : indicateurs, assos à risque et export | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
