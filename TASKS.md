@@ -86,7 +86,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T83 | P0 Système de design unifié : composants, états vides, mascottes sur toutes les pages | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [x] T84 | P0 Création d'un espace et d'une asso de zéro avec assistant de démarrage | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [x] T85 | P0 Quotas Gemini : file d'attente, nouvel essai et message clair quand la limite est atteinte | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
-- [~] T86 | P0 Isolation entre assos testée sur la vraie base (comptes foot, solidaire, BDE) et corrigée | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/tests | dep: -
+- [r] T86 | P0 Isolation entre assos testée sur la vraie base (comptes foot, solidaire, BDE) et corrigée | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/tests | dep: -
 - [r] T87 | P0 Rappels J-7/J-1 : test déclenchable, journal des envois, aucun doublon | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/api/discord/rappels | dep: -
 - [x] T88 | P0 Données de démo : 3 ans d'historique supplémentaire pour questions comparatives | pour: sojournerfr | modèle: sonnet | skill: - | zone: seed/docs | dep: -
 - [ ] T89 | P0 Navigation mobile : menu repliable et pages utilisables à 360 px | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
