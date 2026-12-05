@@ -113,3 +113,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T110 | P1 Détection des manques : sujets de passation sans document, avec suggestions à compléter | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/manques | dep: -
 - [ ] T111 | P1 Trésorerie (2/3) : budget par événement, dépenses, solde et justificatifs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie | dep: -
 - [ ] T112 | P1 Bilan post-événement : retours, chiffres, leçons, ajoutés à la mémoire | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
+- [ ] T113 | P1 Matériel : inventaire, prêts entre assos et retours | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/materiel | dep: -
