@@ -36,3 +36,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T33 | Test manuel du parcours de démo complet en ligne + bugs sur le board (samedi 23h) | pour: sojournerfr | modèle: haiku | skill: - | zone: - | dep: T12, T15, T16, T18, T22, T28
 - [ ] T34 | Vidéo de démo de secours (lien non répertorié) | pour: rorolalcolo | modèle: haiku | skill: - | zone: - | dep: T33
 - [ ] T35 | (P2) Finition design : passe DA sur toutes les pages + responsive | pour: - | modèle: sonnet | skill: - | zone: src/components/ui | dep: T33
+- [ ] T36 | (bonus) Bot Discord qui répond depuis la mémoire de l'asso | pour: - | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T16, T18
