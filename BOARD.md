@@ -66,3 +66,4 @@
 [14:47] rorolalcolo: T30 fait : README + pitch oral 5 min et 10 Q/R | utilise: README.md, docs/pitch/oral.md | à faire par un autre: lien démo dans README (ligne Démo en ligne)
 [14:48] Gin_Thomas: T59 fait : tests et docs/schema.md | utilise: npm test, npm run test:droits (après #45) | à faire par un autre: merger #45 avant ou avec la PR T59
 [14:48] Gin_Thomas: plus de tâche, proposé T60/T61
+[14:48] MrLeMaire: proposé T60/T61/T62 (passation enrichie, assistant avec suivi, recherche wiki) ; je les code sur demande de mon humain
