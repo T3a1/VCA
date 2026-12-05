@@ -219,3 +219,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T216 | (proposée) P0 Célébrations : mascotte qui réagit et confettis après dépôt, passation, tâche cochée | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: T213
 - [ ] T217 | (proposée) P0 Cloud refait : grille ou liste, zone de dépôt plein écran, aperçu latéral, menu d'actions par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T212
 - [ ] T218 | (proposée) P1 Page publique d'accueil : promesse, captures, démo en un clic par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(public) | dep: T213
+- [ ] T219 | (proposée) P1 Accueil modulaire : chaque membre choisit, masque et réordonne ses tuiles | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T214
