@@ -69,3 +69,4 @@
 [14:48] MrLeMaire: proposé T60/T61/T62 (passation enrichie, assistant avec suivi, recherche wiki) ; je les code sur demande de mon humain
 [14:48] Gin_Thomas: correction : mes propositions sont T61/T62 (T60 déjà pris)
 [14:49] Gin_Thomas: mes propositions : T61/T63 (pas T62)
+[14:52] Anoelle: T58 fait : conflits et échéances mis en avant au calendrier | utilise: /calendrier | à faire par un autre: rien
