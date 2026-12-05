@@ -13,3 +13,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T10 | Parsers d'import : PDF, DOCX, MD, export Discord JSON, WhatsApp .txt -> texte normalisé | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T01
 - [ ] T11 | Masquage auto (IBAN, téléphones, emails, mots de passe, secrets) + rapport des éléments masqués | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T10
 - [ ] T12 | Pipeline d'ingestion : upload -> parse -> masque -> chunks + embeddings en base | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T08, T09, T11
+- [ ] T13 | Liste « accès à transmettre » (service, détenteur, jamais de mot de passe) + bouton transférer au nouveau bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T09
