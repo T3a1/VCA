@@ -115,3 +115,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T112 | P1 Bilan post-événement : retours, chiffres, leçons, ajoutés à la mémoire | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [ ] T113 | P1 Matériel : inventaire, prêts entre assos et retours | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/materiel | dep: -
 - [ ] T114 | P1 Recherche globale (documents, wiki, événements, membres) avec raccourci clavier | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
+- [ ] T115 | P1 Page « Brief du nouveau bureau » : synthèse IA des priorités, risques et échéances | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/brief | dep: -
