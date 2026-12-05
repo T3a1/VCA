@@ -4,7 +4,13 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Mascotte } from "./Mascotte";
 
-export type LienNav = { href: string; label: string };
+export type LienNav = { href: string; label: string; groupe?: string };
+
+const lien = (l: LienNav) => (
+  <Link key={l.href} href={l.href} className="rounded-bouton px-3 py-2 font-semibold hover:bg-terracotta">
+    {l.label}
+  </Link>
+);
 
 export function AppLayout({
   liens,
@@ -36,12 +42,17 @@ export function AppLayout({
         <nav
           id="nav-principale"
           className={`mt-4 flex-col gap-1 md:mt-8 md:flex ${ouvert ? "flex" : "hidden"}`}
-          onClick={() => setOuvert(false)}
+          // Referme le menu mobile au clic sur un lien, pas à l’ouverture d’un groupe.
+          onClick={(e) => (e.target as HTMLElement).closest("a") && setOuvert(false)}
         >
-          {liens.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-bouton px-3 py-2 font-semibold hover:bg-terracotta">
-              {l.label}
-            </Link>
+          {liens.filter((l) => !l.groupe).map(lien)}
+          {[...new Set(liens.flatMap((l) => l.groupe ?? []))].map((groupe) => (
+            <details key={groupe} className="md:mt-2">
+              <summary className="cursor-pointer rounded-bouton px-3 py-2 font-semibold text-moutarde hover:bg-terracotta">
+                {groupe}
+              </summary>
+              <div className="flex flex-col gap-1 pl-3">{liens.filter((l) => l.groupe === groupe).map(lien)}</div>
+            </details>
           ))}
         </nav>
         <Mascotte className="mt-auto hidden w-32 self-end md:block" />
