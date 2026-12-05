@@ -7,3 +7,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T04 | Kit UI dans la DA : Button, Card, Badge, Input, Modal, layout avec sidebar, mascottes SVG | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: T01
 - [ ] T05 | Auth Supabase (email+mot de passe) + middleware + helper getCurrentMember (asso, rôle) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/auth | dep: T01, T02
 - [ ] T06 | Espaces et assos : page espace, annuaire des assos, page asso, sélecteur d'asso | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T04, T05
+- [ ] T07 | Dashboard admin d'espace (assos, membres, passations en cours, événements à venir) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T06
