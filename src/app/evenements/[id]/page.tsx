@@ -8,6 +8,7 @@ import { formaterPeriode } from "../dates";
 import { gereEvenement, lireEvenement } from "../donnees";
 import { PostsSociaux } from "./PostsSociaux";
 import { LiensAgenda } from "../../calendrier/ical/LiensAgenda";
+import { Checklist } from "./checklist/Checklist";
 
 const retours: Record<string, string> = {
   ok: "Événement publié sur Discord.",
@@ -22,12 +23,12 @@ export default async function PageEvenement({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ discord?: string; erreur?: string }>;
+  searchParams: Promise<{ discord?: string; erreur?: string; checklist?: string }>;
 }) {
   await requireMember();
   const evenement = await lireEvenement((await params).id);
   if (!evenement) notFound();
-  const { discord, erreur } = await searchParams;
+  const { discord, erreur, checklist } = await searchParams;
   const gere = await gereEvenement(evenement);
   const publie = evenement.discord_message_id && evenement.discord_event_id;
 
@@ -57,6 +58,7 @@ export default async function PageEvenement({
           Bilan de l’événement
         </Link>
       )}
+      <Checklist evenementId={evenement.id} assoId={evenement.asso_id} gere={gere} echec={checklist === "echec"} />
       {discord && <p className="font-semibold text-terracotta">{retours[discord]}</p>}
       {publie && <Badge ton="sauge" className="self-start">Publié sur Discord</Badge>}
       {gere && !publie && publicationManquantes().length > 0 && (
