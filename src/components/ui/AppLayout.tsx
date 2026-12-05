@@ -15,7 +15,7 @@ export function AppLayout({
 }) {
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="flex shrink-0 flex-col bg-brun p-5 text-papier md:w-60 print:hidden">
+      <aside className="flex shrink-0 flex-col bg-brun p-3 md:p-5 text-papier md:w-60 print:hidden">
         <Link href="/accueil" className="font-titre text-2xl font-bold uppercase text-moutarde">
           Passation
         </Link>
@@ -24,7 +24,7 @@ export function AppLayout({
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-bouton px-3 py-2 font-semibold hover:bg-terracotta"
+              className="rounded-bouton px-3 py-2 text-sm font-semibold hover:bg-terracotta md:text-base"
             >
               {l.label}
             </Link>

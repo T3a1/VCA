@@ -13,13 +13,13 @@ const parcours = ["Découvrir", "Comprendre", "Agir", "Transmettre"];
 
 export default function Landing() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-16">
+    <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 md:py-16">
       <section className="relative flex flex-col gap-6 pb-16">
         <Badge ton="sauge">Pour les BDE et associations étudiantes</Badge>
-        <h1 className="max-w-3xl text-5xl md:text-7xl">
+        <h1 className="max-w-3xl text-4xl sm:text-5xl md:text-7xl">
           Ne repartez plus de <span className="surligne">zéro</span> à chaque bureau
         </h1>
-        <p className="max-w-2xl text-xl">
+        <p className="max-w-2xl text-lg sm:text-xl">
           Passation garde la mémoire de votre asso et la transmet d&apos;un bureau à l&apos;autre, sans rien perdre.
         </p>
         <div className="flex flex-wrap gap-3">
@@ -53,7 +53,7 @@ export default function Landing() {
         </div>
       </section>
 
-      <section className="rounded-carte bg-brun p-8 text-papier">
+      <section className="rounded-carte bg-brun p-5 sm:p-8 text-papier">
         <h2 className="mb-6 text-3xl text-moutarde">Votre parcours</h2>
         <ol className="flex flex-wrap items-center gap-4">
           {parcours.map((p, i) => (

@@ -24,6 +24,14 @@
     color: var(--color-brun);
     font-family: var(--font-texte);
   }
+  :focus-visible {
+    outline: 3px solid var(--color-terracotta);
+    outline-offset: 2px;
+  }
+  img,
+  table {
+    max-width: 100%;
+  }
   h1,
   h2,
   h3 {
