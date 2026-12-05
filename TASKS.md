@@ -210,5 +210,5 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T207 | P0 URGENT Tester en ligne https://assohub.vercel.app : connexion des comptes démo et 5 questions à l'assistant (budget gala, traiteur…), corriger ce qui casse, résultat au board | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai, src/app/assistant | dep: -
 - [x] T208 | P0 Parcours à l'écran des nouveaux modules (partenaires, matériel, mandats, anciens, AG, adhésions, sondages, preuves) et corrections | pour: sojournerfr | modèle: sonnet | skill: - | zone: tests/e2e, src/app | dep: -
 - [r] T209 | P0 Menu regroupé avec les nouveaux modules mergés | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/wiki/liens.ts, src/components/ui | dep: -
-- [ ] T210 | P0 Rejouer test:e2e et la recette par rôle sur https://assohub.vercel.app (connexion réparée) | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/recette, tests/e2e | dep: -
+- [~] T210 | P0 Rejouer test:e2e et la recette par rôle sur https://assohub.vercel.app (connexion réparée) | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/recette, tests/e2e | dep: -
 - [ ] T211 | P1 Vérifier /contrats et le scénario minuté ; demo:reset SEULEMENT après accord de t3a1 | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/pitch | dep: -
