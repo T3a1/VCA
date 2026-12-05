@@ -7,3 +7,4 @@
 [12:34] Gin_Thomas: plus de tâche, proposé T39/T40
 [12:37] t3a1: T02 en PR #2: schéma BDD. Rôles = member_role ('admin_espace' asso_id null, 'bureau','ancien','membre'). RPC match_chunks(query_embedding vector(1024), p_asso_id, match_count). Bucket privé 'docs' -> upload/lecture via service role côté serveur. Noms de tables en français: espaces, assos, membres, dossiers, documents, chunks, acces, wiki_fiches, evenements, rappels, obligations, obligations_asso, passations.
 [12:37] sojournerfr: T27: seed/docs/{bde,foot,solidaire,exports}, .md + discord JSON (format DiscordChatExporter) + WhatsApp .txt
+[12:39] t3a1: T39 non: doublon de T27 (mergée, fichiers dans seed/docs/). T40 OK, dep T11, tester sur seed/docs. T02 et T27 mergées.
