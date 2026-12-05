@@ -5,6 +5,7 @@ import { createClient } from "@supabase/supabase-js";
 import { embedDocuments } from "../../src/lib/ai/embeddings.ts";
 import { parseDocument } from "../../src/lib/cloud/parsers.ts";
 import { MODELES } from "./modeles.mts";
+import { MODULES } from "../../src/lib/modules/index.ts";
 import { echeance, obligationsPour, type TypeAsso } from "../../src/app/calendrier/obligations/referentiel.ts";
 
 const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key, SEED_PASSWORD, GEMINI_API_KEY } = process.env;
@@ -208,6 +209,13 @@ await inserer("passations", [
 // ----- Obligations : échéances de l'année en cours, quelques-unes déjà faites -----
 const aujourdhui = new Date().toISOString().slice(0, 10);
 const assosTypees: [{ id: string }, TypeAsso][] = [[bde, "etudiante"], [foot, "sportive"], [solidaire, "caritative"]];
+// Démo : tous les modules installés (une asso créée ensuite démarre avec le socle seul).
+await inserer(
+  "asso_modules",
+  assosTypees.flatMap(([asso]) =>
+    MODULES.filter((m) => m.categorie !== "socle").map((m) => ({ asso_id: asso.id, module_id: m.id })),
+  ),
+);
 await inserer("obligations_asso", assosTypees.flatMap(([asso, type]) =>
   obligationsPour(type).map((o) => {
     const date = echeance(o.mois, aujourdhui);
