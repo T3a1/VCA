@@ -8,10 +8,11 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { POSTES, SOURCES, TAILLE_MAX } from "./postes";
 
-function retour(assoId: string, dossierId?: string, erreur?: string): never {
+function retour(assoId: string, dossierId?: string, erreur?: string, apercu?: string): never {
   const params = new URLSearchParams({ asso: assoId });
   if (dossierId) params.set("dossier", dossierId);
   if (erreur) params.set("erreur", erreur);
+  if (apercu) params.set("apercu", apercu);
   revalidatePath("/cloud");
   redirect(`/cloud?${params}`);
 }
@@ -80,13 +81,15 @@ export async function deposerFichier(formData: FormData) {
     .maybeSingle();
   if (!dossier) retour(assoId, undefined, "droits");
 
+  let documentId: string;
   try {
-    await ingestFile(assoId, fichier, { dossierId, userId });
+    ({ documentId } = await ingestFile(assoId, fichier, { dossierId, userId }));
   } catch (cause) {
     console.error(cause);
     retour(assoId, dossierId, cause instanceof ErreurIngestion ? cause.etape : "enregistrement");
   }
-  retour(assoId, dossierId);
+  // Ouvre l'aperçu : le masquage est visible dès la fin du dépôt.
+  retour(assoId, dossierId, undefined, documentId);
 }
 
 export async function telechargerFichier(formData: FormData) {
