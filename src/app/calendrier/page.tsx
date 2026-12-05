@@ -97,6 +97,7 @@ export default async function PageCalendrier({
         </h1>
         <nav className="flex flex-wrap gap-2">
           <Link className={bouton} href="/calendrier/obligations">Obligations</Link>
+          <Link className={bouton} href="/calendrier/lieux">Salles et lieux</Link>
           <a className={bouton} href={`/calendrier/ical${filtre ? `?asso=${filtre}` : ""}`}>Exporter (.ics)</a>
           {vue !== "liste" && (
             <>
