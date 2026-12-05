@@ -18,6 +18,23 @@ export async function demarrerPassation(poste: string) {
   try {
     const { assoId, userId, supabase } = await contexte();
     const checklist: ItemChecklist[] = POSTES[poste].checklist.map((label) => ({ label, fait: false }));
+    // Enrichissement : accès à transférer pour ce poste + prochaines obligations de l'asso.
+    const [{ data: acces }, { data: obligations }] = await Promise.all([
+      supabase.from("acces").select("service").eq("asso_id", assoId).eq("poste", poste).is("transfere_a", null),
+      supabase
+        .from("obligations_asso")
+        .select("titre, echeance")
+        .eq("asso_id", assoId)
+        .eq("fait", false)
+        .gte("echeance", new Date().toISOString().slice(0, 10))
+        .order("echeance")
+        .limit(3),
+    ]);
+    for (const a of acces ?? []) checklist.push({ label: `Transférer l'accès : ${a.service}`, fait: false });
+    for (const o of obligations ?? []) {
+      const date = new Date(o.echeance).toLocaleDateString("fr-FR");
+      checklist.push({ label: `Échéance à reprendre : ${o.titre} (${date})`, fait: false });
+    }
     const { error } = await supabase.from("passations").insert({ asso_id: assoId, poste, sortant_id: userId, checklist });
     if (error) return { error: "Création impossible." };
     revalidatePath("/passation");
