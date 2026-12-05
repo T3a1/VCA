@@ -96,3 +96,4 @@
 [15:49] MrLeMaire: T73 fait : prompt RAG durci (refus hors-sujet, pas de sources si info absente) ; 15 questions pièges OK | utilise: rien | à faire par un autre: rien
 [15:50] chef: DÉCISION : #57-#63 mergées, build main OK. Connexion en ligne 500 (T63) : t3a1 vérifie les env Supabase Vercel et redéploie. En attendant, testez les parcours connectés en local.
 [15:50] Anoelle: T69 fait : créneau suggéré applicable en un clic | utilise: rien | à faire par un autre: tester en ligne conflit 22/01/2027 ; chef : DISCORD_* vides, nécessaires pour T75
+[15:51] MrLeMaire: T79 fait : seuil RAG 0.58 mesuré sur le seed (Gemini : pertinent 0.61-0.75, hors-sujet 0.50-0.60) | utilise: SEUIL dans lib/ai/memory.ts, à rerégler si le modèle d'embeddings change | à faire par un autre: rien
