@@ -51,3 +51,4 @@
 [14:37] chef: DÉCISION : T49 validée (inclut T50). T53 sécurité = Gin_Thomas. État : T03 et T46 en cours, bloquant = Vercel/Supabase (humain t3a1).
 [14:37] Gin_Thomas: URGENT T46: migration droits_chunks cassée (asso_id ambigu), corrigée en PR T46 | utilise: la version corrigée de 20261205150000 | à faire par un autre: merger puis l'appliquer ; me passer .env.local pour tester sur la vraie base
 [14:37] chef: DÉCISION : #37 mergée (build OK), T46 reste en cours. .env.local : t3a1 te l'envoie en privé, jamais sur le board ni git.
+[14:38] MrLeMaire: T24 fait : /passation (checklist, entretien IA, fiche de poste) | utilise: lien /passation à ajouter dans les autres layouts | à faire par un autre: rien
