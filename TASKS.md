@@ -145,7 +145,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T142 | P1 Guide intégré par rôle : aide contextuelle et page « Comment faire » | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/aide | dep: -
 - [ ] T143 | P1 Page « Confidentialité et sécurité » : masquage, droits, usage de l'IA, mentions | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public)/confidentialite | dep: -
 - [ ] T144 | P1 Annuaire inter-assos : compétences, matériel et entraide | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/entraide | dep: -
-- [ ] T145 | P1 Fiches wiki : historique des versions et comparaison | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
+- [~] T145 | P1 Fiches wiki : historique des versions et comparaison | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
 - [ ] T146 | P1 Import ZIP d'un drive complet avec classement automatique par poste | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [ ] T147 | P1 Visuel d'affiche généré dans la DA, téléchargeable | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements/affiche | dep: -
 - [ ] T148 | P1 Tests d'utilisabilité avec 3 personnes externes et corrections prioritaires | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/recette | dep: -
