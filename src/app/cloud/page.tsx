@@ -6,6 +6,7 @@ import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { Apercu } from "./Apercu";
 import { Depot } from "./Depot";
+import { Gerer } from "./Gerer";
 import { creerDossier, creerDossiersParPoste, telechargerFichier } from "./actions";
 import { ERREURS } from "./postes";
 
@@ -44,7 +45,7 @@ export default async function CloudPage({
   const q = (params.q ?? "").replace(/[,()"\\%*]/g, " ").trim();
   const base = supabase
     .from("documents")
-    .select("id, titre, source, created_at, masked_count")
+    .select("id, titre, source, created_at, masked_count, dossier_id")
     .eq("asso_id", assoId)
     .order("created_at", { ascending: false });
   const { data: documents, error: erreurDocs } = q
@@ -187,6 +188,7 @@ export default async function CloudPage({
                     {doc.masked_count > 0 && ` · ${doc.masked_count} élément(s) masqué(s)`}
                   </p>
                 </div>
+                <div className="flex flex-wrap items-center gap-3">
                 <form action={telechargerFichier} className="flex flex-wrap items-center gap-3">
                   <input type="hidden" name="asso" value={assoId} />
                   <input type="hidden" name="document" value={doc.id} />
@@ -196,6 +198,14 @@ export default async function CloudPage({
                   </Link>
                   <Button variant="secondaire">Télécharger</Button>
                 </form>
+                {bureau && (
+                  <Gerer
+                    assoId={assoId}
+                    document={{ id: doc.id, titre: doc.titre, dossierId: doc.dossier_id }}
+                    dossiers={dossiers.map(({ id, nom }) => ({ id, nom }))}
+                  />
+                )}
+                </div>
               </Card>
             ))}
           </section>

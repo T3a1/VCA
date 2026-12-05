@@ -6,6 +6,7 @@ import { requireMember } from "@/lib/auth";
 import { MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
 import { cheminDeLAsso, verifierFichier } from "@/lib/cloud/fichiers";
 import { analyserFichier, ErreurIngestion, ingestFile } from "@/lib/cloud/ingest";
+import { masquer } from "@/lib/cloud/masking";
 import { ErreurFichier } from "@/lib/cloud/parsers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -130,6 +131,61 @@ export async function importerFichier(formData: FormData): Promise<ResultatImpor
   } catch (cause) {
     return echecIngestion(cause);
   }
+}
+
+/** Renvoyé aux formulaires de gestion : message d'erreur, ou null si tout s'est bien passé. */
+type Gestion = Promise<string | null>;
+
+async function cibleDocument(formData: FormData) {
+  const assoId = String(formData.get("asso"));
+  const { role } = await requireMember(assoId);
+  return role === "bureau" ? { assoId, id: String(formData.get("document")), supabase: await createClient() } : null;
+}
+
+async function majDocument(formData: FormData, valeurs: { titre: string } | { dossier_id: string }): Gestion {
+  const cible = await cibleDocument(formData);
+  if (!cible) return ERREURS.droits;
+  const { data, error } = await cible.supabase
+    .from("documents")
+    .update(valeurs)
+    .eq("id", cible.id)
+    .eq("asso_id", cible.assoId)
+    .select("id");
+  // La clé étrangère (dossier_id, asso_id) refuse le dossier d'une autre asso.
+  if (error || !data.length) return ERREURS.enregistrement;
+  revalidatePath("/cloud");
+  return null;
+}
+
+export async function renommerDocument(formData: FormData): Gestion {
+  const titre = masquer(String(formData.get("titre") ?? "").trim().slice(0, 200)).texte;
+  return titre ? majDocument(formData, { titre }) : "Le nom ne peut pas être vide.";
+}
+
+export async function deplacerDocument(formData: FormData): Gestion {
+  return majDocument(formData, { dossier_id: String(formData.get("dossier")) });
+}
+
+/** Supprime le document, ses extraits (cascade en base) et le fichier original. */
+export async function supprimerDocument(formData: FormData): Gestion {
+  const cible = await cibleDocument(formData);
+  if (!cible) return ERREURS.droits;
+  const { data, error } = await cible.supabase
+    .from("documents")
+    .delete()
+    .eq("id", cible.id)
+    .eq("asso_id", cible.assoId)
+    .select("storage_path");
+  if (error || !data.length) return ERREURS.enregistrement;
+
+  // La ligne d'abord : un fichier orphelin est invisible, une ligne sans fichier ne l'est pas.
+  const chemin = data[0].storage_path;
+  if (chemin && cheminDeLAsso(chemin, cible.assoId)) {
+    const retrait = await createAdminClient().storage.from("docs").remove([chemin]);
+    if (retrait.error) console.error(retrait.error);
+  }
+  revalidatePath("/cloud");
+  return null;
 }
 
 export async function telechargerFichier(formData: FormData) {
