@@ -95,7 +95,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T92 | P0 Documents : renommer, déplacer, supprimer avec leurs extraits et confirmation | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [x] T93 | P0 Checklist d'organisation par événement avec responsables et échéances | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [x] T94 | P0 Scénario de démo minuté sur les vraies données avec plan B pour chaque étape | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/pitch | dep: -
-- [r] T95 | P0 Slides finales avec captures réelles et lien public | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
+- [x] T95 | P0 Slides finales avec captures réelles et lien public | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [x] T96 | P0 Gestion du compte : mot de passe oublié, profil, déconnexion | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/auth | dep: -
 - [r] T97 | P0 Réponses en streaming avec indicateur et bouton d'arrêt | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [x] T98 | P0 En-têtes de sécurité, limites de taille et de fréquence sur envois et actions IA | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: next.config | dep: -
