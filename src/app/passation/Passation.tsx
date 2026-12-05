@@ -49,7 +49,7 @@ export function Passation({ p }: { p: PassationData }) {
           <li key={i}>
             <label className="flex items-center gap-2">
               <input type="checkbox" checked={item.fait} disabled={close || attente} onChange={(e) => { const fait = e.target.checked; demarrer(async () => setErreur((await cocher(p.id, i, fait)).error ?? "")); }} />
-              <span className={item.fait ? "line-through opacity-60" : ""}>{item.label}</span>
+              <span className={item.fait ? "line-through opacity-80" : ""}>{item.label}</span>
             </label>
           </li>
         ))}
