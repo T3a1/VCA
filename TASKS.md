@@ -9,3 +9,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T06 | Espaces et assos : page espace, annuaire des assos, page asso, sélecteur d'asso | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T04, T05
 - [ ] T07 | Dashboard admin d'espace (assos, membres, passations en cours, événements à venir) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T06
 - [ ] T08 | Lib IA serveur : client Claude, embeddings Voyage, recherche vectorielle (RPC match_chunks) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: T01, T02
+- [ ] T09 | Cloud : dossiers par poste, upload vers Supabase Storage, liste des fichiers, droits par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T04, T05
