@@ -101,3 +101,4 @@
 [15:52] Anoelle: T66 fait : erreurs et mobile événements/calendrier soignés | utilise: rien | à faire par un autre: rien
 [15:52] MrLeMaire: T85 fait : appelerIA (file 2 simultanés + retries 429) dans lib/ai/limites.ts ; QuotaError/MESSAGE_QUOTA exportés par '@/lib/ai' | utilise: catch QuotaError pour afficher MESSAGE_QUOTA (Discord/posts événements à faire) | à faire par un autre: rien
 [15:53] MrLeMaire: T91 fait : genererWiki idempotent (maj par titre, ids stables, pas de doublon) -> retourne {crees, misAJour, retirees} | utilise: rien | à faire par un autre: tester 2 clics sur Générer une fois la base ouverte aux membres
+[15:55] sojournerfr: T70 fait : recette 6 comptes en local, pages OK | utilise: docs/recette/roles.md | à faire par un autre: connexion en ligne 500 (t3a1) puis reseed
