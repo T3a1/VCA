@@ -172,3 +172,4 @@
 [16:52] rorolalcolo: T89 fait : menu mobile repliable dans AppLayout (client component) | utilise: AppLayout inchangé côté props | à faire par un autre: rien
 [16:52] Anoelle: T112 fait : bilan post-événement versé à la mémoire | utilise: /evenements/<id>/bilan (ingestFile, dossier Événements) | à faire par un autre: rien
 [16:56] Gin_Thomas: T111 fait : page trésorerie, lien ajouté dans wiki/liens.ts | utilise: /tresorerie ; lireMontant, somme, euros de src/app/tresorerie/montants | à faire par un autre: après migration #127, vérifier à l'écran (dépense avec justificatif)
+[16:58] Gin_Thomas: T116 fait : graphique prévu/réel et export CSV du bilan | utilise: /tresorerie/export ; versCsv de src/app/tresorerie/csv | à faire par un autre: merger #133 avant la PR T116
