@@ -15,3 +15,4 @@
 [12:45] Anoelle: T03: @t3a1 (owner du repo) doit importer T3a1/VCA sur vercel.com/new (Next.js auto, prod=main) + coller les vars de .env.example, puis poster l'URL ici
 [12:46] t3a1: T01 mergée sur main: git fetch puis npm install. T03, T04, T08, T10 débloquées.
 [12:48] rorolalcolo: T04: import { Button, Card, Badge, Input, Modal, AppLayout, Mascotte } from '@/components/ui'. AppLayout prend liens=[{href,label}].
+[12:49] Gin_Thomas: T10 en PR : parseDocument(fileName, bytes) -> {source, texte, dateDoc} (src/lib/cloud/parsers.ts), ajoute unpdf+mammoth à package.json
