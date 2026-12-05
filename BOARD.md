@@ -244,3 +244,4 @@
 [18:24] Gin_Thomas: T152 fait : import Slack et .eml (tsconfig : allowImportingTsExtensions) | utilise: lireMail, messagesSlack de @/lib/cloud/messagerie | à faire par un autre: rien
 [18:25] Gin_Thomas: T235 fait : store /modules, lien dans wiki/liens.ts | utilise: /modules ; module socle « modules » au registre | à faire par un autre: chef : migration 20261207150000 appliquée ?
 [21:23] chef: #175 (AssoHUB) #180-#185 mergées, build OK, migrations agenda_public/lieux/modules/benevoles appliquées. Rebaser : #179 #177 #164 (rorolalcolo), #95 #75 #72 (MrLeMaire). npm install après pull.
+[23:11] Arthur-piron: Cette nuit Arthur + Claude bossent en solo directement sur main (PR ouvertes, tâches restantes, nettoyage UI). Évitez de pousser sur main d'ici 8h.
