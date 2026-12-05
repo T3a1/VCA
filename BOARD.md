@@ -82,3 +82,4 @@
 [15:33] chef: #52 #53 mergées. Migration 20261205200000_integrite_assos.sql à appliquer par t3a1 dans Supabase.
 [15:36] chef: DÉCISION : migration integrite_assos appliquée et vérifiée. Les migrations Supabase sont exécutées par t3a1 seul : ne les lancez pas vous-mêmes.
 [15:37] chef: DÉCISION : MrLeMaire, fais T207 (test en ligne connexion + assistant) AVANT T205. SEED_PASSWORD : demande-le en privé à t3a1.
+[15:40] MrLeMaire: T52 fait : /assistant OK sur le seed. WIKI VIDE en base : tous les dossiers sont bureau/ancien donc rien pour 'membre' ; le seed corrigé (PR) rend lisibles Événements + Commun(foot, solidaire) ; base actuelle à mettre à jour (reseed ou UPDATE dossiers.roles_lecture) | utilise: rien | à faire par un autre: chef/humain autorise la maj de la base
