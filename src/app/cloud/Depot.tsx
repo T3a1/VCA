@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button, Card } from "@/components/ui";
+import { ouvrirArchive } from "@/lib/cloud/archive";
+import { posteDuChemin } from "@/lib/cloud/classement";
 import { SOURCES, verifierFichier } from "@/lib/cloud/fichiers";
 import { importerFichier, relireFichier } from "./actions";
 import { ERREURS } from "./postes";
@@ -12,6 +14,8 @@ import { Relecture } from "./Relecture";
 type Ligne = {
   id: string;
   fichier: File;
+  /** Dossier de destination : celui ouvert, ou celui déduit du chemin dans une archive. */
+  cible: { id: string; nom?: string };
   etat: "attente" | "envoi" | "revue" | "ok" | "echec";
   message?: string;
   documentId?: string;
@@ -25,7 +29,16 @@ type Ligne = {
 };
 
 /** Dépôt de plusieurs fichiers (sélection ou glisser-déposer), envoyés un par un. */
-export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string }) {
+export function Depot({
+  assoId,
+  dossierId,
+  dossiers,
+}: {
+  assoId: string;
+  dossierId: string;
+  dossiers: { id: string; nom: string; poste: string | null }[];
+}) {
+  const [archive, setArchive] = useState<string | null>(null);
   const router = useRouter();
   const [lignes, setLignes] = useState<Ligne[]>([]);
   const [survol, setSurvol] = useState(false);
@@ -47,11 +60,11 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
   const maj = (id: string, valeurs: Partial<Ligne>) =>
     setLignes((l) => l.map((ligne) => (ligne.id === id ? { ...ligne, ...valeurs } : ligne)));
 
-  async function envoyer({ id, fichier, relire, termes = [] }: Ligne) {
+  async function envoyer({ id, fichier, cible, relire, termes = [] }: Ligne) {
     maj(id, { etat: "envoi", message: undefined });
     const donnees = new FormData();
     donnees.set("asso", assoId);
-    donnees.set("dossier", dossierId);
+    donnees.set("dossier", cible.id);
     donnees.set("fichier", fichier);
     for (const terme of termes) donnees.append("terme", terme);
     try {
@@ -79,12 +92,13 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
     file.current = file.current.then(() => envoyer(ligne));
   };
 
-  function ajouter(liste: FileList | null) {
-    const nouvelles = Array.from(liste ?? [], (fichier): Ligne => {
+  function deposer(entrees: { fichier: File; cible: Ligne["cible"] }[]) {
+    const nouvelles = entrees.map(({ fichier, cible }): Ligne => {
       const refus = verifierFichier(fichier.name, fichier.size);
       return {
         id: crypto.randomUUID(),
         fichier,
+        cible,
         etat: refus ? "echec" : "attente",
         message: refus ? ERREURS[refus] : undefined,
         relire,
@@ -92,6 +106,35 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
     });
     setLignes((l) => [...l, ...nouvelles]);
     for (const ligne of nouvelles) if (ligne.etat === "attente") programmer(ligne);
+  }
+
+  /** Dossier du poste désigné par le chemin ; à défaut, le dossier ouvert. */
+  function classer(chemin: string): Ligne["cible"] {
+    const poste = posteDuChemin(chemin);
+    const trouve =
+      poste === undefined
+        ? undefined
+        : dossiers.find((d) => (poste === null ? d.nom === "Commun" : d.poste === poste));
+    const dossier = trouve ?? dossiers.find((d) => d.id === dossierId);
+    return { id: dossier?.id ?? dossierId, nom: dossier?.nom };
+  }
+
+  async function ajouter(liste: FileList | null) {
+    const fichiers = Array.from(liste ?? []);
+    const zips = fichiers.filter((f) => f.name.toLowerCase().endsWith(".zip"));
+    deposer(fichiers.filter((f) => !zips.includes(f)).map((fichier) => ({ fichier, cible: { id: dossierId } })));
+    for (const zip of zips) {
+      setArchive(`Ouverture de ${zip.name}…`);
+      try {
+        const contenu = await ouvrirArchive(zip);
+        deposer(contenu.fichiers.map((f) => ({ fichier: f.fichier, cible: classer(f.chemin) })));
+        setArchive(
+          `${zip.name} : ${contenu.fichiers.length} fichier(s) classé(s) par poste, ${contenu.ignores} ignoré(s).`,
+        );
+      } catch (cause) {
+        setArchive(`${zip.name} : ${cause instanceof Error ? cause.message : "archive illisible."}`);
+      }
+    }
   }
 
   const traites = lignes.filter((l) => l.etat === "ok" || l.etat === "echec").length;
@@ -117,12 +160,12 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
 
       <label className="flex cursor-pointer flex-col items-center gap-1 rounded-bouton border-2 border-dashed border-brun p-4 text-center focus-within:outline-2 focus-within:outline-moutarde hover:bg-sable">
         <span className="font-semibold">Glissez des fichiers n’importe où, ou cliquez pour les choisir</span>
-        <span className="text-sm">PDF, DOCX, MD, TXT, export Discord JSON · 4 Mo par fichier</span>
+        <span className="text-sm">PDF, DOCX, MD, TXT, export Discord JSON · 4 Mo par fichier · ou un ZIP de votre drive (50 Mo)</span>
         <input
           type="file"
           multiple
           className="sr-only"
-          accept={Object.keys(SOURCES).map((e) => `.${e}`).join(",")}
+          accept={[...Object.keys(SOURCES), "zip"].map((e) => `.${e}`).join(",")}
           onChange={(e) => {
             ajouter(e.target.files);
             e.target.value = "";
@@ -135,6 +178,16 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
         Vérifier le masquage avant d’enregistrer
       </label>
 
+      <p className="text-sm">
+        ZIP : chaque fichier rejoint le dossier du poste reconnu dans son chemin, sinon le dossier ouvert. Le dossier
+        décide de qui peut le lire.
+      </p>
+      {archive && (
+        <p role="status" className="text-sm font-semibold">
+          {archive}
+        </p>
+      )}
+
       {lignes.length > 0 && (
         <>
           <div className="flex items-center gap-3 text-sm font-semibold" aria-live="polite">
@@ -144,7 +197,10 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
           <ul className="flex flex-col gap-2 text-sm">
             {lignes.map((l) => (
               <li key={l.id} className="flex flex-wrap items-center justify-between gap-2">
-                <span className="min-w-0 font-semibold break-all">{l.fichier.name}</span>
+                <span className="min-w-0 font-semibold break-all">
+                  {l.fichier.name}
+                  {l.cible.nom && <span className="font-normal"> → {l.cible.nom}</span>}
+                </span>
                 <span className={`flex flex-wrap items-center gap-2 ${l.etat === "echec" ? "text-terracotta" : ""}`}>
                   {l.etat === "attente" && "En attente"}
                   {l.etat === "envoi" && (l.relire ? "Analyse…" : "Masquage et indexation…")}
@@ -153,7 +209,7 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
                   {l.etat === "echec" && l.message}
                   {l.documentId && (
                     <Link
-                      href={`/cloud?asso=${assoId}&dossier=${dossierId}&apercu=${l.documentId}`}
+                      href={`/cloud?asso=${assoId}&dossier=${l.cible.id}&apercu=${l.documentId}`}
                       scroll={false}
                       className="font-semibold text-brun underline"
                     >

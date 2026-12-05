@@ -223,7 +223,12 @@ export default async function CloudPage({
             </div>
 
             {bureau && (
-              <Depot key={actif.id} assoId={assoId} dossierId={actif.id} />
+              <Depot
+                key={actif.id}
+                assoId={assoId}
+                dossierId={actif.id}
+                dossiers={dossiers.map(({ id, nom, poste }) => ({ id, nom, poste }))}
+              />
             )}
 
                 </>
