@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button, Envoyer, Input, Modal } from "@/components/ui";
 import { SOURCES } from "@/lib/cloud/fichiers";
-import { deplacerDocument, renommerDocument, remplacerDocument, supprimerDocument } from "./actions";
+import { deplacerDocument, etiqueterDocument, renommerDocument, remplacerDocument, supprimerDocument } from "./actions";
 
 /** Renommer, déplacer, remplacer ou supprimer un document (réservé au bureau). */
 export function Gerer({
@@ -12,7 +12,7 @@ export function Gerer({
   dossiers,
 }: {
   assoId: string;
-  document: { id: string; titre: string; dossierId: string | null };
+  document: { id: string; titre: string; dossierId: string | null; etiquettes: string[] };
   dossiers: { id: string; nom: string }[];
 }) {
   const [ouvert, setOuvert] = useState(false);
@@ -81,6 +81,19 @@ export function Gerer({
             <Envoyer>Déplacer</Envoyer>
           </form>
           <p className="text-sm">Déplacer change qui peut lire le document, y compris via l’assistant.</p>
+
+          <form action={executer(etiqueterDocument)} className="flex flex-wrap items-end gap-2">
+            <div className="min-w-0 flex-1">
+              <Input
+                id={`etiquettes-${document.id}`}
+                name="etiquettes"
+                label="Étiquettes (séparées par des virgules)"
+                defaultValue={document.etiquettes.join(", ")}
+                maxLength={400}
+              />
+            </div>
+            <Envoyer>Étiqueter</Envoyer>
+          </form>
 
           <form action={executer(remplacerDocument)} className="flex flex-wrap items-end gap-2">
             <div className="min-w-0 flex-1">

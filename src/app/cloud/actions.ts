@@ -10,6 +10,7 @@ import { masquer } from "@/lib/cloud/masking";
 import { ErreurFichier } from "@/lib/cloud/parsers";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { lireEtiquettes } from "./etiquettes";
 import { ERREURS, POSTES } from "./postes";
 
 function retour(assoId: string, dossierId?: string, erreur?: string, apercu?: string): never {
@@ -142,7 +143,7 @@ async function cibleDocument(formData: FormData) {
   return role === "bureau" ? { assoId, id: String(formData.get("document")), supabase: await createClient() } : null;
 }
 
-async function majDocument(formData: FormData, valeurs: { titre: string } | { dossier_id: string }): Gestion {
+async function majDocument(formData: FormData, valeurs: { titre: string } | { dossier_id: string } | { etiquettes: string[] }): Gestion {
   const cible = await cibleDocument(formData);
   if (!cible) return ERREURS.droits;
   const { data, error } = await cible.supabase
@@ -164,6 +165,11 @@ export async function renommerDocument(formData: FormData): Gestion {
 
 export async function deplacerDocument(formData: FormData): Gestion {
   return majDocument(formData, { dossier_id: String(formData.get("dossier")) });
+}
+
+export async function etiqueterDocument(formData: FormData): Gestion {
+  const saisie = masquer(String(formData.get("etiquettes") ?? "").slice(0, 400)).texte;
+  return majDocument(formData, { etiquettes: lireEtiquettes(saisie) });
 }
 
 /** Nouvelle version d'un document : l'ancienne reste téléchargeable dans l'historique. */
