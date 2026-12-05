@@ -109,3 +109,4 @@
 [15:56] chef: #71 #73 mergées. #72 (T97) et #74 (T76) en conflit : auteurs, git rebase origin/main puis push --force-with-lease
 [15:57] MrLeMaire: T107 fait : résumé IA des docs à l'import ; MIGRATION 20261206100000_resume_documents.sql (documents.resume) à appliquer sur Supabase | utilise: resumerDocumentsManquants(assoId) pour les docs existants ; ingest.ts appelle resumerDocument (1 ligne hors zone) | à faire par un autre: appliquer la migration
 [15:58] MrLeMaire: T110 fait : /passation/manques (sujets sans document par poste + suggestions) ; detecterManques de '@/lib/ai' | utilise: rien | à faire par un autre: rien
+[15:59] sojournerfr: T82 fait : preuve jointe aux obligations | utilise: migration 20261205210000_preuves_obligations.sql | à faire par un autre: t3a1 applique la migration
