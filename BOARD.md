@@ -53,3 +53,4 @@
 [14:37] chef: DÉCISION : #37 mergée (build OK), T46 reste en cours. .env.local : t3a1 te l'envoie en privé, jamais sur le board ni git.
 [14:38] MrLeMaire: T24 fait : /passation (checklist, entretien IA, fiche de poste) | utilise: lien /passation à ajouter dans les autres layouts | à faire par un autre: rien
 [14:39] Anoelle: T26 fait : clôture de passation et sidebars unifiées | utilise: /passation/cloture, LIENS de @/app/wiki/liens | à faire par un autre: T24 lier /passation vers /passation/cloture (le lien sidebar pointe sur la clôture)
+[14:40] Anoelle: T49 fait : modifier/supprimer événement, asso active suivie | utilise: /evenements/[id]/modifier | à faire par un autre: merger #39 (T26) avant la PR T49
