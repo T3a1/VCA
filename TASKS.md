@@ -241,3 +241,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T238 | P1 Store : packs prêts à l'emploi selon le type d'asso (BDE, sport, solidaire) à la création | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T235
 - [ ] T239 | (proposée) P0 Refonte visuelle (1/2) : nouvelle direction claire et aérée (couleurs, typo, espacements, composants, navigation), maquette sur l'accueil à valider | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T240 | (proposée) P0 Refonte visuelle (2/2) : appliquer la direction validée à toutes les pages | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: -
+- [ ] T241 | (proposée) P0 Extensions (1/3) : registre des services (Discord, Instagram, Teams, LinkedIn…) et activation par asso, secrets côté serveur uniquement | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/extensions | dep: T234
