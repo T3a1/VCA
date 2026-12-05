@@ -1,0 +1,41 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { contexte } from "./acces";
+
+const texte = (f: FormData, nom: string, max = 200) => String(f.get(nom) ?? "").trim().slice(0, max) || null;
+
+function terminer(erreur: unknown) {
+  if (erreur) redirect("/partenaires?erreur=1");
+  revalidatePath("/partenaires");
+}
+
+export async function ajouterPartenaire(f: FormData) {
+  const { asso, ecrit } = await contexte();
+  const nom = texte(f, "nom");
+  if (!ecrit || !nom) return terminer(true);
+  const { error } = await (await createClient()).from("partenaires").insert({
+    asso_id: asso.id,
+    nom,
+    categorie: texte(f, "categorie"),
+    contact_nom: texte(f, "contact_nom"),
+    email: texte(f, "email"),
+    telephone: texte(f, "telephone", 30),
+  });
+  terminer(error);
+}
+
+export async function noterEchange(f: FormData) {
+  const { asso, ecrit } = await contexte();
+  const resume = texte(f, "resume", 1000);
+  if (!ecrit || !resume) return terminer(true);
+  const { error } = await (await createClient()).from("partenaire_echanges").insert({
+    asso_id: asso.id,
+    partenaire_id: String(f.get("partenaire")),
+    resume,
+    ...(texte(f, "jour") ? { jour: texte(f, "jour") } : {}),
+  });
+  terminer(error);
+}
