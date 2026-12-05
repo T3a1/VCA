@@ -54,3 +54,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T51 | Données de démo riches : passation en cours, accès, obligations, wiki et événements crédibles pour les 3 assos dans le seed | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed, seed | dep: -
 - [ ] T52 | Wiki et assistant sur le seed : 10 questions de démo vérifiées avec les vraies clés, réponses et sources corrigées | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T53 | Sécurité des droits : audit RLS + server actions par rôle (membre, bureau, admin, autre asso), corriger, tests | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations, src/lib/auth | dep: -
+- [ ] T54 | Erreurs et chargements sur cloud, wiki, assistant : état en cours, message clair, clé API absente sans crash | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki, src/app/assistant | dep: -
