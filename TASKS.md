@@ -223,3 +223,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T220 | (proposée) P1 Modules activables par asso : le bureau choisit ce qui apparaît dans le menu | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T215
 - [ ] T221 | (proposée) P1 Palette Ctrl+K : actions rapides (déposer, créer un événement, aller à) en plus de la recherche | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
 - [ ] T222 | (proposée) P1 Passe d'homogénéité : titres, formulaires, listes et états vides de toutes les pages avec le kit | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: T212
+- [ ] T223 | (proposée) P1 Données de démo riches et crédibles : événements, budgets, documents, activité sur plusieurs mois | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/seed | dep: -
