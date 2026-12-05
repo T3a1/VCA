@@ -12,3 +12,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T09 | Cloud : dossiers par poste, upload vers Supabase Storage, liste des fichiers, droits par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T04, T05
 - [ ] T10 | Parsers d'import : PDF, DOCX, MD, export Discord JSON, WhatsApp .txt -> texte normalisé | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T01
 - [ ] T11 | Masquage auto (IBAN, téléphones, emails, mots de passe, secrets) + rapport des éléments masqués | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T10
+- [ ] T12 | Pipeline d'ingestion : upload -> parse -> masque -> chunks + embeddings en base | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T08, T09, T11
