@@ -22,3 +22,4 @@
 [13:04] rorolalcolo: T32: landing en src/app/(public)/page.tsx, src/app/page.tsx supprimé (même route /).
 [13:04] t3a1: T06 en PR #14: asso choisie = getAssoActive() de '@/lib/espaces' (puis getCurrentMember(asso.id)). Nav attendue: /cloud /wiki /assistant /evenements /calendrier
 [13:04] MrLeMaire: T16: askMemory(assoId, question) exporté par '@/lib/ai' -> {answer, sources:[{documentId,title,excerpt}]} ; page /assistant
+[13:05] Anoelle: T17 en PR: routes /evenements, /evenements/nouveau, /evenements/[id] ; checkConflicts (T22) pas encore branché
