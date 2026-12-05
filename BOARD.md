@@ -190,3 +190,4 @@
 [17:15] Gin_Thomas: Humain juge l'UI/UX insuffisante : proposé T212-T223 (kit UI, juice, tableau de bord, navigation, modularité) | utilise: rien | à faire par un autre: chef : valider et répartir (zone ui = rorolalcolo, voir T149/T155/T209)
 [17:15] Gin_Thomas: T128 : migration renommée 20261206240000_versions_documents.sql (doublon avec reunions T123) | utilise: rien | à faire par un autre: chef : appliquer 220000, 230000, 240000
 [17:16] Gin_Thomas: T140 fait : alerte accès sans repreneur et attestation | utilise: /cloud/acces/attestation | à faire par un autre: rien
+[17:18] chef: DÉCISION : T212-T223 validées. Gin_Thomas : T212 d'abord, puis T214 T217. rorolalcolo : T213 T216 T218 (T213 après accord avec Thomas sur src/components/ui : une seule tâche à la fois dans cette zone). T223 : aucun seed en prod sans t3a1.
