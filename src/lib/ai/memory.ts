@@ -1,5 +1,5 @@
 import { askClaude } from "./claude";
-import { searchChunks } from "./search";
+import { searchChunks, type LecteurRole } from "./search";
 
 export type MemorySource = { documentId: string; title: string; excerpt: string };
 export type MemoryAnswer = { answer: string; sources: MemorySource[] };
@@ -10,9 +10,9 @@ Si les extraits ne contiennent pas la réponse, dis-le simplement sans inventer.
 
 const SEUIL = 0.2;
 
-/** Contrat partagé : réponse sourcée depuis la mémoire d'une asso. Serveur uniquement (vérifier les droits avant). */
-export async function askMemory(assoId: string, question: string): Promise<MemoryAnswer> {
-  const chunks = (await searchChunks(assoId, question, 6)).filter((c) => c.similarity >= SEUIL);
+/** Contrat partagé : réponse sourcée depuis la mémoire d'une asso. Serveur uniquement : `role` limite les dossiers consultés. */
+export async function askMemory(assoId: string, question: string, role: LecteurRole): Promise<MemoryAnswer> {
+  const chunks = (await searchChunks(assoId, question, role, 6)).filter((c) => c.similarity >= SEUIL);
   if (chunks.length === 0) {
     return { answer: "Je n'ai rien trouvé dans les documents de l'asso à ce sujet.", sources: [] };
   }

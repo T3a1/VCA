@@ -50,7 +50,7 @@ function extraireJson(texte: string): unknown {
 /** Génère les fiches d'une catégorie depuis les chunks de l'asso (sans écrire en base). */
 export async function genererFiches(assoId: string, categorie: WikiCategorie): Promise<WikiFicheGeneree[]> {
   const { requete, consigne } = CATEGORIES[categorie];
-  const chunks = await searchChunks(assoId, requete, 14);
+  const chunks = await searchChunks(assoId, requete, "membre", 14) // wiki lisible par tous les membres;
   if (chunks.length === 0) return [];
 
   const extraits = chunks.map((c, i) => `[${i + 1}] (${c.titre})\n${c.contenu}`).join("\n\n");

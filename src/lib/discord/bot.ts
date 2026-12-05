@@ -36,7 +36,7 @@ export async function repondreDepuisMemoire(guildId: string | undefined, questio
   if (!asso) return "Ce serveur n'est relié à aucune asso Passation.";
 
   try {
-    const { answer, sources } = await askMemory(asso.id, question.slice(0, 1000));
+    const { answer, sources } = await askMemory(asso.id, question.slice(0, 1000), "membre");
     const titres = [...new Set(sources.map((s) => s.title))].slice(0, 5);
     const pied = titres.length ? `\n\n📄 Sources : ${titres.join(", ")}` : "";
     return (answer.slice(0, 1900 - pied.length) + pied).slice(0, 2000);

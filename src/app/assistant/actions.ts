@@ -10,7 +10,7 @@ export async function poserQuestion(question: string): Promise<MemoryAnswer | { 
   const membre = await requireMember();
   if (!membre.assoId) return { error: "Choisis d'abord une asso." };
   try {
-    return await askMemory(membre.assoId, q);
+    return await askMemory(membre.assoId, q, membre.role);
   } catch {
     return { error: "L'assistant est indisponible, réessaie dans un instant." };
   }
