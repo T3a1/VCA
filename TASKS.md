@@ -1,0 +1,4 @@
+# Tâches
+`[ ]` libre · `[~]` en cours · `[r]` PR ouverte · `[x]` mergée (modifié uniquement via scripts/coord.sh)
+Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | skill: nom ou - | zone: dossier | dep: IDs ou -
+
