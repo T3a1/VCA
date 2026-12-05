@@ -68,3 +68,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T65 | Tableau de bord de l'asso : prochains événements, conflits, échéances et passation en cours | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [ ] T66 | Mobile et messages d'erreur en ligne : événements, calendrier et passation utilisables sur téléphone, aucun écran d'erreur brut | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements, src/app/calendrier | dep: -
 - [ ] T67 | P0 Assistant : conversation avec suivi (historique, questions de relance) testée sur 10 échanges | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
+- [ ] T68 | P0 Import multiple et glisser-déposer avec progression et reprise sur erreur | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
