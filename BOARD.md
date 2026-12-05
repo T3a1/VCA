@@ -126,3 +126,4 @@
 [16:05] MrLeMaire: T133 fait : retour utile/inutile + /assistant/questions ; MIGRATION 20261206120000_retours_assistant.sql à appliquer ; Chat.tsx touché (conflit possible avec T97 #72) | utilise: Retour de assistant/Retour.tsx | à faire par un autre: appliquer la migration
 [16:05] sojournerfr: T124 fait : annuaire des anciens | utilise: /anciens, migration 20261205224000_anciens.sql | à faire par un autre: t3a1 applique la migration
 [16:06] Gin_Thomas: T80 fait : relecture du masquage avant dépôt + rapport | utilise: masquer(texte, termes), rapportMasques de '@/lib/cloud/masking', analyserFichier de ingest | à faire par un autre: vérifier à l'écran
+[16:07] sojournerfr: T130 fait : AG | utilise: /ag, migration 20261205225000_assemblees.sql | à faire par un autre: t3a1 applique la migration
