@@ -8,6 +8,7 @@ import { POSTES, type ItemChecklist, type Message } from "./postes";
 export type PassationData = {
   id: string;
   poste: string;
+  statut: "en_cours" | "terminee";
   checklist: ItemChecklist[];
   entretien: Message[];
   fiche_poste: string | null;
@@ -20,28 +21,34 @@ export function Passation({ p }: { p: PassationData }) {
   const [erreur, setErreur] = useState("");
   const [attente, demarrer] = useTransition();
   const faits = p.checklist.filter((i) => i.fait).length;
+  const close = p.statut === "terminee";
 
   function envoyer(texte?: string) {
     setErreur("");
     demarrer(async () => {
       const res = await repondreEntretien(p.id, texte);
       if (res.error) setErreur(res.error);
-      else if (res.messages) setMessages(res.messages);
-      setReponse("");
+      else if (res.messages) {
+        setMessages(res.messages);
+        setReponse("");
+      }
     });
   }
 
   return (
     <Card ombre className="flex flex-col gap-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-2xl">{POSTES[p.poste]?.label ?? p.poste}</h2>
-        <Badge>{faits}/{p.checklist.length}</Badge>
+        <div className="flex gap-2">
+          {close && <Badge ton="sauge">Terminée</Badge>}
+          <Badge>{faits}/{p.checklist.length}</Badge>
+        </div>
       </div>
       <ul className="flex flex-col gap-1">
         {p.checklist.map((item, i) => (
           <li key={i}>
             <label className="flex items-center gap-2">
-              <input type="checkbox" checked={item.fait} onChange={(e) => demarrer(() => cocher(p.id, i, e.target.checked))} />
+              <input type="checkbox" checked={item.fait} disabled={close || attente} onChange={(e) => { const fait = e.target.checked; demarrer(async () => setErreur((await cocher(p.id, i, fait)).error ?? "")); }} />
               <span className={item.fait ? "line-through opacity-60" : ""}>{item.label}</span>
             </label>
           </li>
@@ -52,18 +59,20 @@ export function Passation({ p }: { p: PassationData }) {
         {messages.map((m, i) => (
           <p key={i} className={`mb-2 rounded-carte px-3 py-2 ${m.role === "user" ? "self-end bg-moutarde font-semibold" : "bg-sable"}`}>{m.content}</p>
         ))}
-        {messages.length === 0 ? (
+        {close ? (
+          messages.length === 0 && <p className="text-brun/70">Aucun entretien enregistré.</p>
+        ) : messages.length === 0 ? (
           <Button disabled={attente} onClick={() => envoyer()}>Commencer l'entretien</Button>
         ) : (
-          <form onSubmit={(e) => { e.preventDefault(); if (reponse.trim() && !attente) envoyer(reponse); }} className="flex items-end gap-2">
+          <form onSubmit={(e) => { e.preventDefault(); if (reponse.trim() && !attente) envoyer(reponse); }} className="flex flex-col gap-2 sm:flex-row sm:items-end">
             <div className="flex-1"><Input id={`rep-${p.id}`} label="Ta réponse" value={reponse} onChange={(e) => setReponse(e.target.value)} maxLength={2000} /></div>
             <Button disabled={attente || !reponse.trim()}>Répondre</Button>
           </form>
         )}
-        {attente && <p className="mt-2 text-brun/70">En cours…</p>}
+        {attente && <p role="status" className="mt-2 text-brun/70">En cours…</p>}
         {erreur && <p role="alert" className="mt-2 text-terracotta">{erreur}</p>}
       </div>
-      {messages.length >= 4 && (
+      {!close && messages.filter((m) => m.role === "user").length >= 2 && (
         <Button variant="secondaire" disabled={attente} onClick={() => demarrer(async () => setErreur((await genererFiche(p.id)).error ?? ""))}>
           {p.fiche_poste ? "Régénérer la fiche de poste" : "Générer la fiche de poste"}
         </Button>

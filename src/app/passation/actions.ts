@@ -3,11 +3,12 @@
 import { revalidatePath } from "next/cache";
 import { askClaude } from "@/lib/ai";
 import { requireMember } from "@/lib/auth";
+import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { POSTES, type ItemChecklist, type Message } from "./postes";
 
 async function contexte() {
-  const m = await requireMember();
+  const m = await requireMember((await getAssoActive())?.id);
   if (!m.assoId || (m.role !== "bureau" && m.role !== "ancien")) throw new Error("droits");
   return { assoId: m.assoId, userId: m.userId, supabase: await createClient() };
 }
@@ -31,11 +32,15 @@ export async function cocher(id: string, index: number, fait: boolean) {
     const { supabase } = await contexte();
     const { data } = await supabase.from("passations").select("checklist").eq("id", id).single();
     const liste = (data?.checklist ?? []) as ItemChecklist[];
-    if (!liste[index]) return;
+    if (!liste[index]) return { error: "Élément introuvable." };
     liste[index].fait = fait;
-    await supabase.from("passations").update({ checklist: liste }).eq("id", id);
+    const { error } = await supabase.from("passations").update({ checklist: liste }).eq("id", id);
+    if (error) return { error: "La case n'a pas été enregistrée." };
     revalidatePath("/passation");
-  } catch {}
+    return {};
+  } catch {
+    return { error: "La case n'a pas été enregistrée." };
+  }
 }
 
 const SYSTEM_ENTRETIEN = (poste: string) => `Tu mènes un entretien de passation avec le sortant du poste « ${poste} » d'une association étudiante.
@@ -54,10 +59,12 @@ export async function repondreEntretien(id: string, reponse?: string): Promise<{
     const question = await askClaude({
       system: SYSTEM_ENTRETIEN(poste),
       maxTokens: 300,
-      messages: messages.length ? messages : [{ role: "user", content: "Commençons l'entretien." }],
+      // L'échange commence toujours côté utilisateur, y compris après la première question.
+      messages: [{ role: "user", content: "Commençons l'entretien." }, ...messages],
     });
     messages.push({ role: "assistant", content: question.trim() });
-    await supabase.from("passations").update({ entretien: messages }).eq("id", id);
+    const { error } = await supabase.from("passations").update({ entretien: messages }).eq("id", id);
+    if (error) return { error: "La réponse n'a pas été enregistrée." };
     revalidatePath("/passation");
     return { messages };
   } catch {
@@ -79,7 +86,8 @@ export async function genererFiche(id: string): Promise<{ error?: string }> {
       messages: [{ role: "user", content: transcript }],
     });
     const [fiche, infos] = texte.split("---INFOS---");
-    await supabase.from("passations").update({ fiche_poste: fiche.trim(), infos_a_transmettre: infos?.trim() ?? null }).eq("id", id);
+    const { error } = await supabase.from("passations").update({ fiche_poste: fiche.trim(), infos_a_transmettre: infos?.trim() ?? null }).eq("id", id);
+    if (error) return { error: "La fiche n'a pas été enregistrée." };
     revalidatePath("/passation");
     return {};
   } catch {
