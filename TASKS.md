@@ -221,3 +221,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T218 | (proposée) P1 Page publique d'accueil : promesse, captures, démo en un clic par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(public) | dep: T213
 - [ ] T219 | (proposée) P1 Accueil modulaire : chaque membre choisit, masque et réordonne ses tuiles | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T214
 - [ ] T220 | (proposée) P1 Modules activables par asso : le bureau choisit ce qui apparaît dans le menu | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T215
+- [ ] T221 | (proposée) P1 Palette Ctrl+K : actions rapides (déposer, créer un événement, aller à) en plus de la recherche | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
