@@ -69,3 +69,5 @@ export async function creerEvenementProgramme(e: EvenementDiscord): Promise<stri
   );
   return id;
 }
+
+export { signatureValide, repondreDepuisMemoire, envoyerReponse, enregistrerCommande } from "./bot";
