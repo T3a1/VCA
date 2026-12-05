@@ -178,3 +178,4 @@
 [17:03] Gin_Thomas: T122 fait : /journal, lien dans wiki/liens.ts. MIGRATION 20261206200000_journal.sql à appliquer sur Supabase | utilise: table journal remplie par déclencheurs | à faire par un autre: t3a1 applique la migration
 [17:04] Anoelle: T117 fait : dupliquer un événement avec checklist et budget | utilise: /evenements/<id>/dupliquer | à faire par un autre: migration #114 pour la checklist
 [17:05] Anoelle: T93 fait : PR #114 rebasée, sans conflit | utilise: migration 20261206200000_evenements_checklist.sql | à faire par un autre: appliquer la migration puis merger
+[17:05] Gin_Thomas: T128 fait : versions de documents. MIGRATION 20261206210000_versions_documents.sql à appliquer | utilise: remplacerFichier de @/lib/cloud/ingest | à faire par un autre: t3a1 applique la migration
