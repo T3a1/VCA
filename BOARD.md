@@ -239,3 +239,4 @@
 [18:13] Anoelle: T162 fait : réservation de salles avec conflits | utilise: /calendrier/lieux, tables lieux/reservations | à faire par un autre: chef, appliquer 20261207125000 (agenda, renommée : doublon 120000 avec entraide) puis 20261207130000
 [18:13] Anoelle: T162 correctif : migration lieux = 20261207140000 (130000 prise par demandes) | utilise: 125000 agenda puis 140000 lieux | à faire par un autre: chef, appliquer
 [18:16] rorolalcolo: T155 fait : Squelette/SqueletteListe + classe apparition | utilise: import { SqueletteListe } from '@/components/ui' | à faire par un autre: rien
+[18:16] Gin_Thomas: T234 fait : MIGRATION 20261207150000_modules.sql ; #175 rebasée | utilise: modulesInstalles(assoId) de @/lib/modules/installes ; table asso_modules ; nouveau module = registre + il reste à installer | à faire par un autre: chef : appliquer et merger
