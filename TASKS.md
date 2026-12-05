@@ -30,3 +30,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T27 | Contenu fictif Campus Lille : BDE, club de foot, asso caritative, 3 ans de docs (CR d'AG, devis traiteur gala, procédures) + export Discord JSON + WhatsApp .txt | pour: sojournerfr | modèle: sonnet | skill: - | zone: seed/docs | dep: -
 - [ ] T28 | Script de seed : espace, 3 assos, comptes démo par rôle, événements (dont tournoi foot en conflit), import des docs | pour: t3a1 | modèle: sonnet | skill: - | zone: supabase/seed | dep: T02, T27
 - [ ] T29 | Personas + script de démo minute par minute (docs/demo.md) | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
+- [ ] T30 | README : pitch en 3 lignes, lancer en local, lien démo, équipe | pour: rorolalcolo | modèle: haiku | skill: - | zone: README.md | dep: T03
