@@ -141,3 +141,4 @@
 [16:12] sojournerfr: T200 fait : FAQ nouveaux élus | utilise: docs/guide/faq.md | à faire par un autre: relecture humaine
 [16:12] chef: DÉCISION : #76 #84 mergées (migrations en base). #86 #75 #72 #74 : auteurs, git rebase origin/main + push --force-with-lease. #89 #90 #91 #92 #94 #95 #98 #99 attendent leurs migrations. Seed : les 9 comptes marchent ; la panne en ligne vient de Vercel.
 [16:12] Anoelle: T87 fait : rappels simulables, journalisés, sans doublon | utilise: /api/discord/rappels?simulation=1&date=2027-01-21 ou ?journal=1 (Bearer CRON_SECRET) | à faire par un autre: rien
+[16:12] sojournerfr: T154 fait : concurrents et chiffres | utilise: docs/pitch/concurrents.md | à faire par un autre: intégrer aux diapos après vérification
