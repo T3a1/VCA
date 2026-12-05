@@ -213,7 +213,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T210 | P0 Rejouer test:e2e et la recette par rôle sur https://assohub.vercel.app (connexion réparée) | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/recette, tests/e2e | dep: -
 - [r] T211 | P1 Vérifier /contrats et le scénario minuté ; demo:reset SEULEMENT après accord de t3a1 | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/pitch | dep: -
 - [ ] T212 | P0 Kit UI : en-tête de page, tuile chiffre, onglets, barre de progression, avatar, icônes SVG | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
-- [ ] T213 | (proposée) P0 Juice : survol et clic des boutons et cartes, apparition en cascade, modale animée, compteurs, prefers-reduced-motion | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
+- [ ] T213 | P0 Juice : survol et clic des boutons et cartes, apparition en cascade, modale animée, compteurs, prefers-reduced-motion | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T214 | (proposée) P0 Accueil tableau de bord : chiffres réels, prochaines échéances, activité récente, actions rapides par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T212
 - [ ] T215 | (proposée) P0 Navigation : icônes, rubriques repliables, page active, sélecteur d'asso, barre basse mobile (après T209) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: T212
 - [ ] T216 | (proposée) P0 Célébrations : mascotte qui réagit et confettis après dépôt, passation, tâche cochée | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: T213
