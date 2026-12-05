@@ -198,3 +198,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T195 | P2 Préférences de notification par membre | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/notifications | dep: -
 - [ ] T196 | P2 Calendrier universitaire (partiels, vacances) pris en compte dans les suggestions | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: -
 - [ ] T197 | P2 Icônes et illustrations de mascottes pour les nouveaux modules | pour: rorolalcolo | modèle: sonnet | skill: - | zone: public | dep: -
+- [ ] T198 | P2 Application installable avec page hors ligne | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/hors-ligne | dep: -
