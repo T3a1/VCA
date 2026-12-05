@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import type { MemoryAnswer } from "@/lib/ai";
 import { poserQuestion } from "./actions";
+import { Retour } from "./Retour";
 
 const SUGGESTIONS = [
   "Quel budget a été validé pour le gala ?",
@@ -60,6 +61,7 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
             ) : (
               <>
                 <p className="whitespace-pre-wrap">{x.reponse?.answer}</p>
+                <Retour question={x.question} reponse={x.reponse?.answer ?? ""} trouve={!!x.reponse?.sources.length} />
                 {!!x.reponse?.sources.length && (
                   <ul className="mt-4 flex flex-col gap-2 border-t border-brun/20 pt-3">
                     {x.reponse.sources.map((s) => (

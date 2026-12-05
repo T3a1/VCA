@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Cadre } from "@/app/accueil/Cadre";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
@@ -10,6 +11,9 @@ export default async function Assistant({ searchParams }: { searchParams: Promis
     <Cadre>
       <h1 className="mb-2 text-4xl">Assistant</h1>
       <p className="mb-6 text-brun/80">Pose une question : la réponse cite les documents de l'asso.</p>
+      {["bureau", "ancien"].includes(membre.role) && (
+        <p className="mb-4"><Link href="/assistant/questions" className="font-semibold underline">Questions sans réponse</Link></p>
+      )}
       <Chat key={membre.assoId} questionInitiale={(q ?? "").slice(0, 300)} />
     </Cadre>
   );
