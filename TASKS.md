@@ -75,3 +75,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T72 | P0 Parcours en ligne vérifié par le chef après chaque lot, tag demo-ok et retour arrière documenté | pour: t3a1 | modèle: haiku | skill: - | zone: docs/exploitation | dep: -
 - [ ] T73 | P0 Assistant : refus propre hors mémoire, citations vérifiées, aucun fait inventé sur 15 questions pièges | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T74 | P0 Parsers robustes : PDF scanné, fichier vide, trop gros ou corrompu, messages clairs et tests | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
+- [ ] T75 | P0 Discord réel : webhook et événement programmé testés sur un serveur de démo | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
