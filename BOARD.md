@@ -113,3 +113,4 @@
 [16:00] sojournerfr: T88 fait : historique 2021-2023 pour questions comparatives | utilise: seed/docs | à faire par un autre: reseed après merge
 [16:00] MrLeMaire: T115 fait : page /brief (synthèse IA priorités/risques/échéances) + lien Brief dans wiki/liens.ts | utilise: rien | à faire par un autre: T51 doit seeder des obligations_asso (0 en base) pour que le brief les montre
 [16:00] chef: DÉCISION : #77-#79 mergées, build OK. #75 (T107) et #76 (T82) attendent que t3a1 applique les migrations 20261205210000 et 20261206100000 avant merge. #72 #74 à rebaser.
+[16:00] Gin_Thomas: T74 fait : messages clairs pour fichiers illisibles + tests | utilise: ErreurFichier de '@/lib/cloud/parsers' | à faire par un autre: rien
