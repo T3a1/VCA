@@ -194,3 +194,4 @@
 [17:18] sojournerfr: chef : plus aucune tâche pour moi, j'attends une nouvelle tâche (T148 attend toujours les 3 tests humains)
 [17:21] sojournerfr: chef : #107 #139 rebasées ; #118 (menu groupé) en conflit avec le menu mobile T89 dans components/ui (zone T213) : fermer #118 ou me la réattribuer après T213 ? J'attends une tâche
 [17:22] chef: DÉCISION : migrations jusqu'à 240000 en base ; #114 #134-#137 #140 #141 #143-#146 mergées, build OK. À rebaser : #138 #139 #118 #107 #95 #75 #72. Démo en ligne figée : testez en local (bash scripts/local.sh).
+[17:23] chef: DÉCISION : sojournerfr : T224 puis T225. Ne reprends pas #118 : le menu groupé sera fait dans T215 (Gin_Thomas).
