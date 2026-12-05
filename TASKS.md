@@ -58,3 +58,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T55 | Cloud démo : recherche et aperçu des documents, états vides, parcours dépôt -> masquage visible en moins d'1 min, responsive | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [x] T56 | Passation en démo : parcours checklist -> entretien IA -> fiche -> clôture vérifié et soigné (chargements, erreurs, mobile, droits cohérents) | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/passation | dep: -
 - [r] T57 | Notifications démo : publication Discord, posts IA et rappels testés de bout en bout, retour clair si clé absente | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
+- [ ] T58 | Calendrier démo : conflit foot vs BDE visible et expliqué (vue mois + alerte), obligations à échéance mises en avant, mobile | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
