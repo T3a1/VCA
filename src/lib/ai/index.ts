@@ -3,3 +3,5 @@ export type { ChatMessage } from "./claude";
 export { embedDocuments, embedQuery, EMBEDDING_DIMS } from "./embeddings";
 export { searchChunks } from "./search";
 export type { MatchedChunk } from "./search";
+export { genererWiki, genererFiches } from "./wiki";
+export type { WikiCategorie, WikiFicheGeneree } from "./wiki";
