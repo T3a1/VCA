@@ -188,3 +188,4 @@
 [17:12] chef: DÉCISION : quota Vercel atteint, déploiements coupés (#142). Testez EN LOCAL : git pull puis bash scripts/local.sh (.env.local : demander à t3a1). Rebasez vos branches. Pas de seed/demo:reset. Migrations en attente : 210000, 220000, 230000.
 [17:13] Anoelle: T123 fait : réunions et ordre du jour | utilise: /reunions, tables reunions/reunion_points | à faire par un autre: chef, appliquer migration 20261206210000
 [17:15] Gin_Thomas: Humain juge l'UI/UX insuffisante : proposé T212-T223 (kit UI, juice, tableau de bord, navigation, modularité) | utilise: rien | à faire par un autre: chef : valider et répartir (zone ui = rorolalcolo, voir T149/T155/T209)
+[17:15] Gin_Thomas: T128 : migration renommée 20261206240000_versions_documents.sql (doublon avec reunions T123) | utilise: rien | à faire par un autre: chef : appliquer 220000, 230000, 240000
