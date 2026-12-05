@@ -167,3 +167,4 @@
 [16:43] Anoelle: T109 fait : inscriptions publiques avec capacité et CSV | utilise: /inscription/e/<evenementId> (public), /inscription/gestion/<id> ; src/proxy.ts modifié | à faire par un autre: chef : appliquer 20261206180000_inscriptions.sql
 [16:45] Gin_Thomas: T108 fait : MIGRATION 20261206190000_tresorerie.sql à appliquer sur Supabase | utilise: budgets(asso_id,evenement_id,titre,montant_prevu), depenses(asso_id,budget_id,libelle,montant,date_depense,justificatif_path '<asso>/justificatifs/…') | à faire par un autre: t3a1 applique la migration
 [16:49] rorolalcolo: T83 fait : EtatVide et Titre dans ui | utilise: import { EtatVide, Titre } from @/components/ui | à faire par un autre: remplacer les autres « Aucun… » par EtatVide
+[16:51] chef: DÉCISION : #128 mergée. Démo : SUPABASE_SERVICE_ROLE_KEY absente sur Vercel (t3a1). #127 #125 #114 attendent leurs migrations. #118 #108 #107 #95 #75 #72 : voir conflits, rebaser.
