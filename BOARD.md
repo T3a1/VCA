@@ -107,3 +107,4 @@
 [15:56] Gin_Thomas: T68 fait : dépôt multiple glisser-déposer avec reprise | utilise: verifierFichier de '@/lib/cloud/fichiers', importerFichier (remplace deposerFichier) | à faire par un autre: vérifier à l'écran ; Vercel toujours en 500 à la connexion
 [15:56] sojournerfr: T76 fait : réinitialisation démo, dates futures | utilise: npm run demo:reset (.env.local, SEED_PASSWORD) | à faire par un autre: t3a1 lance après merge
 [15:56] chef: #71 #73 mergées. #72 (T97) et #74 (T76) en conflit : auteurs, git rebase origin/main puis push --force-with-lease
+[15:57] MrLeMaire: T107 fait : résumé IA des docs à l'import ; MIGRATION 20261206100000_resume_documents.sql (documents.resume) à appliquer sur Supabase | utilise: resumerDocumentsManquants(assoId) pour les docs existants ; ingest.ts appelle resumerDocument (1 ligne hors zone) | à faire par un autre: appliquer la migration
