@@ -27,7 +27,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T24 | (P2) Mode passation : checklist par poste (président, trésorier, secrétaire, respo event) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/passation | dep: T06
 - [ ] T25 | (P2) Entretien guidé IA avec le sortant -> fiche de poste + infos à transmettre | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/passation | dep: T24, T08
 - [ ] T26 | (P2) Clôturer la passation : rôles actuel/ancien basculés + accès transférés (via T13) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/passation | dep: T25, T13
-- [~] T27 | Contenu fictif Campus Lille : BDE, club de foot, asso caritative, 3 ans de docs (CR d'AG, devis traiteur gala, procédures) + export Discord JSON + WhatsApp .txt | pour: sojournerfr | modèle: sonnet | skill: - | zone: seed/docs | dep: -
+- [r] T27 | Contenu fictif Campus Lille : BDE, club de foot, asso caritative, 3 ans de docs (CR d'AG, devis traiteur gala, procédures) + export Discord JSON + WhatsApp .txt | pour: sojournerfr | modèle: sonnet | skill: - | zone: seed/docs | dep: -
 - [ ] T28 | Script de seed : espace, 3 assos, comptes démo par rôle, événements (dont tournoi foot en conflit), import des docs | pour: t3a1 | modèle: sonnet | skill: - | zone: supabase/seed | dep: T02, T27
 - [r] T29 | Personas + script de démo minute par minute (docs/demo.md) | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [ ] T30 | README : pitch en 3 lignes, lancer en local, lien démo, équipe | pour: rorolalcolo | modèle: haiku | skill: - | zone: README.md | dep: T03
