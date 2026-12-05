@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { AppLayout, Badge, Button, Card, Input } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
+import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
+import { LIENS } from "../wiki/liens";
 import { creerDossier, creerDossiersParPoste, deposerFichier, telechargerFichier } from "./actions";
 import { SOURCES } from "./postes";
 
@@ -18,23 +20,26 @@ const ERREURS: Record<string, string> = {
 export default async function CloudPage({
   searchParams,
 }: {
-  searchParams: Promise<{ asso?: string; dossier?: string; erreur?: string }>;
+  searchParams: Promise<{ asso?: string; dossier?: string; doc?: string; erreur?: string }>;
 }) {
   const params = await searchParams;
-  const membre = await requireMember(params.asso);
+  const supabase = await createClient();
+  // `?doc=` (sources du wiki et de l'assistant) : ouvre le dossier du document. La RLS filtre.
+  const { data: cible } = params.doc
+    ? await supabase.from("documents").select("asso_id, dossier_id").eq("id", params.doc).maybeSingle()
+    : { data: null };
+  const membre = await requireMember(cible?.asso_id ?? params.asso ?? (await getAssoActive())?.id);
   const { assoId, role } = membre;
-  const liens = [{ href: assoId ? `/cloud?asso=${assoId}` : "/cloud", label: "Cloud" }];
 
   if (!assoId) {
     return (
-      <AppLayout liens={liens}>
+      <AppLayout liens={LIENS}>
         <h1 className="text-4xl">Cloud</h1>
         <p className="mt-4">Choisissez une association pour voir ses dossiers.</p>
       </AppLayout>
     );
   }
 
-  const supabase = await createClient();
   const { data: dossiers, error } = await supabase
     .from("dossiers")
     .select("id, nom, poste, roles_lecture")
@@ -42,7 +47,7 @@ export default async function CloudPage({
     .order("nom");
   if (error) throw new Error(`dossiers: ${error.message}`);
 
-  const actif = dossiers.find((d) => d.id === params.dossier) ?? dossiers[0];
+  const actif = dossiers.find((d) => d.id === (cible?.dossier_id ?? params.dossier)) ?? dossiers[0];
   const { data: documents, error: erreurDocs } = actif
     ? await supabase
         .from("documents")
@@ -55,7 +60,7 @@ export default async function CloudPage({
   const bureau = role === "bureau";
 
   return (
-    <AppLayout liens={liens}>
+    <AppLayout liens={LIENS}>
       <h1 className="text-4xl">
         Cloud de <span className="surligne">passation</span>
       </h1>
@@ -65,6 +70,11 @@ export default async function CloudPage({
 
       <div className="mt-6 grid gap-6 md:grid-cols-[18rem_1fr]">
         <section className="flex flex-col gap-3">
+          {(role === "bureau" || role === "ancien") && (
+            <Link href={`/cloud/acces?asso=${assoId}`} className="font-semibold underline decoration-moutarde decoration-2">
+              Accès à transmettre
+            </Link>
+          )}
           <h2 className="text-xl">Dossiers</h2>
           {dossiers.length === 0 && <p>Aucun dossier accessible.</p>}
           {dossiers.map((d) => (
@@ -131,7 +141,11 @@ export default async function CloudPage({
 
             {documents.length === 0 && <p>Aucun fichier dans ce dossier.</p>}
             {documents.map((doc) => (
-              <Card key={doc.id} className="flex items-center justify-between gap-4">
+              <Card
+                key={doc.id}
+                ombre={doc.id === params.doc}
+                className={`flex items-center justify-between gap-4 ${doc.id === params.doc ? "border-2 border-terracotta" : ""}`}
+              >
                 <div>
                   <p className="font-semibold">{doc.titre}</p>
                   <p className="text-sm">
