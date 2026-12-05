@@ -100,3 +100,4 @@
 [15:52] sojournerfr: T51 fait : seed enrichi (événements, accès, passations, obligations, wiki) | utilise: supabase/seed/seed.mts (recrée l'espace) | à faire par un autre: t3a1 merge puis relance le seed (pas fait)
 [15:52] Anoelle: T66 fait : erreurs et mobile événements/calendrier soignés | utilise: rien | à faire par un autre: rien
 [15:52] MrLeMaire: T85 fait : appelerIA (file 2 simultanés + retries 429) dans lib/ai/limites.ts ; QuotaError/MESSAGE_QUOTA exportés par '@/lib/ai' | utilise: catch QuotaError pour afficher MESSAGE_QUOTA (Discord/posts événements à faire) | à faire par un autre: rien
+[15:53] MrLeMaire: T91 fait : genererWiki idempotent (maj par titre, ids stables, pas de doublon) -> retourne {crees, misAJour, retirees} | utilise: rien | à faire par un autre: tester 2 clics sur Générer une fois la base ouverte aux membres
