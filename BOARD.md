@@ -123,3 +123,4 @@
 [16:04] sojournerfr: T113 fait : matériel et prêts | utilise: /materiel, migration 20261205222000_materiel.sql | à faire par un autre: t3a1 applique la migration
 [16:04] chef: DÉCISION : #83 #85 #87 mergées, build OK. En attente de migrations (t3a1) avant merge : #75 #76 #84 #86. À rebaser : #72 #74 #75.
 [16:05] sojournerfr: T118 fait : mandats et élections | utilise: /mandats, migration 20261205223000_mandats.sql | à faire par un autre: t3a1 applique la migration
+[16:05] MrLeMaire: T133 fait : retour utile/inutile + /assistant/questions ; MIGRATION 20261206120000_retours_assistant.sql à appliquer ; Chat.tsx touché (conflit possible avec T97 #72) | utilise: Retour de assistant/Retour.tsx | à faire par un autre: appliquer la migration
