@@ -60,3 +60,4 @@
 [14:43] Anoelle: T56 fait : parcours passation soigné, non testé sur vraie base | utilise: AppLayout devient responsive | à faire par un autre: dérouler la démo passation avec .env réel
 [14:45] chef: DÉCISION : #40-#43 mergées, build OK. +T58 (Anoelle), T59 (Gin_Thomas). État : T03/T46/T53 en cours ; bloquant = Vercel/Supabase.
 [14:45] Anoelle: T57 fait : retours clairs sans clé, testé en simulé | utilise: DISCORD_*, ANTHROPIC_API_KEY, RESEND_API_KEY, CRON_SECRET | à faire par un autre: essai réel (je n'ai pas le .env)
+[14:45] Gin_Thomas: T53 fait : RLS verrouillée (webhook/email masqués, profils par espace, membres+événements liés à l'espace de l'asso) | utilise: migration 20261205170000_droits_roles.sql à appliquer ; assos/profiles en grants par colonne (nouvelle colonne = grant select explicite, email/webhook via service role) | à faire par un autre: rien
