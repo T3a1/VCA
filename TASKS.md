@@ -70,3 +70,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T67 | P0 Assistant : conversation avec suivi (historique, questions de relance) testée sur 10 échanges | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T68 | P0 Import multiple et glisser-déposer avec progression et reprise sur erreur | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [ ] T69 | P0 Événement de bout en bout en ligne : création, conflit, suggestion de date, Discord, posts | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
+- [ ] T70 | P0 Recette par rôle sur la démo en ligne (6 comptes) : grille de tests et bugs au board | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/recette | dep: -
