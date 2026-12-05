@@ -1,8 +1,10 @@
+import { enregistrerCommande } from "@/lib/discord";
 import { envoyerRappels, journalDesEnvois } from "@/lib/discord/rappels";
 
 /**
  * Cron Vercel quotidien (voir vercel.json). Vercel envoie `Authorization: Bearer $CRON_SECRET`.
- * Pour tester : `?simulation=1&date=AAAA-MM-JJ` (rien n'est envoyé) ; `?journal=1` liste les envois.
+ * Pour tester : `?simulation=1&date=AAAA-MM-JJ` (rien n'est envoyé) ; `?journal=1` liste les envois ;
+ * `?commandes=1` (ré)enregistre les commandes du bot sur le serveur.
  */
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -18,6 +20,10 @@ export async function GET(request: Request) {
     return Response.json({ error: "date=AAAA-MM-JJ s'utilise avec simulation=1" }, { status: 400 });
   }
   try {
+    if (params.get("commandes") === "1") {
+      await enregistrerCommande();
+      return Response.json({ data: "Commandes enregistrées" });
+    }
     const data = params.get("journal") === "1" ? await journalDesEnvois() : await envoyerRappels(maintenant, { simulation });
     return Response.json({ data });
   } catch (erreur) {

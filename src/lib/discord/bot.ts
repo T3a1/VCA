@@ -58,20 +58,26 @@ export async function envoyerReponse(applicationId: string, jeton: string, conte
   if (!res.ok) throw new Error(`Discord ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }
 
-/** À lancer une fois : enregistre la commande /question sur le serveur (DISCORD_APP_ID requis). */
+/** À lancer une fois : enregistre les commandes du bot sur le serveur (DISCORD_APP_ID requis). */
 export async function enregistrerCommande() {
   const app = process.env.DISCORD_APP_ID;
   const serveur = process.env.DISCORD_GUILD_ID;
   const jeton = process.env.DISCORD_BOT_TOKEN;
   if (!app || !serveur || !jeton) throw new Error("DISCORD_APP_ID, DISCORD_GUILD_ID ou DISCORD_BOT_TOKEN manquant");
   const res = await fetch(`${API}/applications/${app}/guilds/${serveur}/commands`, {
-    method: "POST",
+    // PUT : remplace la liste, relançable sans doublon.
+    method: "PUT",
     headers: { "Content-Type": "application/json", Authorization: `Bot ${jeton}` },
-    body: JSON.stringify({
-      name: "question",
-      description: "Pose une question à la mémoire de l'asso",
-      options: [{ type: 3, name: "texte", description: "Ta question", required: true }],
-    }),
+    body: JSON.stringify([
+      {
+        name: "question",
+        description: "Pose une question à la mémoire de l'asso",
+        options: [{ type: 3, name: "texte", description: "Ta question", required: true }],
+      },
+      { name: "evenements", description: "Les prochains événements de l'asso" },
+      { name: "echeances", description: "Les prochaines échéances administratives de l'asso" },
+    ]),
+    signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error(`Discord ${res.status}: ${(await res.text()).slice(0, 200)}`);
 }

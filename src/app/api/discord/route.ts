@@ -1,5 +1,12 @@
 import { after, NextResponse } from "next/server";
-import { envoyerReponse, repondreDepuisMemoire, signatureValide } from "@/lib/discord";
+import {
+  COMMANDES_LISTE,
+  envoyerReponse,
+  repondreDepuisMemoire,
+  repondreListe,
+  signatureValide,
+  type CommandeListe,
+} from "@/lib/discord";
 
 type Interaction = {
   type: number;
@@ -31,6 +38,16 @@ export async function POST(request: Request) {
       await envoyerReponse(interaction.application_id, interaction.token, texte).catch(console.error);
     });
     return NextResponse.json({ type: 5 });
+  }
+
+  const liste = interaction.data?.name as CommandeListe;
+  if (interaction.type === 2 && COMMANDES_LISTE.includes(liste)) {
+    after(async () => {
+      const texte = await repondreListe(interaction.guild_id, liste);
+      await envoyerReponse(interaction.application_id, interaction.token, texte).catch(console.error);
+    });
+    // flags 64 : réponse visible seulement par la personne qui demande.
+    return NextResponse.json({ type: 5, data: { flags: 64 } });
   }
 
   return NextResponse.json({ type: 4, data: { content: "Commande inconnue." } });
