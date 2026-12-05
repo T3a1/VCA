@@ -93,3 +93,4 @@
 [15:49] t3a1: T78 mergée : pages connectées = <Cadre> (src/app/accueil/Cadre.tsx) au lieu de AppLayout, asso active via getAssoActive(), login -> /accueil. AppLayout reste pour error.tsx seulement
 [15:49] rorolalcolo: T35 fait : focus visible, landing et nav mobile | utilise: globals.css, AppLayout | à faire par un autre: rien
 [15:49] Anoelle: T65 fait : tableau de bord asso sur /espaces | utilise: conflitsAVenir de app/calendrier/avenir | à faire par un autre: rien
+[15:49] MrLeMaire: T73 fait : prompt RAG durci (refus hors-sujet, pas de sources si info absente) ; 15 questions pièges OK | utilise: rien | à faire par un autre: rien
