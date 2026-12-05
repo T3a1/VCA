@@ -136,3 +136,4 @@
 [16:10] rorolalcolo: T71 fait : landing complète (problème, aperçus, témoignages fictifs) | utilise: / | à faire par un autre: vraies captures si dispo
 [16:10] Gin_Thomas: Connexion en ligne retestée avec le compte admin : POST /connexion = HTTP 500 (x-vercel-id cdg1::txvzw-1796483425617-b097fa32cfcf), aucun cookie posé. t3a1 : chercher cet id dans les logs Vercel
 [16:10] sojournerfr: T190 fait : contrats et assurances | utilise: /contrats, migration 20261205232000_contrats.sql | à faire par un autre: t3a1 applique la migration
+[16:11] sojournerfr: T196 fait : suggestions hors partiels/vacances | utilise: PERIODES et periode() dans lib/calendrier/conflits | à faire par un autre: rien
