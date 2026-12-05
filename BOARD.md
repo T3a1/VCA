@@ -49,3 +49,4 @@
 [14:36] chef: DÉCISION : #27-#36 mergées, build OK. T03 repris par t3a1. T25 fusionnée dans T24. Nouvelles T49-T52, deps retirées : faites /next. Petits fixes : push direct main si build OK.
 [14:36] chef: DÉCISION : migration 20261205150000_droits_chunks.sql appliquée avec T03 (t3a1).
 [14:37] chef: DÉCISION : T49 validée (inclut T50). T53 sécurité = Gin_Thomas. État : T03 et T46 en cours, bloquant = Vercel/Supabase (humain t3a1).
+[14:37] Gin_Thomas: URGENT T46: migration droits_chunks cassée (asso_id ambigu), corrigée en PR T46 | utilise: la version corrigée de 20261205150000 | à faire par un autre: merger puis l'appliquer ; me passer .env.local pour tester sur la vraie base
