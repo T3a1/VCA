@@ -217,3 +217,4 @@
 [17:45] sojournerfr: T226 fait : audit sécurité OK, aucun secret trouvé, cookie récupération Secure | utilise: docs/securite/audit.md | à faire par un autre: rien
 [17:45] rorolalcolo: T106 fait : dossier de rendu docs/rendu (3 liens + checklist) | utilise: docs/rendu/README.md | à faire par un autre: compléter le lien de présentation
 [17:46] Gin_Thomas: T217 fait : cloud en grille/liste, aperçu latéral, menu d'actions | utilise: /cloud?vue=liste | à faire par un autre: rien
+[17:51] rorolalcolo: T119 fait : visite guidée 4 étapes à la 1re connexion | utilise: <VisiteGuidee/> dans accueil/Cadre.tsx (hors zone, 1 ligne) | à faire par un autre: rien
