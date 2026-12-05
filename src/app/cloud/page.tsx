@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Cadre } from "@/app/accueil/Cadre";
-import { Badge, Button, Card, Input, Mascotte } from "@/components/ui";
+import { Badge, Button, Card, Icone, Input, Mascotte } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
@@ -8,13 +8,14 @@ import { Apercu } from "./Apercu";
 import { Depot } from "./Depot";
 import { Filtres } from "./Filtres";
 import { Gerer } from "./Gerer";
+import { MenuActions } from "./MenuActions";
 import { creerDossier, creerDossiersParPoste, telechargerFichier } from "./actions";
 import { ERREURS, POSTES } from "./postes";
 
 export default async function CloudPage({
   searchParams,
 }: {
-  searchParams: Promise<{ asso?: string; dossier?: string; doc?: string; apercu?: string; q?: string; erreur?: string; annee?: string; poste?: string; type?: string; etiquette?: string }>;
+  searchParams: Promise<{ asso?: string; dossier?: string; doc?: string; apercu?: string; q?: string; erreur?: string; annee?: string; poste?: string; type?: string; etiquette?: string; vue?: string }>;
 }) {
   const params = await searchParams;
   const supabase = await createClient();
@@ -110,6 +111,7 @@ export default async function CloudPage({
   if (actif) criteres.set("dossier", actif.id);
   for (const [nom, valeur] of Object.entries({ q, ...filtres })) if (valeur) criteres.set(nom, valeur);
   const lienListe = `/cloud?${criteres}`;
+  const vue = params.vue === "liste" ? "liste" : "grille";
 
   const bureau = role === "bureau";
 
@@ -124,6 +126,7 @@ export default async function CloudPage({
 
       <form action="/cloud" className="mt-6 flex flex-wrap items-end gap-2">
         <input type="hidden" name="asso" value={assoId} />
+        <input type="hidden" name="vue" value={vue} />
         {actif && <input type="hidden" name="dossier" value={actif.id} />}
         <Input id="q" name="q" type="search" label="Rechercher dans les documents" defaultValue={q} />
         <Button variant="doux">Rechercher</Button>
@@ -166,7 +169,7 @@ export default async function CloudPage({
           {dossiers.map((d) => (
             <Link
               key={d.id}
-              href={`/cloud?asso=${assoId}&dossier=${d.id}`}
+              href={`/cloud?asso=${assoId}&dossier=${d.id}&vue=${vue}`}
               className={`rounded-bouton border border-brun px-3 py-2 font-semibold ${
                 d.id === actif?.id ? "bg-moutarde" : "bg-papier hover:bg-sable"
               }`}
@@ -228,7 +231,7 @@ export default async function CloudPage({
             )}
 
             {apercu && (
-              <Apercu titre={apercu.titre} contenu={apercu.contenu ?? ""} masques={apercu.masked_count} fermer={lienListe} />
+              <Apercu titre={apercu.titre} contenu={apercu.contenu ?? ""} masques={apercu.masked_count} fermer={`${lienListe}&vue=${vue}`} />
             )}
 
             {documents.length === 0 && (
@@ -243,69 +246,98 @@ export default async function CloudPage({
                 </p>
               </Card>
             )}
-            {documents.map((doc) => (
-              <Card
-                key={doc.id}
-                ombre={doc.id === apercuId}
-                className={`flex flex-wrap items-center justify-between gap-4 ${doc.id === apercuId ? "border-2 border-terracotta" : ""}`}
-              >
-                <div className="min-w-0">
-                  <p className="font-semibold break-words">{doc.titre}</p>
-                  <p className="text-sm">
-                    Ajouté le {new Date(doc.created_at).toLocaleDateString("fr-FR")}
-                    {doc.masked_count > 0 && ` · ${doc.masked_count} élément(s) masqué(s)`}
-                  </p>
-                  {etiquettes.has(doc.id) && (
-                    <p className="mt-1 flex flex-wrap gap-1">
-                      {etiquettes.get(doc.id)!.map((e) => (
-                        <Link key={e} href={`/cloud?asso=${assoId}&etiquette=${encodeURIComponent(e)}`}>
-                          <Badge>{e}</Badge>
-                        </Link>
-                      ))}
-                    </p>
-                  )}
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                <form action={telechargerFichier} className="flex flex-wrap items-center gap-3">
-                  <input type="hidden" name="asso" value={assoId} />
-                  <input type="hidden" name="document" value={doc.id} />
-                  <Badge ton="sauge">{doc.source}</Badge>
-                  <Link href={`${lienListe}&apercu=${doc.id}`} scroll={false} className="font-semibold underline">
-                    Aperçu
-                  </Link>
-                  <Button variant="secondaire">Télécharger</Button>
-                </form>
-                {bureau && (
-                  <Gerer
-                    assoId={assoId}
-                    document={{ id: doc.id, titre: doc.titre, dossierId: doc.dossier_id, etiquettes: etiquettes.get(doc.id) ?? [] }}
-                    dossiers={dossiers.map(({ id, nom }) => ({ id, nom }))}
-                  />
-                )}
-                </div>
-                {versions?.some((v) => v.document_id === doc.id) && (
-                  <details className="w-full text-sm">
-                    <summary className="cursor-pointer font-semibold underline">Versions précédentes</summary>
-                    <ul className="mt-2 flex flex-col gap-2">
-                      {versions
-                        .filter((v) => v.document_id === doc.id)
-                        .map((v) => (
-                          <li key={v.id} className="border-t border-sable pt-2">
-                            <form action={telechargerFichier} className="flex flex-wrap items-center justify-between gap-2">
-                              <input type="hidden" name="asso" value={assoId} />
-                              <input type="hidden" name="version" value={v.id} />
-                              <span className="min-w-0 break-words">
-                                {v.titre} · remplacée le {new Date(v.remplace_le).toLocaleDateString("fr-FR")}
-                              </span>
-                              <Button variant="secondaire">Télécharger</Button>
-                            </form>
-                          </li>
+            {documents.length > 0 && (
+              <div className="flex justify-end">
+                <nav aria-label="Affichage" className="flex gap-1 text-sm font-semibold">
+                  {(["grille", "liste"] as const).map((v) => (
+                    <Link
+                      key={v}
+                      href={`${lienListe}&vue=${v}`}
+                      scroll={false}
+                      aria-current={v === vue ? "page" : undefined}
+                      className={`rounded-bouton border border-brun px-3 py-1 ${v === vue ? "bg-moutarde" : "bg-papier hover:bg-sable"}`}
+                    >
+                      {v === "grille" ? "Grille" : "Liste"}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            )}
+            <ul className={vue === "grille" ? "grid gap-3 sm:grid-cols-2 xl:grid-cols-3" : "flex flex-col gap-2"}>
+              {documents.map((doc) => {
+                const ouvrir = `${lienListe}&vue=${vue}&apercu=${doc.id}`;
+                const anciennes = versions?.filter((v) => v.document_id === doc.id) ?? [];
+                return (
+                  <li key={doc.id}>
+                    <Card
+                      ombre={vue === "grille" || doc.id === apercuId}
+                      className={`flex h-full flex-col gap-2 ${vue === "liste" ? "p-3" : ""} ${doc.id === apercuId ? "border-2 border-terracotta" : ""}`}
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-bouton border border-brun bg-sable">
+                          <Icone nom="document" />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <Link href={ouvrir} scroll={false} className="font-semibold break-words hover:underline">
+                            {doc.titre}
+                          </Link>
+                          <p className="text-sm">
+                            Ajouté le {new Date(doc.created_at).toLocaleDateString("fr-FR")}
+                            {doc.masked_count > 0 && ` · ${doc.masked_count} élément(s) masqué(s)`}
+                          </p>
+                        </div>
+                        <MenuActions label={`Actions pour ${doc.titre}`}>
+                          <Link href={ouvrir} scroll={false} className="font-semibold underline">
+                            Aperçu
+                          </Link>
+                          <form action={telechargerFichier}>
+                            <input type="hidden" name="asso" value={assoId} />
+                            <input type="hidden" name="document" value={doc.id} />
+                            <Button variant="secondaire" className="w-full">
+                              Télécharger
+                            </Button>
+                          </form>
+                          {bureau && (
+                            <Gerer
+                              assoId={assoId}
+                              document={{ id: doc.id, titre: doc.titre, dossierId: doc.dossier_id, etiquettes: etiquettes.get(doc.id) ?? [] }}
+                              dossiers={dossiers.map(({ id, nom }) => ({ id, nom }))}
+                            />
+                          )}
+                        </MenuActions>
+                      </div>
+                      <p className="flex flex-wrap gap-1">
+                        <Badge ton="sauge">{doc.source}</Badge>
+                        {etiquettes.get(doc.id)?.map((e) => (
+                          <Link key={e} href={`/cloud?asso=${assoId}&etiquette=${encodeURIComponent(e)}&vue=${vue}`}>
+                            <Badge>{e}</Badge>
+                          </Link>
                         ))}
-                    </ul>
-                  </details>
-                )}
-              </Card>
-            ))}
+                      </p>
+                      {anciennes.length > 0 && (
+                        <details className="w-full text-sm">
+                          <summary className="cursor-pointer font-semibold underline">Versions précédentes</summary>
+                          <ul className="mt-2 flex flex-col gap-2">
+                            {anciennes.map((v) => (
+                              <li key={v.id} className="border-t border-sable pt-2">
+                                <form action={telechargerFichier} className="flex flex-wrap items-center justify-between gap-2">
+                                  <input type="hidden" name="asso" value={assoId} />
+                                  <input type="hidden" name="version" value={v.id} />
+                                  <span className="min-w-0 break-words">
+                                    {v.titre} · remplacée le {new Date(v.remplace_le).toLocaleDateString("fr-FR")}
+                                  </span>
+                                  <Button variant="secondaire">Télécharger</Button>
+                                </form>
+                              </li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </Card>
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         )}
       </div>

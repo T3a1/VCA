@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Card } from "@/components/ui";
 import { SOURCES, verifierFichier } from "@/lib/cloud/fichiers";
 import { importerFichier, relireFichier } from "./actions";
@@ -32,6 +32,17 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
   const [relire, setRelire] = useState(true);
   // Un seul envoi à la fois : les ajouts et reprises s'enchaînent sur cette file.
   const file = useRef(Promise.resolve());
+
+  // Des fichiers survolent la page : la zone de dépôt la couvre en entier.
+  useEffect(() => {
+    const survoler = (e: DragEvent) => {
+      if (!e.dataTransfer?.types.includes("Files")) return;
+      e.preventDefault(); // sans quoi le navigateur ouvrirait le fichier
+      setSurvol(true);
+    };
+    window.addEventListener("dragover", survoler);
+    return () => window.removeEventListener("dragover", survoler);
+  }, []);
 
   const maj = (id: string, valeurs: Partial<Ligne>) =>
     setLignes((l) => l.map((ligne) => (ligne.id === id ? { ...ligne, ...valeurs } : ligne)));
@@ -87,20 +98,25 @@ export function Depot({ assoId, dossierId }: { assoId: string; dossierId: string
 
   return (
     <Card className="flex flex-col gap-3">
-      <label
-        onDragOver={(e) => {
-          e.preventDefault();
-          setSurvol(true);
-        }}
-        onDragLeave={() => setSurvol(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setSurvol(false);
-          ajouter(e.dataTransfer.files);
-        }}
-        className={`flex cursor-pointer flex-col items-center gap-1 rounded-bouton border-2 border-dashed border-brun p-6 text-center focus-within:outline-2 focus-within:outline-moutarde ${survol ? "bg-sable" : ""}`}
-      >
-        <span className="font-semibold">Glissez des fichiers ici, ou cliquez pour les choisir</span>
+      {survol && (
+        <div
+          onDragOver={(e) => e.preventDefault()}
+          onDragLeave={() => setSurvol(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setSurvol(false);
+            ajouter(e.dataTransfer.files);
+          }}
+          className="fixed inset-0 z-50 bg-brun/70 p-4"
+        >
+          <div className="pointer-events-none flex h-full items-center justify-center rounded-carte border-4 border-dashed border-moutarde text-center font-titre text-3xl font-bold uppercase text-papier">
+            Déposez vos fichiers ici
+          </div>
+        </div>
+      )}
+
+      <label className="flex cursor-pointer flex-col items-center gap-1 rounded-bouton border-2 border-dashed border-brun p-4 text-center focus-within:outline-2 focus-within:outline-moutarde hover:bg-sable">
+        <span className="font-semibold">Glissez des fichiers n’importe où, ou cliquez pour les choisir</span>
         <span className="text-sm">PDF, DOCX, MD, TXT, export Discord JSON · 4 Mo par fichier</span>
         <input
           type="file"

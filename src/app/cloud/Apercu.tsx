@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge, Card } from "@/components/ui";
+import { Badge } from "@/components/ui";
 import { rapportMasques } from "@/lib/cloud/masking";
 import { TexteMasque } from "./TexteMasque";
 
@@ -18,7 +18,10 @@ export function Apercu({
   fermer: string;
 }) {
   return (
-    <Card ombre className="flex min-w-0 flex-col gap-2">
+    <aside
+      aria-label={`Aperçu de ${titre}`}
+      className="fixed inset-y-0 right-0 z-20 flex w-full max-w-md flex-col gap-3 overflow-y-auto border-l border-brun bg-papier p-5 shadow-[-6px_0_0_rgb(59_42_32/0.15)]"
+    >
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="min-w-0 text-xl break-words">{titre}</h3>
         <Link href={fermer} className="font-semibold underline">
@@ -43,6 +46,6 @@ export function Apercu({
       )}
       <TexteMasque texte={contenu.slice(0, LIMITE)} tronque={contenu.length > LIMITE} />
       {!contenu && <p>Aucun texte lisible dans ce fichier (PDF scanné ?).</p>}
-    </Card>
+    </aside>
   );
 }
