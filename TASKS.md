@@ -221,7 +221,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T218 | P1 Page publique d'accueil : promesse, captures, démo en un clic par rôle | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public) | dep: -
 - [ ] T219 | P1 Accueil modulaire : chaque membre choisit, masque et réordonne ses tuiles | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T214
 - [ ] T220 | P1 Modules activables par asso : le bureau choisit ce qui apparaît dans le menu | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T215
-- [~] T221 | P1 Palette Ctrl+K : actions rapides (déposer, créer un événement, aller à) en plus de la recherche | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
+- [r] T221 | P1 Palette Ctrl+K : actions rapides (déposer, créer un événement, aller à) en plus de la recherche | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
 - [ ] T222 | P1 Passe d'homogénéité : titres, formulaires, listes et états vides de toutes les pages avec le kit | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: -
 - [ ] T223 | P1 Données de démo riches et crédibles : événements, budgets, documents, activité sur plusieurs mois | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/seed | dep: -
 - [x] T224 | P0 Droits des nouveaux modules (partenaires, trésorerie, inscriptions, journal, réunions, versions) : tests RLS par rôle et par asso, failles corrigées par migration signalée | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/tests | dep: -
