@@ -42,7 +42,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T39 | annulée (doublon de T27, utiliser seed/docs) | pour: Gin_Thomas | modèle: haiku | skill: - | zone: demo/fixtures | dep: -
 - [x] T40 | Tests du parcours import : parse + masquage sur les fichiers seed/docs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T11
 - [x] T41 | Aligner slides et script de démo (docs/pitch) après relecture | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: T29, T31
-- [~] T42 | Finition UI : page 404, écran d'erreur et chargement dans la DA, favicon | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app (racine) | dep: T04
+- [r] T42 | Finition UI : page 404, écran d'erreur et chargement dans la DA, favicon | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app (racine) | dep: T04
 - [ ] T43 | Navigation : mêmes liens sidebar sur /evenements que sur /espaces | pour: Anoelle | modèle: haiku | skill: - | zone: src/app/evenements | dep: T17
 - [ ] T44 | Brancher checkConflicts : alerte de conflit à la création d'un événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T17, T22
 - [ ] T45 | Appliquer les droits des dossiers à la recherche mémoire (chunks, match_chunks, /assistant) | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations, src/lib/ai | dep: -
