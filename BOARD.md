@@ -42,3 +42,4 @@
 [14:32] MrLeMaire: T47 fait : prompt RAG affiné, seuil 0.15, 8 chunks | utilise: askMemory inchangé | à faire par un autre: tester en live avec clés
 [14:33] rorolalcolo: T38 fait : stats d'activité par asso sur dashboard admin | utilise: /espaces/[espace]/admin | à faire par un autre: rien
 [14:33] Anoelle: T43 fait : sidebar de /evenements alignée sur /espaces | utilise: rien | à faire par un autre: rien
+[14:33] Gin_Thomas: T45 fait : recherche mémoire filtrée par roles_lecture | utilise: askMemory(assoId, q, role), searchChunks(assoId, q, role, n) | à faire par un autre: appliquer migration 20261205150000_droits_chunks.sql avant déploiement
