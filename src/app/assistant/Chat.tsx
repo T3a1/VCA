@@ -1,0 +1,71 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { Badge, Button, Card, Input } from "@/components/ui";
+import type { MemoryAnswer } from "@/lib/ai";
+import { poserQuestion } from "./actions";
+
+type Echange = { question: string; reponse?: MemoryAnswer; erreur?: string };
+
+export function Chat() {
+  const [echanges, setEchanges] = useState<Echange[]>([]);
+  const [question, setQuestion] = useState("");
+  const [attente, demarrer] = useTransition();
+
+  function envoyer(e: React.FormEvent) {
+    e.preventDefault();
+    const q = question.trim();
+    if (!q || attente) return;
+    setQuestion("");
+    demarrer(async () => {
+      const res = await poserQuestion(q);
+      setEchanges((prev) => [
+        ...prev,
+        "error" in res ? { question: q, erreur: res.error } : { question: q, reponse: res },
+      ]);
+    });
+  }
+
+  return (
+    <div className="flex max-w-3xl flex-col gap-4">
+      {echanges.map((x, i) => (
+        <div key={i} className="flex flex-col gap-2">
+          <p className="self-end rounded-carte bg-moutarde px-4 py-2 font-semibold">{x.question}</p>
+          <Card ombre>
+            {x.erreur ? (
+              <p role="alert" className="text-terracotta">{x.erreur}</p>
+            ) : (
+              <>
+                <p className="whitespace-pre-wrap">{x.reponse?.answer}</p>
+                {!!x.reponse?.sources.length && (
+                  <ul className="mt-4 flex flex-col gap-2 border-t border-brun/20 pt-3">
+                    {x.reponse.sources.map((s) => (
+                      <li key={s.documentId} className="text-sm">
+                        <Badge>{s.title}</Badge>
+                        <p className="mt-1 text-brun/70">{s.excerpt}</p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
+          </Card>
+        </div>
+      ))}
+      {attente && <p className="text-brun/70">L'assistant cherche dans les documents…</p>}
+      <form onSubmit={envoyer} className="flex items-end gap-2">
+        <div className="flex-1">
+          <Input
+            id="question"
+            label="Ta question"
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+            placeholder="Quel budget a été validé pour le gala ?"
+            maxLength={1000}
+          />
+        </div>
+        <Button disabled={attente || !question.trim()}>Demander</Button>
+      </form>
+    </div>
+  );
+}
