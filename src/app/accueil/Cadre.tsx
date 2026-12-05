@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Raccourci } from "@/app/recherche/Raccourci";
 import { AppLayout } from "@/components/ui";
 import { LIENS } from "../wiki/liens";
 import { Entete } from "./Entete";
@@ -7,6 +8,7 @@ import { Entete } from "./Entete";
 export function Cadre({ children }: { children: ReactNode }) {
   return (
     <AppLayout liens={LIENS} entete={<Entete />}>
+      <Raccourci />
       {children}
     </AppLayout>
   );
