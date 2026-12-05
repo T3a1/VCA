@@ -87,3 +87,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T84 | P0 Création d'un espace et d'une asso de zéro avec assistant de démarrage | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [ ] T85 | P0 Quotas Gemini : file d'attente, nouvel essai et message clair quand la limite est atteinte | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T86 | P0 Isolation entre assos testée sur la vraie base (comptes foot, solidaire, BDE) et corrigée | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/tests | dep: -
+- [ ] T87 | P0 Rappels J-7/J-1 : test déclenchable, journal des envois, aucun doublon | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/api/discord/rappels | dep: -
