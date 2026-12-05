@@ -51,7 +51,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T48 | Assistant et wiki : questions suggérées, sources cliquables vers /cloud?doc=, état vide soigné, bouton « Générer le wiki » avec feedback | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [x] T49 | Événements complets : modifier/supprimer avec revérification des conflits, suivre l'asso active (getAssoActive) et son sélecteur, états de chargement et erreurs | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [x] T50 | annulée (fusionnée dans T49) | pour: Anoelle | modèle: haiku | skill: - | zone: - | dep: -
-- [ ] T51 | Données de démo riches : passation en cours, accès, obligations, wiki et événements crédibles pour les 3 assos dans le seed | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed, seed | dep: -
+- [~] T51 | Données de démo riches : passation en cours, accès, obligations, wiki et événements crédibles pour les 3 assos dans le seed | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed, seed | dep: -
 - [x] T52 | Wiki et assistant sur le seed : 10 questions de démo vérifiées avec les vraies clés, réponses et sources corrigées | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [x] T53 | Sécurité des droits : audit RLS + server actions par rôle (membre, bureau, admin, autre asso), corriger, tests | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations, src/lib/auth | dep: -
 - [x] T54 | Erreurs et chargements sur cloud, wiki, assistant : état en cours, message clair, clé API absente sans crash | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki, src/app/assistant | dep: -
