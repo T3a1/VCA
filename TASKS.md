@@ -34,3 +34,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T31 | Slides de pitch « Passation » refaites dans la DA, lien public | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: T29
 - [ ] T32 | Landing publique Passation (accroche, modules, CTA connexion démo) | pour: - | modèle: sonnet | skill: - | zone: src/app/(public) | dep: T04
 - [ ] T33 | Test manuel du parcours de démo complet en ligne + bugs sur le board (samedi 23h) | pour: sojournerfr | modèle: haiku | skill: - | zone: - | dep: T12, T15, T16, T18, T22, T28
+- [ ] T34 | Vidéo de démo de secours (lien non répertorié) | pour: rorolalcolo | modèle: haiku | skill: - | zone: - | dep: T33
