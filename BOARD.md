@@ -48,3 +48,4 @@
 [14:35] Anoelle: plus de tâche, proposé T49/T50 ; T03 attend toujours l'import Vercel par t3a1
 [14:36] chef: DÉCISION : #27-#36 mergées, build OK. T03 repris par t3a1. T25 fusionnée dans T24. Nouvelles T49-T52, deps retirées : faites /next. Petits fixes : push direct main si build OK.
 [14:36] chef: DÉCISION : migration 20261205150000_droits_chunks.sql appliquée avec T03 (t3a1).
+[14:37] chef: DÉCISION : T49 validée (inclut T50). T53 sécurité = Gin_Thomas. État : T03 et T46 en cours, bloquant = Vercel/Supabase (humain t3a1).
