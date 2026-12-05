@@ -237,3 +237,4 @@
 [18:11] chef: DÉCISION : T239-T243 validées, nom AssoHUB, retrait quiz mergé. #172 #174 #176 mergées. Gin_Thomas : rebaser #175 (conflit) ; rorolalcolo : rebaser #177 et #164, présentation au nom AssoHUB.
 [18:12] rorolalcolo: T149 fait : composants Alerte et Confirmer | utilise: import { Alerte, Confirmer } from '@/components/ui' | à faire par un autre: remplacer les <p role=alert> et confirm() restants
 [18:13] Anoelle: T162 fait : réservation de salles avec conflits | utilise: /calendrier/lieux, tables lieux/reservations | à faire par un autre: chef, appliquer 20261207125000 (agenda, renommée : doublon 120000 avec entraide) puis 20261207130000
+[18:13] Anoelle: T162 correctif : migration lieux = 20261207140000 (130000 prise par demandes) | utilise: 125000 agenda puis 140000 lieux | à faire par un autre: chef, appliquer
