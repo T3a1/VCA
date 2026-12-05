@@ -5,6 +5,7 @@ import { Badge, Button, Card, Input } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { enregistrerFiche } from "../actions";
+import { ContenuLie } from "./ContenuLie";
 
 export default async function Fiche({
   params,
@@ -24,6 +25,22 @@ export default async function Fiche({
   const { data: docs } = fiche.sources?.length
     ? await supabase.from("documents").select("id, titre").in("id", fiche.sources)
     : { data: [] };
+
+  // Autres fiches de l'asso : liens dans le texte et fiches voisines (documents sources communs, même catégorie).
+  const { data: autres } = await supabase
+    .from("wiki_fiches")
+    .select("id, titre, categorie, sources")
+    .eq("asso_id", fiche.asso_id)
+    .neq("id", fiche.id);
+  const voisines = (autres ?? [])
+    .map((f) => ({
+      f,
+      score: (f.sources ?? []).filter((d: string) => (fiche.sources ?? []).includes(d)).length + (f.categorie === fiche.categorie ? 0.5 : 0),
+    }))
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((x) => x.f);
 
   const peutEditer = ["bureau", "ancien"].includes(membre.role);
   const enEdition = peutEditer && edition === "1";
@@ -57,7 +74,7 @@ export default async function Fiche({
       ) : (
         <div className="flex max-w-3xl flex-col gap-4">
           <Card ombre>
-            <p className="whitespace-pre-wrap">{fiche.contenu}</p>
+            <p className="whitespace-pre-wrap"><ContenuLie contenu={fiche.contenu} fiches={autres ?? []} /></p>
           </Card>
           {!!docs?.length && (
             <Card>
@@ -79,6 +96,18 @@ export default async function Fiche({
           >
             Demander à l&apos;assistant
           </Link>
+          {voisines.length > 0 && (
+            <Card>
+              <h2 className="mb-2 text-xl">Fiches voisines</h2>
+              <ul className="flex flex-wrap gap-2">
+                {voisines.map((v) => (
+                  <li key={v.id}>
+                    <Link href={`/wiki/${v.id}`}><Badge ton="sauge">{v.titre}</Badge></Link>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          )}
           <Link href={`/wiki/${fiche.id}/versions`} className="font-semibold underline">Historique des versions</Link>
           {peutEditer && (
             <Link href={`/wiki/${fiche.id}?edition=1`} className="font-semibold underline">Modifier la fiche</Link>
