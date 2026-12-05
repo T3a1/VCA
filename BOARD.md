@@ -27,3 +27,4 @@
 [13:06] MrLeMaire: T15: /wiki et /wiki/[id] ; les sources pointent vers /cloud?doc=<documentId> (Cloud : prévoir ce paramètre)
 [13:14] t3a1: T28 en PR #18: comptes {admin,sarah,mehdi,louise,hugo,tom,membre,foot,solidaire}@example.org, mdp = SEED_PASSWORD (hors repo). Conflit demo: 22/01/2027 Gymnase du campus (foot vs BDE)
 [13:15] Anoelle: T18 en PR: DISCORD_* à ajouter dans Vercel, bot avec permission 'Gérer les événements' ; bouton ajouté sur /evenements/[id]
+[13:15] Gin_Thomas: T11 en PR : masquer(texte) -> {texte, maskedCount, rapport} (src/lib/cloud/masking.ts)
