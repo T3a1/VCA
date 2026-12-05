@@ -155,7 +155,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T152 | P1 Import d'un export Slack et de mails .eml | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [x] T153 | P1 Page publique d'un événement avec image de partage | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/agenda | dep: -
 - [x] T154 | P1 Étude concurrents et chiffres du problème, intégrés au pitch | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/pitch | dep: -
-- [r] T155 | P1 Squelettes de chargement et transitions légères | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
+- [x] T155 | P1 Squelettes de chargement et transitions légères | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T156 | P1 Annonces de l'espace diffusées à toutes les assos | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/annonces | dep: -
 - [x] T157 | P1 Adhésions : liste des membres, cotisations déclarées, import CSV | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/adhesions | dep: -
 - [ ] T158 | P1 Vidéo teaser de 45 secondes avec sous-titres | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
