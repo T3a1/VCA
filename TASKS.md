@@ -38,7 +38,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T35 | (P2) Finition design : passe DA sur toutes les pages + responsive | pour: - | modèle: sonnet | skill: - | zone: src/components/ui | dep: T33
 - [x] T36 | (bonus) Bot Discord qui répond depuis la mémoire de l'asso | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T16, T18
 - [ ] T37 | (bonus) Export PDF du guide de passation | pour: - | modèle: sonnet | skill: - | zone: src/app/passation | dep: T25
-- [ ] T38 | (bonus) Stats de l'espace (activité, docs, événements par asso) | pour: - | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T07
+- [~] T38 | (bonus) Stats de l'espace (activité, docs, événements par asso) | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T07
 - [x] T39 | annulée (doublon de T27, utiliser seed/docs) | pour: Gin_Thomas | modèle: haiku | skill: - | zone: demo/fixtures | dep: -
 - [x] T40 | Tests du parcours import : parse + masquage sur les fichiers seed/docs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T11
 - [x] T41 | Aligner slides et script de démo (docs/pitch) après relecture | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: T29, T31
