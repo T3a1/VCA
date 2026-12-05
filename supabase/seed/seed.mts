@@ -91,10 +91,12 @@ function decouper(texte: string, max = 1200): string[] {
 
 const DOSSIERS = { commun: [null, "Commun"], tresorier: ["tresorier", "Trésorerie"], secretaire: ["secretaire", "Secrétariat"], respo_event: ["respo_event", "Événements"] } as const;
 const dossiers = new Map<string, string>();
+// Procédures lisibles par les membres (base du wiki) ; trésorerie, secrétariat et exports de discussions du BDE restent réservés.
+const lisibleParTous = (assoId: string, cle: string) => cle === "respo_event" || (cle === "commun" && assoId !== bde.id);
 async function dossier(assoId: string, cle: keyof typeof DOSSIERS) {
   const [poste, nom] = DOSSIERS[cle];
   const k = `${assoId}/${cle}`;
-  if (!dossiers.has(k)) dossiers.set(k, (await inserer("dossiers", { asso_id: assoId, nom, poste }))[0].id);
+  if (!dossiers.has(k)) dossiers.set(k, (await inserer("dossiers", { asso_id: assoId, nom, poste, ...(lisibleParTous(assoId, cle) ? { roles_lecture: ["bureau", "ancien", "membre"] } : {}) }))[0].id);
   return dossiers.get(k)!;
 }
 

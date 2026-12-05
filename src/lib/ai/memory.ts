@@ -27,9 +27,13 @@ export async function askMemory(assoId: string, question: string, role: LecteurR
     messages: [{ role: "user", content: `Question : ${question}\n\nExtraits :\n\n${extraits}` }],
   });
 
-  const cites = new Set([...answer.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]) - 1));
+  // Accepte [2], [1, 2, 3] et [1][3].
+  const cites = new Set(
+    [...answer.matchAll(/\[(\d+(?:\s*[,;]\s*\d+)*)\]/g)].flatMap((m) => m[1].split(/[,;]/).map((n) => Number(n) - 1)),
+  );
   const utilises = chunks.filter((_, i) => cites.has(i));
-  const sources = (utilises.length > 0 ? utilises : chunks).map((c) => ({
+  // Sans citation (réponse « je ne sais pas »), on n'affiche aucune source hors sujet.
+  const sources = utilises.map((c) => ({
     documentId: c.document_id,
     title: c.titre,
     excerpt: c.contenu.length > 220 ? `${c.contenu.slice(0, 220)}…` : c.contenu,
