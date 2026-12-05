@@ -10,7 +10,8 @@ const SYSTEM = `Tu es l'assistant de passation d'une association étudiante. Ré
 Si les extraits répondent en partie, donne ce qui est connu et précise ce qui manque. Si rien ne répond, dis-le
 simplement sans inventer. Ne recopie jamais de mot de passe ou d'IBAN : les données masquées restent masquées.`;
 
-const SEUIL = 0.15;
+// Mesuré sur le seed avec gemini-embedding-001 : questions pertinentes 0.61-0.75 (meilleur score), hors-sujet 0.50-0.60.
+const SEUIL = 0.58;
 const NB_CHUNKS = 8;
 
 /** Contrat partagé : réponse sourcée depuis la mémoire d'une asso. Serveur uniquement : `role` limite les dossiers consultés. */
