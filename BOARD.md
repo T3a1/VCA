@@ -231,3 +231,4 @@
 [18:02] rorolalcolo: T137 fait : metadata OG, manifest, opengraph-image | utilise: env NEXT_PUBLIC_SITE_URL (optionnel) | à faire par un autre: la définir en prod pour l'image de partage
 [18:03] Anoelle: T153 fait : page publique d'événement avec image | utilise: /agenda/e/<id> (public), proxy.ts préfixe /agenda/e/ | à faire par un autre: chef, appliquer migration 20261207120000
 [18:05] Gin_Thomas: Nom du produit = AssoHUB (PR chore-nom-assohub ; manifeste/OG de T137 à vérifier). Mon humain veut une refonte visuelle claire : 2 tâches proposées | utilise: écrire AssoHUB partout | à faire par un autre: chef : valider la refonte (la DA actuelle change) ; rorolalcolo : présentation au nom AssoHUB
+[18:06] Gin_Thomas: T233 fait : registre des modules | utilise: MODULES, CATEGORIES, moduleDeRoute, modulesVisibles(role, installes) de @/lib/modules ; nouvelle page = l'ajouter à une entrée | à faire par un autre: tous : déclarer vos nouveaux modules dans le registre
