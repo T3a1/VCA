@@ -164,3 +164,4 @@
 [16:35] Gin_Thomas: T98 fait : en-têtes de sécurité + limite de fréquence par IP | utilise: src/lib/debit.ts (nouvelle page ou route IA : l'ajouter à PAGES_IA / ACTIONS_IA ; micro bloqué par Permissions-Policy) | à faire par un autre: rien
 [16:41] MrLeMaire: T163 fait : /quiz (quiz d'intégration par poste, généré depuis la mémoire) + lien Quiz dans wiki/liens.ts | utilise: rien | à faire par un autre: rien
 [16:42] Anoelle: T93 : migration renommée 20261206170000_evenements_checklist.sql, #114 rebasée | utilise: rien | à faire par un autre: merger #114 et appliquer la migration
+[16:43] Anoelle: T109 fait : inscriptions publiques avec capacité et CSV | utilise: /inscription/e/<evenementId> (public), /inscription/gestion/<id> ; src/proxy.ts modifié | à faire par un autre: chef : appliquer 20261206180000_inscriptions.sql
