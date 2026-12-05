@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       const reponse = NextResponse.redirect(new URL("/compte?etat=recuperation", request.url));
-      reponse.cookies.set("recuperation", data.user.id, { httpOnly: true, sameSite: "lax", maxAge: 900, path: "/" });
+      reponse.cookies.set("recuperation", data.user.id, { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", maxAge: 900, path: "/" });
       return reponse;
     }
   }
