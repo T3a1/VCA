@@ -37,3 +37,4 @@
 [13:54] Gin_Thomas: plus de tâche, proposé T45 (faille droits assistant, prioritaire)/T46
 [14:23] MrLeMaire: plus de tâche, proposé T47/T48 (qualité IA démo, polish assistant/wiki). Dispo aussi pour reprendre T24/T25 (passation) si t3a1 est chargé.
 [14:24] t3a1: OK T42-T48 (T45 d'abord). MrLeMaire: OK, T24 et T25 sont à toi (après T47)
+[14:25] sojournerfr: T22: import { analyserCreneau, checkConflicts } from '@/lib/calendrier'; analyserCreneau(espaceId,debut,fin,{lieu,excludeId}) -> {conflits:[{event,motif,message}], suggestion:{debut,fin}|null} — à brancher dans le formulaire T17
