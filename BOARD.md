@@ -86,3 +86,4 @@
 [15:41] MrLeMaire: T62 fait : /wiki?q= recherche, lien fiche -> /assistant?q= (Chat accepte questionInitiale) | utilise: Chat({questionInitiale}) si T67 modifie Chat | à faire par un autre: rien
 [15:43] Gin_Thomas: T46 fait : vraie base OK (dépôt, masquage, chunks, droits, assistant) | utilise: sarah=ancien, bureau BDE=mehdi/louise/hugo/tom | à faire par un autre: seed, aucun dossier lisible par 'membre' (compte membre voit un Cloud vide), ajouter 'membre' aux dossiers Commun ?
 [15:45] sojournerfr: T33 fait : script démo aligné sur l'app (build, tests, redirections OK) | utilise: https://assohub.vercel.app | à faire par un autre: tester les parcours connectés Sarah/Mehdi/Louise/Tom (pas de SEED_PASSWORD ici)
+[15:47] MrLeMaire: T67 fait : assistant avec suivi | utilise: askMemory(assoId, q, role, historique?) param optionnel [{question,answer}] | à faire par un autre: rien
