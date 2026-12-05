@@ -1,6 +1,7 @@
 export const LIENS = [
   { href: "/accueil", label: "Accueil" },
   { href: "/recherche", label: "Recherche" },
+  { href: "/notifications/centre", label: "Notifications" },
   { href: "/espaces", label: "Espace" },
   { href: "/cloud", label: "Cloud" },
   { href: "/wiki", label: "Wiki" },

@@ -1,6 +1,7 @@
 // Pages qui restent valables après un changement d'asso (sans paramètre ni identifiant).
 const PAGES = [
   "/accueil",
+  "/notifications/centre",
   "/recherche",
   "/compte",
   "/cloud",
