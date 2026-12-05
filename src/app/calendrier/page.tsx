@@ -2,8 +2,8 @@ import Link from "next/link";
 import { Badge, Card } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
-import { messageAlerte, motifConflit } from "@/lib/calendrier/conflits";
-import { listerEvenements, type Evenement } from "../evenements/donnees";
+import { listerEvenements } from "../evenements/donnees";
+import { conflitsAVenir } from "./avenir";
 import { chargerObligations, dateFr, delai } from "./obligations/donnees";
 
 const FUSEAU = "Europe/Paris";
@@ -22,18 +22,6 @@ function decalerMois(mois: string, n: number) {
 
 /** Jour de la soirée (avant 5 h, on est encore la veille). */
 const soiree = (iso: string) => jourParis(new Date(Date.parse(iso) - 5 * 3_600_000));
-
-/** Paires d'événements à venir qui se gênent, tous mois confondus. */
-function conflitsAVenir(evenements: Evenement[]) {
-  const futurs = evenements.filter((e) => Date.parse(e.fin) > Date.now());
-  return futurs.flatMap((a, i) =>
-    futurs.slice(i + 1).flatMap((b) => {
-      const autre = { ...b, espace_id: "" };
-      const motif = motifConflit(autre, new Date(a.debut), new Date(a.fin), a.lieu);
-      return motif ? [{ a, b, motif, message: messageAlerte(autre, motif) }] : [];
-    }),
-  );
-}
 
 export default async function PageCalendrier({ searchParams }: { searchParams: Promise<{ mois?: string }> }) {
   const membre = await requireMember((await getAssoActive())?.id);

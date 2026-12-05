@@ -2,10 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Card } from "@/components/ui";
 import { getContexte } from "@/lib/espaces";
+import { TableauDeBord } from "../TableauDeBord";
 
 export default async function PageEspace({ params }: { params: Promise<{ espace: string }> }) {
   const { espace: slug } = await params;
-  const { espaces, assos, mesAssos, membres } = await getContexte();
+  const { espaces, assos, mesAssos, membres, active } = await getContexte();
   const espace = espaces.find((e) => e.slug === slug);
   if (!espace) notFound();
   const annuaire = assos.filter((a) => a.espace_id === espace.id);
@@ -20,6 +21,12 @@ export default async function PageEspace({ params }: { params: Promise<{ espace:
         <Link href={`/espaces/${espace.slug}/admin`} className="mt-3 inline-block font-semibold underline">
           Tableau de bord admin →
         </Link>
+      )}
+      {active?.espace_id === espace.id && (
+        <>
+          <h2 className="mt-8 text-2xl">En ce moment : {active.nom}</h2>
+          <TableauDeBord assoId={active.id} />
+        </>
       )}
       <h2 className="mt-8 text-2xl">Annuaire des assos</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
