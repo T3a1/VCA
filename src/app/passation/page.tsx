@@ -23,6 +23,7 @@ export default async function PagePassation() {
       <p className="mb-6 flex flex-wrap gap-4 font-semibold text-terracotta">
         {(m.role === "bureau" || m.role === "admin_espace") && <Link className="underline" href="/passation/cloture">Clôturer une passation</Link>}
         {m.role !== "membre" && <Link className="underline" href="/passation/export">Exporter le guide en PDF</Link>}
+        <Link className="underline" href="/passation/manques">Voir ce qu'il manque</Link>
         <Link className="underline" href="/espaces">Changer d&apos;asso</Link>
       </p>
       {!peut ? (
