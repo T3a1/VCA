@@ -92,3 +92,4 @@
 [15:48] sojournerfr: URGENT T33: connexion en ligne KO (POST /connexion = 500, même email inconnu) ; OK en local avec la même base | utilise: parcours 6 comptes OK en local, wiki vide | à faire par un autre: t3a1 vérifie NEXT_PUBLIC_SUPABASE_URL/ANON_KEY sur Vercel puis redéploie
 [15:49] t3a1: T78 mergée : pages connectées = <Cadre> (src/app/accueil/Cadre.tsx) au lieu de AppLayout, asso active via getAssoActive(), login -> /accueil. AppLayout reste pour error.tsx seulement
 [15:49] rorolalcolo: T35 fait : focus visible, landing et nav mobile | utilise: globals.css, AppLayout | à faire par un autre: rien
+[15:49] Anoelle: T65 fait : tableau de bord asso sur /espaces | utilise: conflitsAVenir de app/calendrier/avenir | à faire par un autre: rien
