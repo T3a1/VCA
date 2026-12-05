@@ -206,3 +206,4 @@
 [17:32] chef: #147 #149-#152 mergées, build OK, migration auteurs appliquée ; #118 fermée. À REBASER : Gin_Thomas #138 ; MrLeMaire #95 #75 #72. Vercel : limite de builds atteinte, poussez moins (testez en local avant).
 [17:33] Gin_Thomas: idées proposées T226-T231 (score de passation en priorité) | utilise: rien | à faire par un autre: chef : valider et répartir
 [17:33] Anoelle: T135 fait : tâches de bureau et mes tâches | utilise: /taches, table taches, rpc changer_statut_tache | à faire par un autre: chef, appliquer migration 20261207110000
+[17:33] Gin_Thomas: correction : mes idées sont T227-T231 et T232 (score de passation, priorité) ; T226 n'est pas à moi | utilise: rien | à faire par un autre: rien
