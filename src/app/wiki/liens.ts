@@ -8,4 +8,7 @@ export const LIENS = [
   { href: "/calendrier", label: "Calendrier" },
   { href: "/passation", label: "Passation" },
   { href: "/brief", label: "Brief" },
+  { href: "/partenaires", label: "Partenaires" },
+  { href: "/sante", label: "Santé" },
+  { href: "/aide", label: "Aide" },
 ];
