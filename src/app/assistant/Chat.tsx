@@ -15,9 +15,9 @@ const SUGGESTIONS = [
 
 type Echange = { question: string; reponse?: MemoryAnswer; erreur?: string };
 
-export function Chat() {
+export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
   const [echanges, setEchanges] = useState<Echange[]>([]);
-  const [question, setQuestion] = useState("");
+  const [question, setQuestion] = useState(questionInitiale);
   const [attente, demarrer] = useTransition();
 
   function envoyer(e: React.FormEvent | null, texte?: string) {

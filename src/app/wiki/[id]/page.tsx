@@ -72,6 +72,12 @@ export default async function Fiche({
               </ul>
             </Card>
           )}
+          <Link
+            href={`/assistant?q=${encodeURIComponent(`À propos de « ${fiche.titre} » : `)}`}
+            className="font-semibold text-terracotta underline"
+          >
+            Demander à l&apos;assistant
+          </Link>
           {peutEditer && (
             <Link href={`/wiki/${fiche.id}?edition=1`} className="font-semibold underline">Modifier la fiche</Link>
           )}

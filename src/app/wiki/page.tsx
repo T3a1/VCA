@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AppLayout, Badge, Card } from "@/components/ui";
+import { AppLayout, Badge, Button, Card, Input } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { GenererWiki } from "./GenererWiki";
@@ -12,11 +12,13 @@ const CATEGORIES = [
   { cle: "decision", label: "Décisions" },
 ] as const;
 
-export default async function Wiki({ searchParams }: { searchParams: Promise<{ erreur?: string }> }) {
-  const { erreur } = await searchParams;
+export default async function Wiki({ searchParams }: { searchParams: Promise<{ erreur?: string; q?: string }> }) {
+  const { erreur, q: recherche } = await searchParams;
+  const mot = (recherche ?? "").trim().replace(/[%,()]/g, " ").slice(0, 60);
   const membre = await requireMember();
   const supabase = await createClient();
   let requete = supabase.from("wiki_fiches").select("id, categorie, titre, genere_par_ia").order("titre");
+  if (mot) requete = requete.or(`titre.ilike.%${mot}%,contenu.ilike.%${mot}%`);
   if (membre.assoId) requete = requete.eq("asso_id", membre.assoId);
   const { data: fiches } = await requete;
 
@@ -28,12 +30,20 @@ export default async function Wiki({ searchParams }: { searchParams: Promise<{ e
           <GenererWiki />
         )}
       </div>
+      <form action="/wiki" className="mb-6 flex max-w-xl items-end gap-2">
+        <div className="flex-1">
+          <Input id="q" name="q" label="Rechercher dans le wiki" defaultValue={mot} placeholder="traiteur, remboursement…" />
+        </div>
+        <Button variant="secondaire">Chercher</Button>
+        {mot && <Link href="/wiki" className="px-2 py-2 font-semibold underline">Effacer</Link>}
+      </form>
       {erreur && (
         <p role="alert" className="mb-4 rounded-carte border border-terracotta bg-papier p-3 text-terracotta">
           La génération a échoué (service IA indisponible ou clé manquante). Réessaie dans un instant.
         </p>
       )}
-      {!fiches?.length && (
+      {!fiches?.length && mot && <p className="text-brun/70">Aucune fiche ne correspond à « {mot} ».</p>}
+      {!fiches?.length && !mot && (
         <Card className="mb-6 text-center">
           <p className="text-xl font-semibold">Le wiki est vide pour l'instant</p>
           <p className="mt-1 text-brun/70">
