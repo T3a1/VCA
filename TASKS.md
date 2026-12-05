@@ -234,3 +234,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T231 | (proposée) P2 Guide de passation en mode présentation plein écran, au clavier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/presentation | dep: -
 - [ ] T232 | (proposée) P0 Score de passation : jauge de ce qui manque (accès sans repreneur, obligations, fiches vides) avec correction en un clic | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/score | dep: T212
 - [ ] T233 | (proposée) P0 Modules (1/5) : registre des modules (id, nom, icône, routes, rôles, description) et classement du socle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/modules | dep: -
+- [ ] T234 | (proposée) P0 Modules (2/5) : table des modules installés par asso avec RLS, tout activé par défaut | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/migrations | dep: T233
