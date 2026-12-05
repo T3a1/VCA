@@ -32,3 +32,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T29 | Personas + script de démo minute par minute (docs/demo.md) | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [ ] T30 | README : pitch en 3 lignes, lancer en local, lien démo, équipe | pour: rorolalcolo | modèle: haiku | skill: - | zone: README.md | dep: T03
 - [ ] T31 | Slides de pitch « Passation » refaites dans la DA, lien public | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: T29
+- [ ] T32 | Landing publique Passation (accroche, modules, CTA connexion démo) | pour: - | modèle: sonnet | skill: - | zone: src/app/(public) | dep: T04
