@@ -191,3 +191,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T188 | P2 Subventions : suivi des demandes, montants, pièces et échéances | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie/subventions | dep: -
 - [ ] T189 | P2 Récapitulatif hebdomadaire envoyé sur Discord et par mail | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
 - [ ] T190 | P2 Assurances et contrats : échéances et alertes de renouvellement | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/contrats | dep: -
+- [ ] T191 | P2 Modèle économique et feuille de route après hackathon | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
