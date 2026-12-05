@@ -82,7 +82,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T79 | P0 Réglage du seuil et du nombre d'extraits pour les embeddings Gemini, mesuré sur le seed | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [x] T80 | P0 Masquage : revue manuelle avant enregistrement et rapport par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [x] T81 | P0 Calendrier : vue semaine et liste, filtres par asso, usage mobile | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
-- [r] T82 | P0 Obligations en ligne : échéances calculées, statut, preuve jointe, vérifiées par type d'asso | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier/obligations | dep: -
+- [x] T82 | P0 Obligations en ligne : échéances calculées, statut, preuve jointe, vérifiées par type d'asso | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier/obligations | dep: -
 - [ ] T83 | P0 Système de design unifié : composants, états vides, mascottes sur toutes les pages | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [x] T84 | P0 Création d'un espace et d'une asso de zéro avec assistant de démarrage | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [x] T85 | P0 Quotas Gemini : file d'attente, nouvel essai et message clair quand la limite est atteinte | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
