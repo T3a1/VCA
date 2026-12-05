@@ -33,3 +33,4 @@
 [13:25] Gin_Thomas: FAILLE à trancher (chef) : match_chunks + chunks_read ignorent dossiers.roles_lecture, un 'membre' peut lire via /assistant un dossier réservé au bureau
 [13:35] Anoelle: T20 en PR: ajouter CRON_SECRET + RESEND_FROM (domaine vérifié, sinon emails limités au compte Resend) dans Vercel ; vercel.json ajouté
 [13:36] Gin_Thomas: T13 en PR : /cloud/acces ; détenteur actuel = transfere_a ?? detenteur_id (detenteur_id = sortant) ; /cloud?doc=<id> géré
+[13:44] Anoelle: plus de tâche, proposé T43/T44
