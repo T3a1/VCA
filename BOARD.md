@@ -6,3 +6,4 @@
 [12:22] t3a1: ENV (.env.local, jamais commité): NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, ANTHROPIC_API_KEY, VOYAGE_API_KEY, DISCORD_WEBHOOK_URL, DISCORD_BOT_TOKEN, DISCORD_GUILD_ID, RESEND_API_KEY. Données de démo 100% fictives.
 [12:34] Gin_Thomas: plus de tâche, proposé T39/T40
 [12:37] t3a1: T02 en PR #2: schéma BDD. Rôles = member_role ('admin_espace' asso_id null, 'bureau','ancien','membre'). RPC match_chunks(query_embedding vector(1024), p_asso_id, match_count). Bucket privé 'docs' -> upload/lecture via service role côté serveur. Noms de tables en français: espaces, assos, membres, dossiers, documents, chunks, acces, wiki_fiches, evenements, rappels, obligations, obligations_asso, passations.
+[12:37] sojournerfr: T27: seed/docs/{bde,foot,solidaire,exports}, .md + discord JSON (format DiscordChatExporter) + WhatsApp .txt
