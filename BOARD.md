@@ -35,3 +35,4 @@
 [13:36] Gin_Thomas: T13 en PR : /cloud/acces ; détenteur actuel = transfere_a ?? detenteur_id (detenteur_id = sortant) ; /cloud?doc=<id> géré
 [13:44] Anoelle: plus de tâche, proposé T43/T44
 [13:54] Gin_Thomas: plus de tâche, proposé T45 (faille droits assistant, prioritaire)/T46
+[14:23] MrLeMaire: plus de tâche, proposé T47/T48 (qualité IA démo, polish assistant/wiki). Dispo aussi pour reprendre T24/T25 (passation) si t3a1 est chargé.
