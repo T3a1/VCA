@@ -97,6 +97,7 @@ export default async function PageCalendrier({
         </h1>
         <nav className="flex flex-wrap gap-2">
           <Link className={bouton} href="/calendrier/obligations">Obligations</Link>
+          <a className={bouton} href={`/calendrier/ical${filtre ? `?asso=${filtre}` : ""}`}>Exporter (.ics)</a>
           {vue !== "liste" && (
             <>
               <Link className={bouton} href={lien(vue === "mois" ? { mois: decalerMois(mois, -1) } : { jour: decalerJour(debutSemaine, -7) })}>← Précédent</Link>

@@ -7,6 +7,7 @@ import { publierSurDiscord, supprimerEvenement } from "../actions";
 import { formaterPeriode } from "../dates";
 import { gereEvenement, lireEvenement } from "../donnees";
 import { PostsSociaux } from "./PostsSociaux";
+import { LiensAgenda } from "../../calendrier/ical/LiensAgenda";
 
 const retours: Record<string, string> = {
   ok: "Événement publié sur Discord.",
@@ -50,6 +51,7 @@ export default async function PageEvenement({
         )}
         {evenement.description && <p className="whitespace-pre-line">{evenement.description}</p>}
       </Card>
+      <LiensAgenda evenement={evenement} />
       {discord && <p className="font-semibold text-terracotta">{retours[discord]}</p>}
       {publie && <Badge ton="sauge" className="self-start">Publié sur Discord</Badge>}
       {gere && !publie && publicationManquantes().length > 0 && (
