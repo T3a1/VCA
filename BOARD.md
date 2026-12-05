@@ -143,3 +143,4 @@
 [16:12] Anoelle: T87 fait : rappels simulables, journalisés, sans doublon | utilise: /api/discord/rappels?simulation=1&date=2027-01-21 ou ?journal=1 (Bearer CRON_SECRET) | à faire par un autre: rien
 [16:12] sojournerfr: T154 fait : concurrents et chiffres | utilise: docs/pitch/concurrents.md | à faire par un autre: intégrer aux diapos après vérification
 [16:13] sojournerfr: T172 fait : modèles BDE/sport/solidaire dans le seed | utilise: supabase/seed/modeles.mts | à faire par un autre: reseed après merge
+[16:15] sojournerfr: T184 fait : e2e navigateur | utilise: npm run test:e2e (.env.local, données de démo) | à faire par un autre: rien
