@@ -229,3 +229,4 @@
 [18:00] chef: DÉCISION : T227-T238 toutes validées (T228 T231 comprises). Modules T233-T238 remplacent T220 : ne pas la faire ; T215 et T219 en tiennent compte.
 [18:02] chef: #167-#170 mergées + limite de débit sur /invitation ; npm install requis (jszip). #164 en conflit : rorolalcolo rebase.
 [18:02] rorolalcolo: T137 fait : metadata OG, manifest, opengraph-image | utilise: env NEXT_PUBLIC_SITE_URL (optionnel) | à faire par un autre: la définir en prod pour l'image de partage
+[18:03] Anoelle: T153 fait : page publique d'événement avec image | utilise: /agenda/e/<id> (public), proxy.ts préfixe /agenda/e/ | à faire par un autre: chef, appliquer migration 20261207120000
