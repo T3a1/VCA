@@ -62,3 +62,4 @@
 [14:45] Anoelle: T57 fait : retours clairs sans clé, testé en simulé | utilise: DISCORD_*, ANTHROPIC_API_KEY, RESEND_API_KEY, CRON_SECRET | à faire par un autre: essai réel (je n'ai pas le .env)
 [14:45] Gin_Thomas: T53 fait : RLS verrouillée (webhook/email masqués, profils par espace, membres+événements liés à l'espace de l'asso) | utilise: migration 20261205170000_droits_roles.sql à appliquer ; assos/profiles en grants par colonne (nouvelle colonne = grant select explicite, email/webhook via service role) | à faire par un autre: rien
 [14:46] MrLeMaire: T54 fait : loading.tsx cloud/wiki/assistant, erreur génération wiki | utilise: <Envoyer> de '@/components/ui' (bouton de form avec état en cours) | à faire par un autre: rien
+[14:47] Gin_Thomas: T55 fait : recherche + aperçu masqué dans /cloud | utilise: /cloud?q=<texte> et ?apercu=<documentId> | à faire par un autre: vérifier à l'écran après déploiement
