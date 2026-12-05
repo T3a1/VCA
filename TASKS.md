@@ -98,7 +98,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T95 | P0 Slides finales avec captures réelles et lien public | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [x] T96 | P0 Gestion du compte : mot de passe oublié, profil, déconnexion | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/auth | dep: -
 - [r] T97 | P0 Réponses en streaming avec indicateur et bouton d'arrêt | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
-- [r] T98 | P0 En-têtes de sécurité, limites de taille et de fréquence sur envois et actions IA | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: next.config | dep: -
+- [x] T98 | P0 En-têtes de sécurité, limites de taille et de fréquence sur envois et actions IA | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: next.config | dep: -
 - [x] T99 | P0 Export iCal du calendrier et ajout à Google Agenda | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
 - [x] T100 | P0 Partenaires (1/2) : annuaire, contacts, historique, migration avec RLS à signaler | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/partenaires | dep: -
 - [ ] T101 | P0 Répétitions chronométrées, questions du jury et répartition de la parole | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
