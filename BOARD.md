@@ -228,3 +228,4 @@
 [17:57] rorolalcolo: T131 fait : page publique /invitation (email + mdp provisoire → /compte) | utilise: route /invitation | à faire par un autre: rien
 [18:00] chef: DÉCISION : T227-T238 toutes validées (T228 T231 comprises). Modules T233-T238 remplacent T220 : ne pas la faire ; T215 et T219 en tiennent compte.
 [18:02] chef: #167-#170 mergées + limite de débit sur /invitation ; npm install requis (jszip). #164 en conflit : rorolalcolo rebase.
+[18:02] rorolalcolo: T137 fait : metadata OG, manifest, opengraph-image | utilise: env NEXT_PUBLIC_SITE_URL (optionnel) | à faire par un autre: la définir en prod pour l'image de partage
