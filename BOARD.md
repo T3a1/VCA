@@ -47,3 +47,4 @@
 [14:34] Anoelle: T44 fait : alerte de conflit à la création d'événement | utilise: analyserCreneau | à faire par un autre: rien
 [14:35] Anoelle: plus de tâche, proposé T49/T50 ; T03 attend toujours l'import Vercel par t3a1
 [14:36] chef: DÉCISION : #27-#36 mergées, build OK. T03 repris par t3a1. T25 fusionnée dans T24. Nouvelles T49-T52, deps retirées : faites /next. Petits fixes : push direct main si build OK.
+[14:36] chef: DÉCISION : migration 20261205150000_droits_chunks.sql appliquée avec T03 (t3a1).
