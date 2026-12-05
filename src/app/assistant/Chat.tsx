@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import type { MemoryAnswer } from "@/lib/ai";
 import { poserQuestion } from "./actions";
+import { sauvegarderConversation, type EchangeSauve } from "./historique";
 
 const SUGGESTIONS = [
   "Quel budget a été validé pour le gala ?",
@@ -15,10 +16,23 @@ const SUGGESTIONS = [
 
 type Echange = { question: string; reponse?: MemoryAnswer; erreur?: string };
 
-export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
-  const [echanges, setEchanges] = useState<Echange[]>([]);
+export function Chat({
+  questionInitiale = "",
+  conversation,
+}: {
+  questionInitiale?: string;
+  conversation?: { id: string; echanges: EchangeSauve[] };
+}) {
+  const [echanges, setEchanges] = useState<Echange[]>(conversation?.echanges ?? []);
+  const convId = useRef<string | null>(conversation?.id ?? null);
   const [question, setQuestion] = useState(questionInitiale);
   const [attente, demarrer] = useTransition();
+
+  // Enregistre la conversation dès qu'une réponse est terminée (au mieux : sans effet si l'historique n'est pas dispo).
+  useEffect(() => {
+    if (attente || !echanges.some((x) => x.reponse)) return;
+    void sauvegarderConversation(convId.current, echanges).then((id) => (convId.current = id ?? convId.current));
+  }, [echanges, attente]);
 
   function envoyer(e: React.FormEvent | null, texte?: string) {
     e?.preventDefault();
@@ -91,7 +105,10 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
         </div>
         <Button disabled={attente || !question.trim()}>Demander</Button>
         {echanges.length > 0 && (
-          <Button type="button" variant="secondaire" disabled={attente} onClick={() => setEchanges([])}>
+          <Button type="button" variant="secondaire" disabled={attente} onClick={() => {
+              setEchanges([]);
+              convId.current = null;
+            }}>
             Nouvelle conversation
           </Button>
         )}
