@@ -43,10 +43,16 @@ export async function enregistrerEvenement(_etat: EtatCreation, formData: FormDa
   // Le jeton lie la confirmation au créneau vu : si date ou lieu changent, on revérifie.
   const jeton = `${debut}|${fin}|${champ("lieu")}`;
   if (champ("confirme") !== jeton) {
-    const { conflits, suggestion } = await analyserCreneau(membre.espaceId, debut, fin, {
+    // Une panne ici ne doit pas effacer la saisie derrière un écran d'erreur.
+    const analyse = await analyserCreneau(membre.espaceId, debut, fin, {
       lieu: champ("lieu") || undefined,
       excludeId: id || undefined,
+    }).catch((cause) => {
+      console.error(cause);
+      return null;
     });
+    if (!analyse) return echec("enregistrement");
+    const { conflits, suggestion } = analyse;
     if (conflits.length > 0) {
       const proposition = suggestion && {
         debut: new Date(suggestion.debut).toISOString(),

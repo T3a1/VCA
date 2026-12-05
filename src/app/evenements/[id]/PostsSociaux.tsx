@@ -17,11 +17,16 @@ const reseaux = [
 function Post({ nom, initial, url }: { nom: string; initial: string; url: (t: string) => string }) {
   const [texte, setTexte] = useState(initial);
   const [copie, setCopie] = useState(false);
+  const [echec, setEchec] = useState(false);
 
   async function copier() {
-    await navigator.clipboard.writeText(texte);
-    setCopie(true);
-    setTimeout(() => setCopie(false), 2000);
+    try {
+      await navigator.clipboard.writeText(texte);
+      setCopie(true);
+      setTimeout(() => setCopie(false), 2000);
+    } catch {
+      setEchec(true); // presse-papiers refusé : le texte reste sélectionnable à la main
+    }
   }
 
   // Rien n'est publié automatiquement : l'humain colle et valide sur le réseau.
@@ -40,7 +45,8 @@ function Post({ nom, initial, url }: { nom: string; initial: string; url: (t: st
         rows={8}
         className="w-full rounded-bouton border border-brun bg-papier px-3 py-2"
       />
-      <div className="flex gap-3">
+      {echec && <p className="text-sm text-terracotta">Copie impossible : sélectionnez le texte à la main.</p>}
+      <div className="flex flex-wrap gap-3">
         <Button type="button" variant="secondaire" onClick={copier}>
           {copie ? "Copié !" : "Copier"}
         </Button>
@@ -53,7 +59,10 @@ function Post({ nom, initial, url }: { nom: string; initial: string; url: (t: st
 }
 
 export function PostsSociaux({ evenementId }: { evenementId: string }) {
-  const [posts, generer, enCours] = useActionState<Posts>(() => genererPosts(evenementId), {});
+  const [posts, generer, enCours] = useActionState<Posts>(
+    () => genererPosts(evenementId).catch(() => ({ erreur: "Connexion impossible, réessayez." })),
+    {},
+  );
 
   return (
     <section className="flex flex-col gap-3">

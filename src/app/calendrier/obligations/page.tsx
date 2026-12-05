@@ -5,7 +5,8 @@ import { getAssoActive } from "@/lib/espaces";
 import { basculerObligation } from "./actions";
 import { chargerObligations, dateFr, delai } from "./donnees";
 
-export default async function PageObligations() {
+export default async function PageObligations({ searchParams }: { searchParams: Promise<{ erreur?: string }> }) {
+  const { erreur } = await searchParams;
   const membre = await requireMember((await getAssoActive())?.id);
   const assos = await chargerObligations(membre);
   const peutCocher = membre.role === "bureau" || membre.role === "admin_espace";
@@ -20,6 +21,7 @@ export default async function PageObligations() {
           ← Calendrier
         </Link>
       </header>
+      {erreur && <p role="alert" className="font-semibold text-terracotta">La case n’a pas pu être enregistrée : vérifiez vos droits et réessayez.</p>}
       <p className="text-sm">Échéances indicatives : vérifiez vos statuts et les dates de vos financeurs.</p>
 
       {assos.map((asso) => (

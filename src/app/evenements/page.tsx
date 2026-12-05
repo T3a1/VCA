@@ -11,8 +11,8 @@ function Liste({ titre, evenements }: { titre: string; evenements: Evenement[] }
       {evenements.map((e) => (
         <Link key={e.id} href={`/evenements/${e.id}`}>
           <Card className="flex flex-col gap-1 hover:shadow-carte">
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="text-xl">{e.titre}</h3>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="min-w-0 break-words text-xl">{e.titre}</h3>
               {e.assos && <Badge ton="moutarde">{e.assos.nom}</Badge>}
             </div>
             <p className="text-sm">
@@ -35,7 +35,7 @@ export default async function PageEvenements() {
 
   return (
     <div className="flex max-w-3xl flex-col gap-8">
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-4xl">
           <span className="surligne">Événements</span>
         </h1>

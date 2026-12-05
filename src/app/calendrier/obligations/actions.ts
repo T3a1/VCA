@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -12,7 +13,8 @@ export async function basculerObligation(formData: FormData) {
   const fait = formData.get("fait") === "1";
 
   const membre = await requireMember(assoId);
-  if (membre.role !== "bureau" && membre.role !== "admin_espace") return;
+  const echec = () => redirect("/calendrier/obligations?erreur=1");
+  if (membre.role !== "bureau" && membre.role !== "admin_espace") echec();
 
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -20,10 +22,16 @@ export async function basculerObligation(formData: FormData) {
     .update({ fait })
     .match({ asso_id: assoId, titre, echeance })
     .select("id");
-  if (error) throw new Error(`obligations: ${error.message}`);
-  if (!data.length) {
+  if (error) {
+    console.error(error.message);
+    echec();
+  }
+  if (!data?.length) {
     const ajout = await supabase.from("obligations_asso").insert({ asso_id: assoId, titre, echeance, fait });
-    if (ajout.error) throw new Error(`obligations: ${ajout.error.message}`);
+    if (ajout.error) {
+      console.error(ajout.error.message);
+      echec();
+    }
   }
   revalidatePath("/calendrier/obligations");
 }

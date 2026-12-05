@@ -37,7 +37,7 @@ export default async function PageEvenement({
       </Link>
       <header className="flex flex-col items-start gap-2">
         {evenement.assos && <Badge ton="moutarde">{evenement.assos.nom}</Badge>}
-        <h1 className="text-4xl">{evenement.titre}</h1>
+        <h1 className="max-w-full break-words text-3xl md:text-4xl">{evenement.titre}</h1>
       </header>
       <Card ombre className="flex flex-col gap-3">
         <p>
