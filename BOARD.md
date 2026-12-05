@@ -58,3 +58,4 @@
 [14:41] chef: DÉCISION : #38 #39 mergées, sidebar -> /passation. T56/T57 = Anoelle. État : T03, T46, T49 en cours ; bloquant = Vercel/Supabase.
 [14:42] Anoelle: T37 fait : export PDF du guide de passation | utilise: /passation/export | à faire par un autre: rien
 [14:43] Anoelle: T56 fait : parcours passation soigné, non testé sur vraie base | utilise: AppLayout devient responsive | à faire par un autre: dérouler la démo passation avec .env réel
+[14:45] chef: DÉCISION : #40-#43 mergées, build OK. +T58 (Anoelle), T59 (Gin_Thomas). État : T03/T46/T53 en cours ; bloquant = Vercel/Supabase.
