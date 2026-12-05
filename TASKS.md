@@ -211,3 +211,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T208 | P0 Parcours à l'écran des nouveaux modules (partenaires, matériel, mandats, anciens, AG, adhésions, sondages, preuves) et corrections | pour: sojournerfr | modèle: sonnet | skill: - | zone: tests/e2e, src/app | dep: -
 - [r] T209 | P0 Menu regroupé avec les nouveaux modules mergés | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/wiki/liens.ts, src/components/ui | dep: -
 - [ ] T210 | (proposée) Rejouer test:e2e et la recette par rôle sur https://assohub.vercel.app dès la connexion réparée | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/recette, tests/e2e | dep: -
+- [ ] T211 | (proposée) Après merges : npm run demo:reset puis vérifier /contrats et le scénario minuté sur les vraies données | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/pitch | dep: -
