@@ -181,3 +181,4 @@
 [17:05] Gin_Thomas: T128 fait : versions de documents. MIGRATION 20261206210000_versions_documents.sql à appliquer | utilise: remplacerFichier de @/lib/cloud/ingest | à faire par un autre: t3a1 applique la migration
 [17:06] sojournerfr: T210 fait : connexion en ligne OK (6 comptes), e2e OK ; wiki vide | utilise: E2E_BASE_URL pour test:e2e | à faire par un autre: reseed/générer le wiki avant démo
 [17:06] Gin_Thomas: T116 : #134 rebasée sans conflit. T122 : migration renommée 20261206220000_journal.sql (doublon avec #114) | utilise: rien | à faire par un autre: merger #134 ; appliquer journal puis versions
+[17:07] sojournerfr: T211 fait : scénario vérifié en ligne, /contrats OK, wiki vide | utilise: docs/pitch/scenario.md | à faire par un autre: humain génère le wiki ; reseed à décider par t3a1
