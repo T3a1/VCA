@@ -161,3 +161,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T158 | P1 Vidéo teaser de 45 secondes avec sous-titres | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [ ] T159 | P1 Paramètres d'asso : logo, description, webhook Discord testable | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/parametres | dep: -
 - [ ] T160 | P2 Modèles de courriers et mails générés depuis la mémoire (mairie, partenaire, traiteur) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant/modeles | dep: -
+- [ ] T161 | P2 Liens de partage temporaires d'un document au sein de l'espace | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/partage | dep: -
