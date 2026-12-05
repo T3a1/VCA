@@ -15,6 +15,8 @@ npm run dev
 
 Puis ouvrir http://localhost:3000. Le script de démo est dans `docs/pitch/demo.md`.
 
+En une commande (dépendances, tests, puis serveur) : `bash scripts/local.sh`. Avec `--check` : tests, build et types, sans serveur.
+
 ## Équipe
 
 Projet de l'Epitech VCA (tek3), équipe de 6.
