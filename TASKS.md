@@ -45,3 +45,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T42 | (proposée) Finition UI : page 404, écran d'erreur et chargement dans la DA, favicon | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app (racine) | dep: T04
 - [ ] T43 | (proposée) Navigation : mêmes liens sidebar sur /evenements que sur /espaces | pour: Anoelle | modèle: haiku | skill: - | zone: src/app/evenements | dep: T17
 - [ ] T44 | (proposée) Brancher checkConflicts : alerte de conflit à la création d'un événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T17, T22
+- [ ] T45 | (proposée) Appliquer les droits des dossiers à la recherche mémoire (chunks, match_chunks, /assistant) | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations, src/lib/ai | dep: -
