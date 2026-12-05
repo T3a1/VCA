@@ -45,8 +45,8 @@ export async function proxy(request: NextRequest) {
     connecte = !!user;
   }
 
-  // Les inscriptions publiques se font sans compte.
-  if (!connecte && !PUBLIC.includes(pathname) && !pathname.startsWith("/inscription/e/")) {
+  // Les inscriptions et pages d'événement publiques se consultent sans compte.
+  if (!connecte && !PUBLIC.includes(pathname) && !pathname.startsWith("/inscription/e/") && !pathname.startsWith("/agenda/e/")) {
     return NextResponse.redirect(new URL("/connexion", request.url));
   }
   return response;
