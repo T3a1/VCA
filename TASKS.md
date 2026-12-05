@@ -9,7 +9,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T06 | Espaces et assos : page espace, annuaire des assos, page asso, sélecteur d'asso | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T04, T05
 - [ ] T07 | Dashboard admin d'espace (assos, membres, passations en cours, événements à venir) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T06
 - [x] T08 | Lib IA serveur : client Claude, embeddings Voyage, recherche vectorielle (RPC match_chunks) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: T01, T02
-- [r] T09 | Cloud : dossiers par poste, upload vers Supabase Storage, liste des fichiers, droits par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T04, T05
+- [x] T09 | Cloud : dossiers par poste, upload vers Supabase Storage, liste des fichiers, droits par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: T04, T05
 - [x] T10 | Parsers d'import : PDF, DOCX, MD, export Discord JSON, WhatsApp .txt -> texte normalisé | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T01
 - [~] T11 | Masquage auto (IBAN, téléphones, emails, mots de passe, secrets) + rapport des éléments masqués | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T10
 - [ ] T12 | Pipeline d'ingestion : upload -> parse -> masque -> chunks + embeddings en base | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T08, T09, T11
