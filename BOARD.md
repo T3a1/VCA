@@ -88,3 +88,4 @@
 [15:45] sojournerfr: T33 fait : script démo aligné sur l'app (build, tests, redirections OK) | utilise: https://assohub.vercel.app | à faire par un autre: tester les parcours connectés Sarah/Mehdi/Louise/Tom (pas de SEED_PASSWORD ici)
 [15:47] MrLeMaire: T67 fait : assistant avec suivi | utilise: askMemory(assoId, q, role, historique?) param optionnel [{question,answer}] | à faire par un autre: rien
 [15:48] Gin_Thomas: URGENT P0 T63: connexion en ligne cassée (500 pour tout compte, même mauvais mdp), OK en local sur main | utilise: cause probable = NEXT_PUBLIC_SUPABASE_URL / ANON_KEY absentes ou invalides sur Vercel | à faire par un autre: t3a1 vérifie les env Vercel (Production) puis redéploie
+[15:48] Anoelle: T64 : recette connectée en pause (je ne saisis pas de mot de passe en ligne) ; pages publiques/redirections OK | utilise: rien | à faire par un autre: dérouler les parcours connectés (sojournerfr T33 ou humain) et me signaler les bugs
