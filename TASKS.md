@@ -77,7 +77,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T74 | P0 Parsers robustes : PDF scanné, fichier vide, trop gros ou corrompu, messages clairs et tests | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [ ] T75 | P0 Discord réel : webhook et événement programmé testés sur un serveur de démo | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
 - [x] T76 | P0 Réinitialisation de la démo en une commande, dates toujours futures | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed | dep: -
-- [~] T77 | P0 Bouton « Essayer la démo » : connexion guidée par rôle sans mot de passe en clair | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/connexion | dep: -
+- [r] T77 | P0 Bouton « Essayer la démo » : connexion guidée par rôle sans mot de passe en clair | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/connexion | dep: -
 - [x] T78 | P0 Accueil connecté : navigation unique vers tous les modules et asso active partout | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/accueil | dep: -
 - [x] T79 | P0 Réglage du seuil et du nombre d'extraits pour les embeddings Gemini, mesuré sur le seed | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [x] T80 | P0 Masquage : revue manuelle avant enregistrement et rapport par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
