@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import { Button, Envoyer, Input, Modal } from "@/components/ui";
-import { deplacerDocument, renommerDocument, supprimerDocument } from "./actions";
+import { SOURCES } from "@/lib/cloud/fichiers";
+import { deplacerDocument, renommerDocument, remplacerDocument, supprimerDocument } from "./actions";
 
-/** Renommer, déplacer ou supprimer un document (réservé au bureau). */
+/** Renommer, déplacer, remplacer ou supprimer un document (réservé au bureau). */
 export function Gerer({
   assoId,
   document,
@@ -80,6 +81,24 @@ export function Gerer({
             <Envoyer>Déplacer</Envoyer>
           </form>
           <p className="text-sm">Déplacer change qui peut lire le document, y compris via l’assistant.</p>
+
+          <form action={executer(remplacerDocument)} className="flex flex-wrap items-end gap-2">
+            <div className="min-w-0 flex-1">
+              <Input
+                id={`fichier-${document.id}`}
+                name="fichier"
+                type="file"
+                label="Nouvelle version"
+                accept={Object.keys(SOURCES).map((e) => `.${e}`).join(",")}
+                required
+              />
+            </div>
+            <Envoyer enCours="Envoi…">Remplacer</Envoyer>
+          </form>
+          <p className="text-sm">
+            L’ancienne version reste dans l’historique. Les données sensibles du nouveau fichier sont masquées
+            automatiquement, sans relecture.
+          </p>
 
           {confirme ? (
             <form action={executer(supprimerDocument)} className="flex flex-col gap-2">

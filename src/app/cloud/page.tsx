@@ -55,6 +55,15 @@ export default async function CloudPage({
       : { data: [], error: null };
   if (erreurDocs) throw new Error(`documents: ${erreurDocs.message}`);
 
+  // Erreur ignorée : tant que la migration n'est pas appliquée, la liste s'affiche sans historique.
+  const { data: versions } = documents.length
+    ? await supabase
+        .from("document_versions")
+        .select("id, document_id, titre, remplace_le")
+        .in("document_id", documents.map((d) => d.id))
+        .order("remplace_le", { ascending: false })
+    : { data: [] };
+
   const apercuId = params.apercu ?? params.doc;
   const { data: apercu } = apercuId
     ? await supabase
@@ -206,6 +215,27 @@ export default async function CloudPage({
                   />
                 )}
                 </div>
+                {versions?.some((v) => v.document_id === doc.id) && (
+                  <details className="w-full text-sm">
+                    <summary className="cursor-pointer font-semibold underline">Versions précédentes</summary>
+                    <ul className="mt-2 flex flex-col gap-2">
+                      {versions
+                        .filter((v) => v.document_id === doc.id)
+                        .map((v) => (
+                          <li key={v.id} className="border-t border-sable pt-2">
+                            <form action={telechargerFichier} className="flex flex-wrap items-center justify-between gap-2">
+                              <input type="hidden" name="asso" value={assoId} />
+                              <input type="hidden" name="version" value={v.id} />
+                              <span className="min-w-0 break-words">
+                                {v.titre} · remplacée le {new Date(v.remplace_le).toLocaleDateString("fr-FR")}
+                              </span>
+                              <Button variant="secondaire">Télécharger</Button>
+                            </form>
+                          </li>
+                        ))}
+                    </ul>
+                  </details>
+                )}
               </Card>
             ))}
           </section>

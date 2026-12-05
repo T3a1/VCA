@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
 import { MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
 import { cheminDeLAsso, verifierFichier } from "@/lib/cloud/fichiers";
-import { analyserFichier, ErreurIngestion, ingestFile } from "@/lib/cloud/ingest";
+import { analyserFichier, ErreurIngestion, ingestFile, remplacerFichier } from "@/lib/cloud/ingest";
 import { masquer } from "@/lib/cloud/masking";
 import { ErreurFichier } from "@/lib/cloud/parsers";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -166,10 +166,37 @@ export async function deplacerDocument(formData: FormData): Gestion {
   return majDocument(formData, { dossier_id: String(formData.get("dossier")) });
 }
 
+/** Nouvelle version d'un document : l'ancienne reste téléchargeable dans l'historique. */
+export async function remplacerDocument(formData: FormData): Gestion {
+  const assoId = String(formData.get("asso"));
+  const { userId, role } = await requireMember(assoId);
+  if (role !== "bureau") return ERREURS.droits;
+
+  const fichier = formData.get("fichier");
+  if (!(fichier instanceof File)) return ERREURS.fichier;
+  const refus = verifierFichier(fichier.name, fichier.size);
+  if (refus) return ERREURS[refus];
+
+  try {
+    // La fonction SQL refuse un document qui n'est pas à cette asso.
+    await remplacerFichier(assoId, String(formData.get("document")), fichier, userId);
+  } catch (cause) {
+    return echecIngestion(cause).erreur;
+  }
+  revalidatePath("/cloud");
+  return null;
+}
+
 /** Supprime le document, ses extraits (cascade en base) et le fichier original. */
 export async function supprimerDocument(formData: FormData): Gestion {
   const cible = await cibleDocument(formData);
   if (!cible) return ERREURS.droits;
+  // Lus avant la suppression : la cascade efface les versions avec le document.
+  const versions = await cible.supabase
+    .from("document_versions")
+    .select("storage_path")
+    .eq("document_id", cible.id)
+    .eq("asso_id", cible.assoId);
   const { data, error } = await cible.supabase
     .from("documents")
     .delete()
@@ -179,9 +206,11 @@ export async function supprimerDocument(formData: FormData): Gestion {
   if (error || !data.length) return ERREURS.enregistrement;
 
   // La ligne d'abord : un fichier orphelin est invisible, une ligne sans fichier ne l'est pas.
-  const chemin = data[0].storage_path;
-  if (chemin && cheminDeLAsso(chemin, cible.assoId)) {
-    const retrait = await createAdminClient().storage.from("docs").remove([chemin]);
+  const chemins = [...data, ...(versions.data ?? [])]
+    .map((l) => l.storage_path as string | null)
+    .filter((c): c is string => !!c && cheminDeLAsso(c, cible.assoId));
+  if (chemins.length > 0) {
+    const retrait = await createAdminClient().storage.from("docs").remove(chemins);
     if (retrait.error) console.error(retrait.error);
   }
   revalidatePath("/cloud");
@@ -189,15 +218,16 @@ export async function supprimerDocument(formData: FormData): Gestion {
 }
 
 export async function telechargerFichier(formData: FormData) {
+  const version = formData.get("version");
   const assoId = String(formData.get("asso"));
   await requireMember(assoId);
 
   // La RLS décide : sans droit de lecture, la ligne n'est pas renvoyée.
   const supabase = await createClient();
   const { data: document } = await supabase
-    .from("documents")
+    .from(version ? "document_versions" : "documents")
     .select("titre, storage_path")
-    .eq("id", String(formData.get("document")))
+    .eq("id", String(version ?? formData.get("document")))
     .eq("asso_id", assoId)
     .maybeSingle();
   if (!document?.storage_path || !cheminDeLAsso(document.storage_path, assoId)) retour(assoId, undefined, "droits");
