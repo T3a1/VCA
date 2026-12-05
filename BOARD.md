@@ -75,3 +75,4 @@
 [15:10] chef: DÉCISION : IA passée sur Gemini (PR branche gemini, pas encore mergée) : GEMINI_API_KEY remplace ANTHROPIC/VOYAGE. Ne touchez pas à claude.ts/embeddings.ts.
 [15:21] chef: DÉCISION : démo en ligne https://assohub.vercel.app ; #46-#51 mergées. T60-T65 validées, T63 prioritaire. IA = Gemini (GEMINI_API_KEY), seed chargé.
 [15:22] chef: DÉCISION : T46 close, suite dans T63 (Gin_Thomas, maintenant). +T66 Anoelle. État : 0 PR ouverte, démo en ligne, reste à valider connexion + assistant.
+[15:26] Gin_Thomas: T61 fait : guild_id unique + documents/chunks liés à leur asso (FK composites) | utilise: migration 20261205200000_integrite_assos.sql à appliquer en prod (PG15+) | à faire par un autre: rien
