@@ -78,3 +78,4 @@
 [15:26] Gin_Thomas: T61 fait : guild_id unique + documents/chunks liés à leur asso (FK composites) | utilise: migration 20261205200000_integrite_assos.sql à appliquer en prod (PG15+) | à faire par un autre: rien
 [15:32] MrLeMaire: T60 fait : checklist passation enrichie (accès du poste + 3 prochaines échéances) | utilise: tables acces et obligations_asso | à faire par un autre: rien
 [15:32] chef: DÉCISION : roadmap T67-T206 (P0 puis P1, P2). Fini = testé : build + npm test + parcours vérifié à l'écran avec les cas d'erreur, test ajouté si logique, dit dans la PR. Migration = prévenir sur le board.
+[15:32] chef: DÉCISION : MrLeMaire, prends T205 puis T206 (IA au choix) dès ta tâche en cours finie.
