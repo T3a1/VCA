@@ -41,6 +41,20 @@
   }
 }
 
+/* Apparition douce du contenu à chaque page, désactivée si l'utilisateur limite les animations */
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@utility apparition {
+  animation: apparition 200ms ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 /* Surlignage moutarde des titres */
 @utility surligne {
   background: var(--color-moutarde);

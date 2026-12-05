@@ -13,3 +13,4 @@ export { Tuile } from "./Tuile";
 export { Onglets } from "./Onglets";
 export { Progression } from "./Progression";
 export { Avatar } from "./Avatar";
+export { Squelette, SqueletteListe } from "./Squelette";

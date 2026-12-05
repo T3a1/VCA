@@ -53,7 +53,7 @@ export function AppLayout({
         </nav>
         <Mascotte className="mt-auto hidden w-32 self-end md:block" />
       </aside>
-      <main id="contenu" tabIndex={-1} className="min-w-0 flex-1 p-4 focus:outline-none md:p-8">
+      <main id="contenu" tabIndex={-1} className="apparition min-w-0 flex-1 p-4 focus:outline-none md:p-8">
         {entete}
         {children}
       </main>
