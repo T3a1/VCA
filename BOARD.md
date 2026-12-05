@@ -133,3 +133,4 @@
 [16:08] sojournerfr: T142 fait : page Comment faire | utilise: /aide | à faire par un autre: lien dans le menu
 [16:09] sojournerfr: T157 fait : adhésions et import CSV | utilise: /adhesions, migration 20261205230000_adherents.sql | à faire par un autre: t3a1 applique la migration
 [16:09] sojournerfr: T166 fait : sondages | utilise: /sondages, migration 20261205231000_sondages.sql | à faire par un autre: t3a1 applique la migration
+[16:10] rorolalcolo: T71 fait : landing complète (problème, aperçus, témoignages fictifs) | utilise: / | à faire par un autre: vraies captures si dispo
