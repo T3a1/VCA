@@ -238,4 +238,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T235 | P0 Modules (3/5) : store /modules façon Odoo, cartes par catégorie, installer et retirer (bureau) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/modules | dep: T234
 - [ ] T236 | P0 Modules (4/5) : menu, palette Ctrl+K et accueil construits depuis les modules installés | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T234
 - [ ] T237 | P1 Modules (5/5) : page « module non installé » qui bloque les routes et propose de l'activer | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/modules | dep: T234
-- [ ] T238 | (proposée) P1 Store : packs prêts à l'emploi selon le type d'asso (BDE, sport, solidaire) à la création | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T235
+- [ ] T238 | P1 Store : packs prêts à l'emploi selon le type d'asso (BDE, sport, solidaire) à la création | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T235
