@@ -47,3 +47,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T44 | (proposée) Brancher checkConflicts : alerte de conflit à la création d'un événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T17, T22
 - [ ] T45 | (proposée) Appliquer les droits des dossiers à la recherche mémoire (chunks, match_chunks, /assistant) | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations, src/lib/ai | dep: -
 - [ ] T46 | (proposée) Tester le Cloud sur la vraie base : dépôt, masquage, chunks, droits, accès, et corriger | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud, src/lib/cloud | dep: -
+- [ ] T47 | (proposée) Qualité de la démo IA : tester /assistant et la génération du wiki sur le seed, 10 questions de démo (budget gala, traiteur, procédure trésorerie…), ajuster prompts, seuil et nb de chunks | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
