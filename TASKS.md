@@ -130,7 +130,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T127 | P1 Détection des contradictions entre documents (montants, contacts, dates) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/coherence | dep: -
 - [ ] T128 | P1 Versions de documents : remplacer un fichier en gardant l'historique | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [ ] T129 | P1 Réunions (2/2) : compte rendu structuré par IA depuis des notes, décisions et actions | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/reunions | dep: -
-- [ ] T130 | P1 Assemblée générale : checklist, convocation, quorum et PV pré-rempli | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/ag | dep: -
+- [~] T130 | P1 Assemblée générale : checklist, convocation, quorum et PV pré-rempli | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/ag | dep: -
 - [ ] T131 | P1 Page d'inscription et d'invitation d'un nouveau membre | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/invitation | dep: -
 - [ ] T132 | P1 Performances : requêtes en trop, index et mise en cache, mesures avant et après | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/supabase | dep: -
 - [r] T133 | P1 Retour utile/inutile sur les réponses et liste des questions sans réponse | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
