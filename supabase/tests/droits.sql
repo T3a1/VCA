@@ -41,6 +41,7 @@ insert into assos (id, espace_id, nom, slug, type, discord_guild_id) values ('a9
 insert into documents (id, asso_id, dossier_id, titre, source) values ('f9000000-0000-0000-0000-000000000000', 'a9000000-0000-0000-0000-000000000000', 'd1000000-0000-0000-0000-000000000000', 'Intrus', 'note');
 insert into chunks (id, document_id, asso_id, contenu) values ('c9000000-0000-0000-0000-000000000000', 'f9000000-0000-0000-0000-000000000000', 'a1000000-0000-0000-0000-000000000000', 'x');
 \ir ../migrations/20261205200000_integrite_assos.sql
+\ir ../migrations/20261205210000_preuves_obligations.sql
 
 create schema t;
 grant usage on schema t to authenticated;
@@ -120,5 +121,8 @@ delete from dossiers where id = 'd9000000-0000-0000-0000-000000000000';
 select t.vrai((select asso_id is not null and dossier_id is null from documents where id = 'f9000000-0000-0000-0000-000000000000'), 'suppression du dossier casse le document');
 delete from assos where id = 'a9000000-0000-0000-0000-000000000000';
 delete from documents where id = 'f9000000-0000-0000-0000-000000000000';
+-- ===== T82 : la preuve reste dans le dossier de son asso =====
+insert into obligations_asso (asso_id, titre, echeance, preuve_path) values ('a1000000-0000-0000-0000-000000000000', 'AG', '2027-06-30', 'a1000000-0000-0000-0000-000000000000/preuves/x.pdf');
+select t.refuse($q$update obligations_asso set preuve_path = 'a2000000-0000-0000-0000-000000000000/preuves/x.pdf'$q$);
 \o
 select 'OK droits';

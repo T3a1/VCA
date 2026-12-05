@@ -14,21 +14,26 @@ export async function chargerObligations(membre: CurrentMember) {
   const { data: assos, error } = await requete.order("nom");
   if (error) throw new Error(`assos: ${error.message}`);
 
-  const { data: suivi, error: erreurSuivi } = await supabase
-    .from("obligations_asso")
-    .select("asso_id, titre, echeance, fait")
-    .in("asso_id", assos.map((a) => a.id));
-  if (erreurSuivi) throw new Error(`obligations: ${erreurSuivi.message}`);
+  const ids = assos.map((a) => a.id);
+  const lire = (colonnes: string) => supabase.from("obligations_asso").select(colonnes).in("asso_id", ids);
+  let reponse = await lire("asso_id, titre, echeance, fait, preuve_nom");
+  // Colonne absente tant que la migration des preuves n'est pas appliquée : page sans preuves.
+  const preuves = reponse.error?.code !== "42703";
+  if (!preuves) reponse = await lire("asso_id, titre, echeance, fait");
+  if (reponse.error) throw new Error(`obligations: ${reponse.error.message}`);
+  const suivi = reponse.data as unknown as { asso_id: string; titre: string; echeance: string; fait: boolean; preuve_nom?: string | null }[];
 
   const aujourdhui = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
   return assos.map((asso) => ({
     ...asso,
+    preuves,
     lignes: obligationsPour(asso.type as TypeAsso)
       .map((o) => {
         const date = echeance(o.mois, aujourdhui);
-        const fait = suivi.some((s) => s.asso_id === asso.id && s.titre === o.titre && s.echeance === date && s.fait);
+        const ligne = suivi.find((s) => s.asso_id === asso.id && s.titre === o.titre && s.echeance === date);
+        const fait = !!ligne?.fait;
         const reste = Math.round((Date.parse(date) - Date.parse(aujourdhui)) / JOUR);
-        return { ...o, date, fait, reste, urgente: !fait && reste <= PROCHE };
+        return { ...o, date, fait, reste, urgente: !fait && reste <= PROCHE, preuve: ligne?.preuve_nom ?? null };
       })
       .sort((a, b) => a.date.localeCompare(b.date)),
   }));
