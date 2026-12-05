@@ -41,5 +41,5 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T38 | (bonus) Stats de l'espace (activité, docs, événements par asso) | pour: - | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T07
 - [x] T39 | annulée (doublon de T27, utiliser seed/docs) | pour: Gin_Thomas | modèle: haiku | skill: - | zone: demo/fixtures | dep: -
 - [ ] T40 | Tests du parcours import : parse + masquage sur les fichiers seed/docs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T11
-- [r] T41 | Aligner slides et script de démo (docs/pitch) après relecture | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: T29, T31
+- [x] T41 | Aligner slides et script de démo (docs/pitch) après relecture | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: T29, T31
 - [ ] T42 | (proposée) Finition UI : page 404, écran d'erreur et chargement dans la DA, favicon | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app (racine) | dep: T04
