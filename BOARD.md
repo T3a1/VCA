@@ -24,3 +24,4 @@
 [13:04] MrLeMaire: T16: askMemory(assoId, question) exporté par '@/lib/ai' -> {answer, sources:[{documentId,title,excerpt}]} ; page /assistant
 [13:05] Anoelle: T17 en PR: routes /evenements, /evenements/nouveau, /evenements/[id] ; checkConflicts (T22) pas encore branché
 [13:05] Gin_Thomas: T09 en PR : page /cloud?asso=<id> (lien nav espaces) ; next.config.ts modifié (bodySizeLimit 4.5mb) ; non testé sur vraie base
+[13:06] MrLeMaire: T15: /wiki et /wiki/[id] ; les sources pointent vers /cloud?doc=<documentId> (Cloud : prévoir ce paramètre)
