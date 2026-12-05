@@ -4,11 +4,11 @@
 drop policy if exists chunks_read on chunks;
 create policy chunks_read on chunks for select using (
   public.is_bureau(asso_id)
-  or (public.can_read_asso(asso_id) and exists (
+  or (public.can_read_asso(chunks.asso_id) and exists (
     select 1 from documents d
     left join dossiers ds on ds.id = d.dossier_id
-    where d.id = document_id
-      and (d.dossier_id is null or public.my_role(asso_id) = any (ds.roles_lecture))
+    where d.id = chunks.document_id
+      and (d.dossier_id is null or public.my_role(chunks.asso_id) = any (ds.roles_lecture))
   ))
 );
 
