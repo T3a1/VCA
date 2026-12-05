@@ -200,3 +200,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T197 | P2 Icônes et illustrations de mascottes pour les nouveaux modules | pour: rorolalcolo | modèle: sonnet | skill: - | zone: public | dep: -
 - [ ] T198 | P2 Application installable avec page hors ligne | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/hors-ligne | dep: -
 - [ ] T199 | P2 OCR des images et PDF scannés via Gemini, avec masquage appliqué | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud/ocr | dep: -
+- [ ] T200 | P2 Questions fréquentes des nouveaux élus et fiches pratiques loi 1901 | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/guide | dep: -
