@@ -52,6 +52,11 @@ export default async function PageEvenement({
         {evenement.description && <p className="whitespace-pre-line">{evenement.description}</p>}
       </Card>
       <LiensAgenda evenement={evenement} />
+      {Date.parse(evenement.debut) <= Date.now() && (
+        <Link href={`/evenements/${evenement.id}/bilan`} className="font-semibold text-terracotta underline">
+          Bilan de l’événement
+        </Link>
+      )}
       {discord && <p className="font-semibold text-terracotta">{retours[discord]}</p>}
       {publie && <Badge ton="sauge" className="self-start">Publié sur Discord</Badge>}
       {gere && !publie && publicationManquantes().length > 0 && (
