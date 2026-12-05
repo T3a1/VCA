@@ -13,6 +13,7 @@ export const LIENS = [
   { href: "/taches", label: "Tâches" },
   { href: "/entraide", label: "Entraide" },
   { href: "/demandes", label: "Demandes" },
+  { href: "/annonces", label: "Annonces" },
   { href: "/passation", label: "Passation" },
   { href: "/brief", label: "Brief" },
   { href: "/journal", label: "Journal" },

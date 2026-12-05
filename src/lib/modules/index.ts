@@ -36,6 +36,7 @@ export const MODULES: Module[] = [
   { id: "notifications", nom: "Notifications", description: "Ce qui demande votre attention.", icone: "alerte", categorie: "socle", routes: ["/notifications"] },
   { id: "espaces", nom: "Espace", description: "L'espace et ses associations.", icone: "personnes", categorie: "socle", routes: ["/espaces"] },
   { id: "cloud", nom: "Cloud", description: "Documents classés par poste, masqués à l'import.", icone: "dossier", categorie: "socle", routes: ["/cloud"] },
+  { id: "annonces", nom: "Annonces", description: "Les messages de l’espace à toutes les assos.", icone: "message", categorie: "socle", routes: ["/annonces"] },
   { id: "aide", nom: "Aide", description: "Prendre en main l'application.", icone: "livre", categorie: "socle", routes: ["/aide", "/sante"] },
   { id: "modules", nom: "Modules", description: "Le store : installer ou retirer des modules.", icone: "plus", categorie: "socle", routes: ["/modules"] },
 
