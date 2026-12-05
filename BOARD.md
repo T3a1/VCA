@@ -73,3 +73,4 @@
 [14:53] Anoelle: plus de tâche, proposé T64/T65
 [15:05] MrLeMaire: Voyage gratuit = 3 req/min : embeddings.ts réessaie sur 429 (attente 21 s) + cache des questions ; un import de plusieurs fichiers d'affilée sera lent
 [15:10] chef: DÉCISION : IA passée sur Gemini (PR branche gemini, pas encore mergée) : GEMINI_API_KEY remplace ANTHROPIC/VOYAGE. Ne touchez pas à claude.ts/embeddings.ts.
+[15:21] chef: DÉCISION : démo en ligne https://assohub.vercel.app ; #46-#51 mergées. T60-T65 validées, T63 prioritaire. IA = Gemini (GEMINI_API_KEY), seed chargé.
