@@ -35,7 +35,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T32 | Landing publique Passation (accroche, modules, CTA connexion démo) | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public) | dep: T04
 - [ ] T33 | Test manuel du parcours de démo complet en ligne + bugs sur le board (samedi 23h) | pour: sojournerfr | modèle: haiku | skill: - | zone: - | dep: T12, T15, T16, T18, T22, T28
 - [ ] T34 | Vidéo de démo de secours (lien non répertorié) | pour: rorolalcolo | modèle: haiku | skill: - | zone: - | dep: T33
-- [ ] T35 | (P2) Finition design : passe DA sur toutes les pages + responsive | pour: - | modèle: sonnet | skill: - | zone: src/components/ui | dep: T33
+- [ ] T35 | Polish DA + responsive mobile de toutes les pages (landing, espaces, cloud, wiki, assistant, événements, calendrier) | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui, src/app/(public) | dep: -
 - [x] T36 | (bonus) Bot Discord qui répond depuis la mémoire de l'asso | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T16, T18
 - [ ] T37 | (bonus) Export PDF du guide de passation | pour: - | modèle: sonnet | skill: - | zone: src/app/passation | dep: T25
 - [x] T38 | (bonus) Stats de l'espace (activité, docs, événements par asso) | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T07
