@@ -60,6 +60,26 @@ export default async function Dashboard({ params }: { params: Promise<{ espace: 
     .sort((x, y) => y.recent - x.recent || y.docs + y.evts - (x.docs + x.evts));
   const maxActivite = Math.max(1, ...stats.map((s) => s.recent));
 
+  const lignes = stats.map((s) => {
+    const nb = tous.data!.filter((m) => m.asso_id === s.a.id).length;
+    const risques = [
+      nb === 0 ? "aucun membre" : nb === 1 && "un seul membre",
+      s.recent === 0 && "aucune activité depuis 30 j",
+      passations.data!.some((p) => p.asso_id === s.a.id && !p.entrant) && "passation sans repreneur",
+    ].filter((r): r is string => !!r);
+    return { ...s, nb, risques };
+  });
+  const aRisque = lignes.filter((l) => l.risques.length).sort((x, y) => y.risques.length - x.risques.length);
+
+  // Une cellule commençant par = + - @ serait lue comme une formule par le tableur.
+  const cellule = (v: string | number) => `"${String(v).replace(/^[=+\-@\t\r]/, "'$&").replaceAll('"', '""')}"`;
+  const csv = [
+    ["Asso", "Type", "Membres", "Documents", "Événements", "Activité 30 j", "Risques"],
+    ...lignes.map((l) => [l.a.nom, l.a.type, l.nb, l.docs, l.evts, l.recent, l.risques.join(", ")]),
+  ]
+    .map((l) => l.map(cellule).join(";"))
+    .join("\r\n");
+
   return (
     <>
       <Link href={`/espaces/${espace.slug}`} className="text-sm underline">
@@ -77,6 +97,31 @@ export default async function Dashboard({ params }: { params: Promise<{ espace: 
           </Card>
         ))}
       </div>
+
+      <a
+        href={`data:text/csv;charset=utf-8,${encodeURIComponent("\uFEFF" + csv)}`}
+        download={`assos-${espace.slug}.csv`}
+        className="mt-4 inline-block font-semibold underline"
+      >
+        Exporter en CSV
+      </a>
+
+      <h2 className="mt-8 text-2xl">Assos à risque</h2>
+      <Card className="mt-4">
+        {aRisque.length === 0 && <p>Aucune asso à risque.</p>}
+        <ul className="flex flex-col gap-2">
+          {aRisque.map(({ a, risques }) => (
+            <li key={a.id} className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold">{a.nom}</span>
+              {risques.map((r) => (
+                <Badge key={r} ton="moutarde">
+                  {r}
+                </Badge>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </Card>
 
       <h2 className="mt-8 text-2xl">Assos</h2>
       <Card className="mt-4">
