@@ -29,6 +29,9 @@ export default async function PageEspace({ params }: { params: Promise<{ espace:
         </>
       )}
       <h2 className="mt-8 text-2xl">Annuaire des assos</h2>
+      <Link href="/espaces/nouveau" className="mt-2 inline-block font-semibold underline">
+        Démarrer une asso →
+      </Link>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {annuaire.map((a) => (
           <li key={a.id}>

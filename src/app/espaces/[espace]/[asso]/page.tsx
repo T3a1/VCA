@@ -3,9 +3,17 @@ import { notFound } from "next/navigation";
 import { Badge, Card } from "@/components/ui";
 import { getContexte } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
+import { PremiersPas } from "../../PremiersPas";
 import { TableauDeBord } from "../../TableauDeBord";
 
-export default async function PageAsso({ params }: { params: Promise<{ espace: string; asso: string }> }) {
+export default async function PageAsso({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ espace: string; asso: string }>;
+  searchParams: Promise<{ demarrage?: string }>;
+}) {
+  const { demarrage } = await searchParams;
   const { espace: espaceSlug, asso: assoSlug } = await params;
   const { espaces, assos } = await getContexte();
   const espace = espaces.find((e) => e.slug === espaceSlug);
@@ -31,6 +39,7 @@ export default async function PageAsso({ params }: { params: Promise<{ espace: s
       <p className="mt-3">
         <Badge>{asso.type}</Badge> {asso.description}
       </p>
+      {demarrage && <PremiersPas />}
       <TableauDeBord assoId={asso.id} />
       <h2 className="mt-8 text-2xl">Membres</h2>
       <Card className="mt-4">

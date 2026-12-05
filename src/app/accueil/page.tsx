@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Cadre } from "@/app/accueil/Cadre";
 import { Card } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
@@ -17,7 +18,8 @@ const MODULES = [
 ];
 
 export default async function Accueil() {
-  const { active } = await getContexte();
+  const { active, membres } = await getContexte();
+  if (membres.length === 0) redirect("/espaces/nouveau");
   await requireMember(active?.id);
   return (
     <Cadre>
