@@ -63,3 +63,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T60 | (proposée) Passation : checklist enrichie avec les accès à transférer et les obligations à venir de l'asso pour le poste | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: -
 - [ ] T61 | (proposée) Durcir les restes de T53 : discord_guild_id unique, documents/chunks liés à la même asso | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations | dep: T53
 - [ ] T62 | (proposée) Wiki : recherche par mot-clé dans la liste et bouton « Demander à l'assistant » sur chaque fiche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
+- [ ] T63 | (proposée) Vérifier en ligne le parcours démo complet (connexion, dépôt, masquage, assistant, conflit) et corriger | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: T03
