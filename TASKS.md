@@ -123,3 +123,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T120 | P1 Centre de notifications dans l'application | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/notifications/centre | dep: -
 - [ ] T121 | P1 Frise des décisions de l'asso extraite des comptes rendus, avec sources | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki/decisions | dep: -
 - [ ] T122 | P1 Journal d'activité (qui a déposé, supprimé, transféré) avec RLS | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/journal | dep: -
+- [ ] T123 | P1 Réunions (1/2) : migration et ordre du jour avec RLS, SQL à signaler au chef | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/reunions | dep: -
