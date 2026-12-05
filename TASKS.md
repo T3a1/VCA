@@ -161,7 +161,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T158 | P1 Vidéo teaser de 45 secondes avec sous-titres | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [x] T159 | P1 Paramètres d'asso : logo, description, webhook Discord testable | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/parametres | dep: -
 - [x] T160 | P2 Modèles de courriers et mails générés depuis la mémoire (mairie, partenaire, traiteur) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant/modeles | dep: -
-- [ ] T161 | P2 Liens de partage temporaires d'un document au sein de l'espace | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/partage | dep: -
+- [x] T161 | P2 Liens de partage temporaires d'un document au sein de l'espace | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/partage | dep: -
 - [x] T162 | P2 Réservation de salles et lieux avec détection de conflit | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier/lieux | dep: -
 - [x] T163 | P2 Quiz d'intégration généré pour chaque poste à partir de la mémoire | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/quiz | dep: -
 - [ ] T164 | P2 RGPD : export des données d'une asso et suppression de compte | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/compte | dep: -
