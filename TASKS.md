@@ -88,7 +88,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T85 | P0 Quotas Gemini : file d'attente, nouvel essai et message clair quand la limite est atteinte | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T86 | P0 Isolation entre assos testée sur la vraie base (comptes foot, solidaire, BDE) et corrigée | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/tests | dep: -
 - [ ] T87 | P0 Rappels J-7/J-1 : test déclenchable, journal des envois, aucun doublon | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/api/discord/rappels | dep: -
-- [r] T88 | P0 Données de démo : 3 ans d'historique supplémentaire pour questions comparatives | pour: sojournerfr | modèle: sonnet | skill: - | zone: seed/docs | dep: -
+- [x] T88 | P0 Données de démo : 3 ans d'historique supplémentaire pour questions comparatives | pour: sojournerfr | modèle: sonnet | skill: - | zone: seed/docs | dep: -
 - [ ] T89 | P0 Navigation mobile : menu repliable et pages utilisables à 360 px | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [x] T90 | P0 Invitations de membres et changement de rôle par le bureau | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [x] T91 | P0 Génération du wiki complète et idempotente (pas de doublons, mise à jour des fiches) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
