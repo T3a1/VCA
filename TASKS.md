@@ -121,3 +121,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T118 | P1 Mandats et élections : dates, composition du bureau, historique des anciens | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/mandats | dep: -
 - [ ] T119 | P1 Visite guidée interactive à la première connexion | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/visite | dep: -
 - [ ] T120 | P1 Centre de notifications dans l'application | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/notifications/centre | dep: -
+- [ ] T121 | P1 Frise des décisions de l'asso extraite des comptes rendus, avec sources | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki/decisions | dep: -
