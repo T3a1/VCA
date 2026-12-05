@@ -14,17 +14,32 @@ const SEUIL = 0.15;
 const NB_CHUNKS = 8;
 
 /** Contrat partagé : réponse sourcée depuis la mémoire d'une asso. Serveur uniquement : `role` limite les dossiers consultés. */
-export async function askMemory(assoId: string, question: string, role: LecteurRole): Promise<MemoryAnswer> {
-  const chunks = (await searchChunks(assoId, question, role, NB_CHUNKS)).filter((c) => c.similarity >= SEUIL);
+export type EchangePrecedent = { question: string; answer: string };
+
+export async function askMemory(
+  assoId: string,
+  question: string,
+  role: LecteurRole,
+  historique: EchangePrecedent[] = [],
+): Promise<MemoryAnswer> {
+  const recents = historique.slice(-3);
+  // Question de suivi (« et en 2025 ? ») : on ajoute la question précédente pour retrouver les bons extraits.
+  const requete = recents.length ? `${recents[recents.length - 1].question}\n${question}` : question;
+  const chunks = (await searchChunks(assoId, requete, role, NB_CHUNKS)).filter((c) => c.similarity >= SEUIL);
   if (chunks.length === 0) {
     return { answer: "Je n'ai rien trouvé dans les documents de l'asso à ce sujet.", sources: [] };
   }
 
+  const conversation = recents.length
+    ? `Conversation précédente (pour comprendre la question, les faits viennent des extraits) :\n${recents
+        .map((e) => `Q : ${e.question}\nR : ${e.answer.slice(0, 500)}`)
+        .join("\n")}\n\n`
+    : "";
   const extraits = chunks.map((c, i) => `[${i + 1}] (${c.titre})\n${c.contenu}`).join("\n\n");
   const answer = await askClaude({
     system: SYSTEM,
     maxTokens: 700,
-    messages: [{ role: "user", content: `Question : ${question}\n\nExtraits :\n\n${extraits}` }],
+    messages: [{ role: "user", content: `${conversation}Question : ${question}\n\nExtraits :\n\n${extraits}` }],
   });
 
   // Accepte [2], [1, 2, 3] et [1][3].

@@ -26,7 +26,10 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
     if (!q || attente) return;
     setQuestion("");
     demarrer(async () => {
-      const res = await poserQuestion(q);
+      const res = await poserQuestion(
+        q,
+        echanges.flatMap((x) => (x.reponse ? [{ question: x.question, answer: x.reponse.answer }] : [])),
+      );
       setEchanges((prev) => [
         ...prev,
         "error" in res ? { question: q, erreur: res.error } : { question: q, reponse: res },
@@ -87,6 +90,11 @@ export function Chat({ questionInitiale = "" }: { questionInitiale?: string }) {
           />
         </div>
         <Button disabled={attente || !question.trim()}>Demander</Button>
+        {echanges.length > 0 && (
+          <Button type="button" variant="secondaire" disabled={attente} onClick={() => setEchanges([])}>
+            Nouvelle conversation
+          </Button>
+        )}
       </form>
     </div>
   );
