@@ -2,6 +2,12 @@
 
 const API = "https://discord.com/api/v10";
 
+/** Variables absentes parmi celles demandées : pour dire clairement ce qui reste à configurer. */
+export const manquantes = (...noms: string[]) => noms.filter((n) => !process.env[n]);
+
+export const publicationManquantes = () =>
+  manquantes("DISCORD_WEBHOOK_URL", "DISCORD_BOT_TOKEN", "DISCORD_GUILD_ID");
+
 export type EvenementDiscord = {
   titre: string;
   description: string | null;

@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { requireMember } from "@/lib/auth";
 import { analyserCreneau } from "@/lib/calendrier";
-import { creerEvenementProgramme, envoyerMessage } from "@/lib/discord";
+import { creerEvenementProgramme, envoyerMessage, publicationManquantes } from "@/lib/discord";
 import { COOKIE_ASSO, getContexte } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { formaterPeriode, parisVersIso } from "./dates";
@@ -126,5 +126,5 @@ export async function publierSurDiscord(id: string) {
     }
   }
 
-  retour(echec ? "echec" : "ok");
+  retour(!echec ? "ok" : publicationManquantes().length ? "config" : "echec");
 }

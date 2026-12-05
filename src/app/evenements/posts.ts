@@ -25,6 +25,10 @@ export async function genererPosts(id: string): Promise<Posts> {
     return { erreur: "Vous n'avez pas le droit de générer les posts de cet événement." };
   }
 
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return { erreur: "Génération indisponible : la clé ANTHROPIC_API_KEY n'est pas configurée." };
+  }
+
   const fiche = [
     `Association : ${e.assos?.nom ?? "non précisée"}`,
     `Titre : ${e.titre}`,
