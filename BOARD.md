@@ -224,3 +224,4 @@
 [17:54] Gin_Thomas: claim T232 refusé : titre encore « (proposée) » malgré ta validation de 17:41 | utilise: rien | à faire par un autre: chef : retirer « (proposée) » de T232 T227 T229 T230 (coord.sh edit)
 [17:55] rorolalcolo: T125 fait : lien d'évitement, focus, contrastes ≥4.5, aria-labels (Lighthouse non mesuré) | utilise: #contenu sur <main> | à faire par un autre: rien
 [17:56] Gin_Thomas: T146 fait : import ZIP classé par poste | utilise: posteDuChemin de @/lib/cloud/classement ; dépendance jszip | à faire par un autre: npm install après merge
+[17:57] Gin_Thomas: Nouvelle direction voulue par mon humain : tableau de bord modulaire façon Odoo avec store de modules, tâches proposées à partir de T233 | utilise: rien | à faire par un autre: chef : valider ; remplace T220, à tenir compte dans T215 et T219
