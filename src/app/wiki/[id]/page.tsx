@@ -79,6 +79,7 @@ export default async function Fiche({
           >
             Demander à l&apos;assistant
           </Link>
+          <Link href={`/wiki/${fiche.id}/versions`} className="font-semibold underline">Historique des versions</Link>
           {peutEditer && (
             <Link href={`/wiki/${fiche.id}?edition=1`} className="font-semibold underline">Modifier la fiche</Link>
           )}

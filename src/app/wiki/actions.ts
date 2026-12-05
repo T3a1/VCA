@@ -39,3 +39,18 @@ export async function regenererWiki() {
   revalidatePath("/wiki");
   redirect("/wiki");
 }
+
+/** Remet une ancienne version de la fiche (la version actuelle est archivée par le trigger). */
+export async function restaurerVersion(versionId: string) {
+  const membre = await requireMember((await getAssoActive())?.id);
+  if (!PEUT_ECRIRE.includes(membre.role)) redirect("/wiki");
+  const supabase = await createClient();
+  const { data: v } = await supabase.from("wiki_versions").select("fiche_id, titre, contenu").eq("id", versionId).maybeSingle();
+  if (!v) redirect("/wiki");
+  await supabase
+    .from("wiki_fiches")
+    .update({ titre: v.titre, contenu: v.contenu, genere_par_ia: false, updated_by: membre.userId, updated_at: new Date().toISOString() })
+    .eq("id", v.fiche_id);
+  revalidatePath("/wiki");
+  redirect(`/wiki/${v.fiche_id}`);
+}
