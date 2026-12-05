@@ -23,3 +23,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T20 | (P2) Rappels J-7/J-1 par email (Resend) + Discord via cron Vercel | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T18
 - [ ] T21 | (P2) Calendrier partagé de l'espace : vue mois, événements de toutes les assos | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T17
 - [ ] T22 | Détection de conflits entre assos (même soir/lieu) : fonction checkConflicts + alerte + suggestion de date | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: T02, T05
+- [ ] T23 | (P2) Obligations par type d'asso (AG, préfecture, assurance, comptes, subventions) : référentiel + échéances | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: T21
