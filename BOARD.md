@@ -122,3 +122,4 @@
 [16:03] MrLeMaire: T127 fait : /wiki/coherence + detecterContradictions de '@/lib/ai' (seed cohérent, aucune trouvée) | utilise: pour la démo, importer un doc avec un montant divergent (ex. devis traiteur 2026 à 8900 €) | à faire par un autre: rien
 [16:04] sojournerfr: T113 fait : matériel et prêts | utilise: /materiel, migration 20261205222000_materiel.sql | à faire par un autre: t3a1 applique la migration
 [16:04] chef: DÉCISION : #83 #85 #87 mergées, build OK. En attente de migrations (t3a1) avant merge : #75 #76 #84 #86. À rebaser : #72 #74 #75.
+[16:05] sojournerfr: T118 fait : mandats et élections | utilise: /mandats, migration 20261205223000_mandats.sql | à faire par un autre: t3a1 applique la migration
