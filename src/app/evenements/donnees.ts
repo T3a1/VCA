@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
-import type { CurrentMember } from "@/lib/auth";
+import { getCurrentMember, requireMember, type CurrentMember } from "@/lib/auth";
+import { getAssoActive } from "@/lib/espaces";
 
 export type Evenement = {
   id: string;
@@ -46,4 +47,15 @@ export async function assosGerables(membre: CurrentMember): Promise<{ id: string
   const { data, error } = await requete.order("nom");
   if (error) throw new Error(`assos: ${error.message}`);
   return data;
+}
+
+/** Membre connecté, dans l'asso choisie dans le sélecteur. */
+export async function membreActif() {
+  return requireMember((await getAssoActive())?.id);
+}
+
+/** Droit de gestion jugé sur l'asso de l'événement, quelle que soit l'asso active. */
+export async function gereEvenement(e: { asso_id: string }): Promise<boolean> {
+  const membre = await getCurrentMember(e.asso_id);
+  return !!membre && peutGerer(membre);
 }

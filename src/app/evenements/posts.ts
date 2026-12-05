@@ -3,7 +3,7 @@
 import { askClaude } from "@/lib/ai";
 import { requireMember } from "@/lib/auth";
 import { formaterPeriode } from "./dates";
-import { assosGerables, lireEvenement } from "./donnees";
+import { gereEvenement, lireEvenement } from "./donnees";
 
 export type Posts = { instagram?: string; linkedin?: string; erreur?: string };
 
@@ -19,10 +19,9 @@ Réponds uniquement avec, dans l'ordre :
 Pas de titre ni de markdown.`;
 
 export async function genererPosts(id: string): Promise<Posts> {
-  const membre = await requireMember();
+  await requireMember();
   const e = await lireEvenement(id);
-  const assos = await assosGerables(membre);
-  if (!e || !assos.some((a) => a.id === e.asso_id)) {
+  if (!e || !(await gereEvenement(e))) {
     return { erreur: "Vous n'avez pas le droit de générer les posts de cet événement." };
   }
 

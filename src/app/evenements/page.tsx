@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Badge, Card } from "@/components/ui";
-import { requireMember } from "@/lib/auth";
 import { formaterPeriode } from "./dates";
-import { listerEvenements, peutGerer, type Evenement } from "./donnees";
+import { listerEvenements, membreActif, peutGerer, type Evenement } from "./donnees";
 
 function Liste({ titre, evenements }: { titre: string; evenements: Evenement[] }) {
   return (
@@ -28,7 +27,7 @@ function Liste({ titre, evenements }: { titre: string; evenements: Evenement[] }
 }
 
 export default async function PageEvenements() {
-  const membre = await requireMember();
+  const membre = await membreActif();
   const tous = await listerEvenements(membre.espaceId);
   const maintenant = Date.now();
   const aVenir = tous.filter((e) => Date.parse(e.fin) >= maintenant);
