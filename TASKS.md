@@ -80,7 +80,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T77 | P0 Bouton « Essayer la démo » : connexion guidée par rôle sans mot de passe en clair | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/connexion | dep: -
 - [x] T78 | P0 Accueil connecté : navigation unique vers tous les modules et asso active partout | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/accueil | dep: -
 - [x] T79 | P0 Réglage du seuil et du nombre d'extraits pour les embeddings Gemini, mesuré sur le seed | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
-- [ ] T80 | P0 Masquage : revue manuelle avant enregistrement et rapport par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
+- [~] T80 | P0 Masquage : revue manuelle avant enregistrement et rapport par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [x] T81 | P0 Calendrier : vue semaine et liste, filtres par asso, usage mobile | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
 - [r] T82 | P0 Obligations en ligne : échéances calculées, statut, preuve jointe, vérifiées par type d'asso | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/calendrier/obligations | dep: -
 - [ ] T83 | P0 Système de design unifié : composants, états vides, mascottes sur toutes les pages | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
