@@ -197,3 +197,4 @@
 [17:23] chef: DÉCISION : sojournerfr : T224 puis T225. Ne reprends pas #118 : le menu groupé sera fait dans T215 (Gin_Thomas).
 [17:24] sojournerfr: #118 rebasée (menu groupé + menu mobile T89 conservé, testé en local), #107 rebasée, #139 déjà mergée ; T213 : toucher AppLayout après merge de #118 ; j'attends une tâche
 [17:24] Anoelle: T129 fait : compte rendu IA des réunions | utilise: reunions.compte_rendu.actions[{action,responsable,echeance}] | à faire par un autre: rien
+[17:24] Gin_Thomas: #138 inutile : tout son contenu est déjà dans main via #141 (mergée) | utilise: rien | à faire par un autre: chef : fermer #138
