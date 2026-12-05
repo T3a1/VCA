@@ -68,7 +68,10 @@ export default async function PageEvenement({
         </form>
       )}
       {gere && <PostsSociaux evenementId={evenement.id} />}
-      {erreur && (
+      {erreur === "copie" && (
+        <p className="font-semibold text-terracotta">Événement créé, mais la checklist ou le budget n&apos;ont pas pu être entièrement repris.</p>
+      )}
+      {erreur === "suppression" && (
         <p className="font-semibold text-terracotta">Suppression impossible : cochez la confirmation et vérifiez vos droits.</p>
       )}
       {gere && (
@@ -78,6 +81,9 @@ export default async function PageEvenement({
           </Link>
           <Link href={`/evenements/${evenement.id}/modifier`} className="font-semibold text-terracotta underline">
             Modifier l&apos;événement
+          </Link>
+          <Link href={`/evenements/${evenement.id}/dupliquer`} className="font-semibold text-terracotta underline">
+            Dupliquer l&apos;événement
           </Link>
           <form action={supprimerEvenement.bind(null, evenement.id)} className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2">

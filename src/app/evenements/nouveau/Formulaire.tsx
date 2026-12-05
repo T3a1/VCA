@@ -36,6 +36,7 @@ export function Formulaire({
       <Card ombre>
         <form key={envoi} action={envoyer} className="flex flex-col gap-4">
           <input type="hidden" name="id" value={initial.id ?? ""} />
+          <input type="hidden" name="source" value={initial.source ?? ""} />
           <label className="flex flex-col gap-1 text-sm font-semibold">
             Association
             <select name="asso_id" defaultValue={v.asso_id} className={champ}>

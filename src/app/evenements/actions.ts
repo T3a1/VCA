@@ -8,6 +8,7 @@ import { creerEvenementProgramme, envoyerMessage, publicationManquantes } from "
 import { createClient } from "@/lib/supabase/server";
 import { formaterPeriode, isoVersParis, parisVersIso } from "./dates";
 import { gereEvenement, lireEvenement } from "./donnees";
+import { copierPreparation } from "./duplication";
 
 export type EtatCreation = {
   erreur?: "droits" | "champs" | "dates" | "enregistrement";
@@ -18,7 +19,7 @@ export type EtatCreation = {
 export async function enregistrerEvenement(_etat: EtatCreation, formData: FormData): Promise<EtatCreation> {
   const champ = (nom: string) => String(formData.get(nom) ?? "").trim();
   const valeurs = Object.fromEntries(
-    ["id", "asso_id", "titre", "lieu", "debut", "fin", "description"].map((n) => [n, champ(n)]),
+    ["id", "source", "asso_id", "titre", "lieu", "debut", "fin", "description"].map((n) => [n, champ(n)]),
   );
   const echec = (erreur: EtatCreation["erreur"]): EtatCreation => ({ erreur, valeurs });
 
@@ -30,7 +31,10 @@ export async function enregistrerEvenement(_etat: EtatCreation, formData: FormDa
   const id = champ("id");
   const existant = id ? await lireEvenement(id) : null;
   if (id && !existant) return echec("droits");
-  const assoId = existant?.asso_id ?? champ("asso_id");
+  // Duplication : le nouvel événement reste dans l'asso de celui qu'on reconduit.
+  const source = !id && champ("source") ? await lireEvenement(champ("source")) : null;
+  if (!id && champ("source") && !source) return echec("droits");
+  const assoId = existant?.asso_id ?? source?.asso_id ?? champ("asso_id");
   const membre = await requireMember(assoId);
   if (!(await gereEvenement({ asso_id: assoId }))) return echec("droits");
 
@@ -82,8 +86,17 @@ export async function enregistrerEvenement(_etat: EtatCreation, formData: FormDa
   const { data, error } = await requete.select("id").single();
   if (error) return echec("enregistrement");
 
+  // L'événement existe déjà : un échec de copie se signale sans inviter à le recréer.
+  let suite = "";
+  if (source) {
+    await copierPreparation(source, { id: data.id, assoId, debut }).catch((cause) => {
+      console.error(cause);
+      suite = "?erreur=copie";
+    });
+  }
+
   revalidatePath("/evenements");
-  redirect(`/evenements/${data.id}`);
+  redirect(`/evenements/${data.id}${suite}`);
 }
 
 export async function supprimerEvenement(id: string, formData: FormData) {
