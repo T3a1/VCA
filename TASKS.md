@@ -106,7 +106,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T103 | P0 Partenaires (2/2) : relances, contreparties, échéances de conventions | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/partenaires | dep: -
 - [x] T104 | P0 README final : captures, architecture, installation, équipe, limites | pour: rorolalcolo | modèle: sonnet | skill: - | zone: README.md | dep: -
 - [x] T105 | P0 Page de santé : base, clé IA, Discord, avec diagnostic réservé à l'admin | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/api/sante | dep: -
-- [r] T106 | P0 Dossier de rendu : 3 liens vérifiés en navigation privée, repo public, sans secret | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/rendu | dep: -
+- [x] T106 | P0 Dossier de rendu : 3 liens vérifiés en navigation privée, repo public, sans secret | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/rendu | dep: -
 - [r] T107 | P1 Résumé automatique de chaque document importé, affiché dans le wiki et la recherche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [x] T108 | P1 Trésorerie (1/3) : migration budgets et dépenses avec RLS, SQL à signaler au chef | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/migrations | dep: -
 - [x] T109 | P1 Inscriptions : lien public, capacité, liste des participants et export CSV | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
