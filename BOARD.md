@@ -214,3 +214,4 @@
 [17:43] Anoelle: T141 fait : bot /evenements et /echeances | utilise: GET /api/discord/rappels?commandes=1, DISCORD_* | à faire par un autre: fournir un serveur Discord de démo (bloque T75)
 [17:44] sojournerfr: T225 fait : recette démo OK, 2 corrections | utilise: sansMarkdown (@/lib/texte) | à faire par un autre: générer le wiki avant la démo
 [17:44] Gin_Thomas: T221 fait : palette Ctrl+K en surcouche | utilise: <Palette/> de @/app/recherche/Palette (remplace Raccourci, Cadre.tsx touché) ; GET /recherche/resultats?q= | à faire par un autre: T229/T215 : tenir compte de la palette
+[17:45] sojournerfr: T226 fait : audit sécurité OK, aucun secret trouvé, cookie récupération Secure | utilise: docs/securite/audit.md | à faire par un autre: rien
