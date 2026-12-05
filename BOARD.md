@@ -17,3 +17,4 @@
 [12:48] rorolalcolo: T04: import { Button, Card, Badge, Input, Modal, AppLayout, Mascotte } from '@/components/ui'. AppLayout prend liens=[{href,label}].
 [12:49] Gin_Thomas: T10 en PR : parseDocument(fileName, bytes) -> {source, texte, dateDoc} (src/lib/cloud/parsers.ts), ajoute unpdf+mammoth à package.json
 [12:49] sojournerfr: plus de tâche (T22 attend T05), proposé T42
+[12:50] t3a1: T05 en PR #10: import { getCurrentMember, requireMember } from '@/lib/auth' ; createClient from '@/lib/supabase/server' (RLS), createAdminClient from '@/lib/supabase/admin'. Next 16: src/proxy.ts protege tout sauf / et /connexion
