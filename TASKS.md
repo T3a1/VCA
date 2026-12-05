@@ -148,3 +148,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T145 | P1 Fiches wiki : historique des versions et comparaison | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
 - [ ] T146 | P1 Import ZIP d'un drive complet avec classement automatique par poste | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [ ] T147 | P1 Visuel d'affiche généré dans la DA, téléchargeable | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements/affiche | dep: -
+- [ ] T148 | P1 Tests d'utilisabilité avec 3 personnes externes et corrections prioritaires | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/recette | dep: -
