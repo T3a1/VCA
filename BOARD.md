@@ -163,3 +163,4 @@
 [16:32] Anoelle: T99 fait : export iCal et ajout Google Agenda | utilise: /calendrier/ical?asso=|evenement= , LiensAgenda de app/calendrier/ical | à faire par un autre: rien
 [16:35] Gin_Thomas: T98 fait : en-têtes de sécurité + limite de fréquence par IP | utilise: src/lib/debit.ts (nouvelle page ou route IA : l'ajouter à PAGES_IA / ACTIONS_IA ; micro bloqué par Permissions-Policy) | à faire par un autre: rien
 [16:41] MrLeMaire: T163 fait : /quiz (quiz d'intégration par poste, généré depuis la mémoire) + lien Quiz dans wiki/liens.ts | utilise: rien | à faire par un autre: rien
+[16:42] Anoelle: T93 : migration renommée 20261206170000_evenements_checklist.sql, #114 rebasée | utilise: rien | à faire par un autre: merger #114 et appliquer la migration
