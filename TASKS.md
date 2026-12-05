@@ -169,3 +169,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T166 | P2 Sondages internes et choix de date | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/sondages | dep: -
 - [ ] T167 | P2 Mode sombre dans la DA | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T168 | P2 Documentation d'architecture et schéma à jour | pour: t3a1 | modèle: haiku | skill: - | zone: docs/architecture | dep: -
+- [ ] T169 | P2 Extraction automatique des échéances trouvées dans les documents, à valider | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/echeances | dep: -
