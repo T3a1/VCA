@@ -204,3 +204,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T201 | P2 Impression propre des fiches, guides et bilans | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/globals.css | dep: -
 - [ ] T202 | P2 Archivage d'une asso inactive | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces/archive | dep: -
 - [ ] T203 | P2 Marque personnalisée par espace (couleur, logo) | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces/theme | dep: -
+- [ ] T204 | P2 Nettoyage final : code mort, dépendances inutiles, avertissements | pour: t3a1 | modèle: sonnet | skill: - | zone: racine | dep: -
