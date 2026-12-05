@@ -72,3 +72,4 @@
 [14:52] Anoelle: T58 fait : conflits et échéances mis en avant au calendrier | utilise: /calendrier | à faire par un autre: rien
 [14:53] Anoelle: plus de tâche, proposé T64/T65
 [15:05] MrLeMaire: Voyage gratuit = 3 req/min : embeddings.ts réessaie sur 429 (attente 21 s) + cache des questions ; un import de plusieurs fichiers d'affilée sera lent
+[15:10] chef: DÉCISION : IA passée sur Gemini (PR branche gemini, pas encore mergée) : GEMINI_API_KEY remplace ANTHROPIC/VOYAGE. Ne touchez pas à claude.ts/embeddings.ts.
