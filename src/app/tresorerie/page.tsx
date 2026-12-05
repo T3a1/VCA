@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { contexte } from "./acces";
 import { ajouterBudget, ajouterDepense } from "./actions";
 import { Depenses, type Depense } from "./Depenses";
+import { Graphique } from "./Graphique";
 import { euros, somme } from "./montants";
 
 const ERREURS: Record<string, string> = {
@@ -39,6 +40,15 @@ export default async function PageTresorerie({ searchParams }: { searchParams: P
   const depense = somme(lignes.map((d) => d.montant));
   const horsBudget = lignes.filter((d) => !d.budget_id);
 
+  const comparaison = budgets.data!.map((b) => ({
+    id: b.id as string,
+    titre: b.titre as string,
+    prevu: Number(b.montant_prevu),
+    reel: somme(lignes.filter((d) => d.budget_id === b.id).map((d) => d.montant)),
+  }));
+  if (horsBudget.length > 0)
+    comparaison.push({ id: "hors", titre: "Hors budget", prevu: 0, reel: somme(horsBudget.map((d) => d.montant)) });
+
   const solde = (reste: number) => (
     <strong className={reste < 0 ? "text-terracotta" : ""}>{euros(reste)}</strong>
   );
@@ -71,6 +81,15 @@ export default async function PageTresorerie({ searchParams }: { searchParams: P
           <span className="text-2xl">{solde(somme([prevu, -depense]))}</span>
         </p>
       </Card>
+
+      {comparaison.length > 0 && (
+        <>
+          <a href="/tresorerie/export" download className="self-start font-semibold underline">
+            Exporter le bilan (CSV)
+          </a>
+          <Graphique lignes={comparaison} />
+        </>
+      )}
 
       {budgets.data!.length === 0 && lignes.length === 0 && <EtatVide>Aucun budget pour le moment.</EtatVide>}
       {budgets.data!.map((b) => {
