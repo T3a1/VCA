@@ -1,26 +1,19 @@
-# Recette par rôle (6 comptes)
+# Recette par rôle (6 comptes), en ligne
 
-Faite en local (`next start`, base de démo) : la connexion en ligne répondait 500. À rejouer en ligne.
+Sur https://assohub.vercel.app, dans un navigateur. `npm run test:e2e` passe en local et en ligne (`E2E_BASE_URL=https://assohub.vercel.app`).
 
-## Pages
-Les 16 pages connectées répondent 200, sans écran d'erreur, pour les 6 comptes. Les actions (formulaires, assistant, génération du wiki) ne sont pas couvertes.
+## Résultat
+- Connexion : OK pour admin, sarah, mehdi, louise, tom, membre.
+- 24 pages ouvertes par compte : aucune erreur, page introuvable ou module inactif détecté.
+- Assistant (mehdi, traiteur du gala) : répond Maison Delattre, 38 € par couvert, avec le devis 2026 en source.
+- Conflit d'événement au gymnase le 22/01/2027 : alerte affichée.
 
-## Données visibles (RLS)
+## À corriger
+| Gravité | Constat |
+|---|---|
+| majeur | Wiki vide pour tous les comptes : générer ou relancer le seed avant la démo. |
+| majeur | Cloud vide pour `membre` (seed à relancer). `admin` aussi : à confirmer comme voulu. |
+| majeur | Entrée « démo » sans compte : renvoie `erreur=demo` (clé service role absente sur Vercel, signalé par le chef). |
 
-| Compte | Dossiers | Documents | Accès | Passations | Événements |
-|---|---|---|---|---|---|
-| admin | 0 | 0 | 0 | 1 | 4 |
-| sarah (ancienne) | 4 | 10 | 3 | 1 | 4 |
-| mehdi, louise, tom (bureau) | 4 | 10 | 3 | 1 | 4 |
-| membre | 0 | 0 | 0 | 0 | 4 |
-
-## Bugs et manques
-
-| # | Gravité | Constat |
-|---|---|---|
-| 1 | bloquant | En ligne : `POST /connexion` répond 500 (variables Supabase sur Vercel à vérifier). |
-| 2 | majeur | Compte `membre` : Cloud et wiki vides (seed à relancer). |
-| 3 | majeur | Wiki vide et aucune obligation enregistrée (seed T51 à relancer). |
-
-## Grille à rejouer à l'écran
-Connexion, dépôt d'un document, masquage, question à l'assistant, création d'un événement en conflit (22/01/2027), case cochée dans la passation, déconnexion.
+## Non couvert
+Dépôt de document, masquage, formulaires des nouveaux modules en ligne (vérifiés en local, T208).

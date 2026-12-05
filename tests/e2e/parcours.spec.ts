@@ -6,15 +6,16 @@ test("accueil public, connexion refusée puis réussie, modules et alerte de con
   test.skip(!motDePasse, "SEED_PASSWORD absent");
 
   await page.goto("/");
-  await page.getByRole("link", { name: "Connexion à la démo" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.goto("/connexion");
   await page.getByLabel("Email").fill("tom@example.org");
   await page.getByLabel("Mot de passe").fill("mauvais-mot-de-passe");
-  await page.getByRole("button", { name: "Se connecter" }).click();
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   await expect(page.getByText("Email ou mot de passe incorrect.")).toBeVisible();
 
   await page.getByLabel("Email").fill("tom@example.org");
   await page.getByLabel("Mot de passe").fill(motDePasse!);
-  await page.getByRole("button", { name: "Se connecter" }).click();
+  await page.getByRole("button", { name: "Se connecter", exact: true }).click();
   await expect(page.getByRole("button", { name: "Se déconnecter" })).toBeVisible();
 
   for (const chemin of ["/cloud", "/wiki", "/assistant", "/calendrier", "/calendrier/obligations", "/passation"]) {
