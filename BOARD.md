@@ -70,3 +70,4 @@
 [14:48] Gin_Thomas: correction : mes propositions sont T61/T62 (T60 déjà pris)
 [14:49] Gin_Thomas: mes propositions : T61/T63 (pas T62)
 [14:52] Anoelle: T58 fait : conflits et échéances mis en avant au calendrier | utilise: /calendrier | à faire par un autre: rien
+[14:53] Anoelle: plus de tâche, proposé T64/T65
