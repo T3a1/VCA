@@ -196,7 +196,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T193 | P2 Export du wiki complet en Markdown et PDF | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki/export | dep: -
 - [ ] T194 | P2 Tests de bout en bout du Cloud et de la trésorerie | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: tests/cloud | dep: -
 - [ ] T195 | P2 Préférences de notification par membre | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/notifications | dep: -
-- [~] T196 | P2 Calendrier universitaire (partiels, vacances) pris en compte dans les suggestions | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: -
+- [r] T196 | P2 Calendrier universitaire (partiels, vacances) pris en compte dans les suggestions | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: -
 - [ ] T197 | P2 Icônes et illustrations de mascottes pour les nouveaux modules | pour: rorolalcolo | modèle: sonnet | skill: - | zone: public | dep: -
 - [ ] T198 | P2 Application installable avec page hors ligne | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/hors-ligne | dep: -
 - [ ] T199 | P2 OCR des images et PDF scannés via Gemini, avec masquage appliqué | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud/ocr | dep: -
