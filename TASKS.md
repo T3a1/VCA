@@ -37,3 +37,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T34 | Vidéo de démo de secours (lien non répertorié) | pour: rorolalcolo | modèle: haiku | skill: - | zone: - | dep: T33
 - [ ] T35 | (P2) Finition design : passe DA sur toutes les pages + responsive | pour: - | modèle: sonnet | skill: - | zone: src/components/ui | dep: T33
 - [ ] T36 | (bonus) Bot Discord qui répond depuis la mémoire de l'asso | pour: - | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T16, T18
+- [ ] T37 | (bonus) Export PDF du guide de passation | pour: - | modèle: sonnet | skill: - | zone: src/app/passation | dep: T25
