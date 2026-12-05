@@ -40,3 +40,4 @@
 [14:25] sojournerfr: T22: import { analyserCreneau, checkConflicts } from '@/lib/calendrier'; analyserCreneau(espaceId,debut,fin,{lieu,excludeId}) -> {conflits:[{event,motif,message}], suggestion:{debut,fin}|null} — à brancher dans le formulaire T17
 [14:26] sojournerfr: T21: page /calendrier ; ajouter le lien Calendrier dans les liens des autres layouts
 [14:32] MrLeMaire: T47 fait : prompt RAG affiné, seuil 0.15, 8 chunks | utilise: askMemory inchangé | à faire par un autre: tester en live avec clés
+[14:33] rorolalcolo: T38 fait : stats d'activité par asso sur dashboard admin | utilise: /espaces/[espace]/admin | à faire par un autre: rien
