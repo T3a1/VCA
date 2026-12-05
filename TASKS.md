@@ -61,3 +61,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T58 | Calendrier démo : conflit foot vs BDE visible et expliqué (vue mois + alerte), obligations à échéance mises en avant, mobile | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
 - [r] T59 | Tests automatisés des droits et du parcours serveur (conflits, masquage, rôles) lancés par npm test, README technique du schéma | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib, docs | dep: -
 - [ ] T60 | (proposée) Passation : checklist enrichie avec les accès à transférer et les obligations à venir de l'asso pour le poste | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: -
+- [ ] T61 | (proposée) Durcir les restes de T53 : discord_guild_id unique, documents/chunks liés à la même asso | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations | dep: T53
