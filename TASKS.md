@@ -102,7 +102,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T99 | P0 Export iCal du calendrier et ajout à Google Agenda | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
 - [r] T100 | P0 Partenaires (1/2) : annuaire, contacts, historique, migration avec RLS à signaler | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/partenaires | dep: -
 - [ ] T101 | P0 Répétitions chronométrées, questions du jury et répartition de la parole | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
-- [ ] T102 | P0 CI GitHub : build, types et tests sur chaque PR | pour: t3a1 | modèle: sonnet | skill: - | zone: .github | dep: -
+- [~] T102 | P0 CI GitHub : build, types et tests sur chaque PR | pour: t3a1 | modèle: sonnet | skill: - | zone: .github | dep: -
 - [r] T103 | P0 Partenaires (2/2) : relances, contreparties, échéances de conventions | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/partenaires | dep: -
 - [ ] T104 | P0 README final : captures, architecture, installation, équipe, limites | pour: rorolalcolo | modèle: sonnet | skill: - | zone: README.md | dep: -
 - [ ] T105 | P0 Page de santé : base, clé IA, Discord, avec diagnostic réservé à l'admin | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/api/sante | dep: -
