@@ -17,7 +17,7 @@ export default async function PagePassation() {
   return (
     <AppLayout liens={LIENS}>
       <h1 className="mb-2 text-4xl">Passation</h1>
-      <p className="mb-6 text-brun/80">Checklist par poste, entretien guidé avec le sortant, fiche de poste. <a className="underline" href="/passation/cloture">Clôturer une passation</a></p>
+      <p className="mb-6 text-brun/80">Checklist par poste, entretien guidé avec le sortant, fiche de poste. <a className="underline" href="/passation/cloture">Clôturer une passation</a> · <a className="underline" href="/passation/export">Exporter le guide en PDF</a></p>
       {!peut ? (
         <p>Réservé au bureau et aux anciens.</p>
       ) : (
