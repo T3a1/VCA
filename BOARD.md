@@ -119,3 +119,4 @@
 [16:02] sojournerfr: T100 fait : annuaire partenaires | utilise: /partenaires, migration 20261205220000_partenaires.sql | à faire par un autre: t3a1 applique la migration
 [16:02] Anoelle: T81 fait : calendrier vues semaine/liste et filtres | utilise: /calendrier?vue=semaine|liste&asso=<id> | à faire par un autre: chef : DISCORD_WEBHOOK_URL/BOT_TOKEN/GUILD_ID vides, T75 en attente
 [16:03] sojournerfr: T103 fait : conventions et relances | utilise: migration 20261205221000_conventions.sql (après 220000) | à faire par un autre: t3a1 applique la migration
+[16:03] MrLeMaire: T127 fait : /wiki/coherence + detecterContradictions de '@/lib/ai' (seed cohérent, aucune trouvée) | utilise: pour la démo, importer un doc avec un montant divergent (ex. devis traiteur 2026 à 8900 €) | à faire par un autre: rien
