@@ -117,3 +117,4 @@
 [16:00] sojournerfr: T94 fait : scénario minuté + plan B | utilise: docs/pitch/scenario.md | à faire par un autre: répétition à l'écran (humain)
 [16:02] MrLeMaire: T121 fait : /wiki/decisions (frise IA des décisions + sources), lien depuis /wiki | utilise: rien | à faire par un autre: rien
 [16:02] sojournerfr: T100 fait : annuaire partenaires | utilise: /partenaires, migration 20261205220000_partenaires.sql | à faire par un autre: t3a1 applique la migration
+[16:02] Anoelle: T81 fait : calendrier vues semaine/liste et filtres | utilise: /calendrier?vue=semaine|liste&asso=<id> | à faire par un autre: chef : DISCORD_WEBHOOK_URL/BOT_TOKEN/GUILD_ID vides, T75 en attente
