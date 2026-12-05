@@ -44,4 +44,18 @@ Lien de démo et équipe.
 
 ---
 
-**À faire par un humain** : reporter ces slides dans Google Slides ou Canva aux couleurs ci-dessus, puis publier avec un lien « toute personne disposant du lien ». Coller le lien dans la PR.
+## Captures à insérer (depuis l'app déployée, compte démo)
+
+| Slide | Route à capturer | Fichier attendu |
+|---|---|---|
+| 4. Notre solution | `/accueil` | `docs/pitch/captures/accueil.png` |
+| 6. Passation en direct | `/passation` | `docs/pitch/captures/passation.png` |
+| 6. Passation en direct | `/assistant` (réponse avec source) | `docs/pitch/captures/assistant.png` |
+| 7. Événements | `/evenements` | `docs/pitch/captures/evenements.png` |
+| 7. Trésorerie | `/contrats` ou page budget de `/espaces/[espace]` | `docs/pitch/captures/tresorerie.png` |
+| 7. Membres | `/adhesions` | `docs/pitch/captures/adhesions.png` |
+| 7. Partenariats | `/partenaires` | `docs/pitch/captures/partenaires.png` |
+
+Captures au format PNG, largeur 1600 px minimum, sans donnée personnelle réelle (compte démo uniquement).
+
+**À faire par un humain** : reporter ces slides dans Google Slides ou Canva aux couleurs ci-dessus, insérer les captures ci-dessus, puis publier avec un lien « toute personne disposant du lien ». Coller le lien dans la PR.
