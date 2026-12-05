@@ -9,10 +9,13 @@ export type Evenement = {
   debut: string;
   fin: string;
   publie_le: string | null;
+  asso_id: string;
+  discord_message_id: string | null;
+  discord_event_id: string | null;
   assos: { nom: string } | null;
 };
 
-const COLONNES = "id, titre, description, lieu, debut, fin, publie_le, assos(nom)";
+const COLONNES = "id, titre, description, lieu, debut, fin, publie_le, asso_id, discord_message_id, discord_event_id, assos(nom)";
 
 export const peutGerer = (membre: CurrentMember) =>
   membre.role === "bureau" || membre.role === "admin_espace";
