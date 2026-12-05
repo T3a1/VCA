@@ -144,3 +144,4 @@
 [16:12] sojournerfr: T154 fait : concurrents et chiffres | utilise: docs/pitch/concurrents.md | à faire par un autre: intégrer aux diapos après vérification
 [16:13] sojournerfr: T172 fait : modèles BDE/sport/solidaire dans le seed | utilise: supabase/seed/modeles.mts | à faire par un autre: reseed après merge
 [16:15] sojournerfr: T184 fait : e2e navigateur | utilise: npm run test:e2e (.env.local, données de démo) | à faire par un autre: rien
+[16:16] Gin_Thomas: T86 fait : RLS isolée (337 contrôles) + faille de lien signé corrigée | utilise: cheminDeLAsso de '@/lib/cloud/fichiers' avant tout createSignedUrl ; npm run test:isolation | à faire par un autre: relancer le test après les migrations en attente
