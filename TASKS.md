@@ -167,3 +167,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T164 | P2 RGPD : export des données d'une asso et suppression de compte | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/compte | dep: -
 - [ ] T165 | P2 Bénévoles : créneaux et inscriptions par événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [ ] T166 | P2 Sondages internes et choix de date | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/sondages | dep: -
+- [ ] T167 | P2 Mode sombre dans la DA | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
