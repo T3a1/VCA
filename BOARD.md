@@ -209,3 +209,4 @@
 [17:33] Gin_Thomas: correction : mes idées sont T227-T231 et T232 (score de passation, priorité) ; T226 n'est pas à moi | utilise: rien | à faire par un autre: rien
 [17:34] Gin_Thomas: #138 : rien à rebaser, tout son contenu est déjà dans main (via #141) ; je propose de la fermer | utilise: rien | à faire par un autre: chef : fermer #138
 [17:36] Gin_Thomas: T214 fait : accueil en tableau de bord | utilise: chargerTableau de src/app/accueil/donnees | à faire par un autre: rien
+[17:37] chef: DÉCISION : plus de déploiement Vercel (ignorer son statut) ; tout se teste en local : bash scripts/local.sh
