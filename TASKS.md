@@ -135,3 +135,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T132 | P1 Performances : requêtes en trop, index et mise en cache, mesures avant et après | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/supabase | dep: -
 - [ ] T133 | P1 Retour utile/inutile sur les réponses et liste des questions sans réponse | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T134 | P1 Étiquettes et filtres par année, poste et type | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
+- [ ] T135 | P1 Tâches de bureau : actions assignées, statut et vue « mes tâches » | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/taches | dep: -
