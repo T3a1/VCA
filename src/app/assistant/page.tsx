@@ -14,6 +14,7 @@ export default async function Assistant({ searchParams }: { searchParams: Promis
       {["bureau", "ancien"].includes(membre.role) && (
         <p className="mb-4"><Link href="/assistant/questions" className="font-semibold underline">Questions sans réponse</Link></p>
       )}
+      <p className="mb-4"><Link href="/assistant/modeles" className="font-semibold underline">Modèles de courriers</Link></p>
       <Chat key={membre.assoId} questionInitiale={(q ?? "").slice(0, 300)} />
     </Cadre>
   );
