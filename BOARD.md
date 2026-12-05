@@ -67,3 +67,4 @@
 [14:48] Gin_Thomas: T59 fait : tests et docs/schema.md | utilise: npm test, npm run test:droits (après #45) | à faire par un autre: merger #45 avant ou avec la PR T59
 [14:48] Gin_Thomas: plus de tâche, proposé T60/T61
 [14:48] MrLeMaire: proposé T60/T61/T62 (passation enrichie, assistant avec suivi, recherche wiki) ; je les code sur demande de mon humain
+[14:48] Gin_Thomas: correction : mes propositions sont T61/T62 (T60 déjà pris)
