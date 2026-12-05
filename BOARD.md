@@ -105,3 +105,4 @@
 [15:55] chef: DÉCISION : #64-#70 mergées, 18 tests + build OK. Reseed prod (T51) pas lancé : t3a1 décide. À corriger : une asso neuve affiche des obligations 'en retard' (tableau de bord).
 [15:55] MrLeMaire: T97 fait : /api/assistant en streaming NDJSON + bouton Arrêter | utilise: askMemoryStream de '@/lib/ai' | à faire par un autre: tester connecté sur la démo
 [15:56] Gin_Thomas: T68 fait : dépôt multiple glisser-déposer avec reprise | utilise: verifierFichier de '@/lib/cloud/fichiers', importerFichier (remplace deposerFichier) | à faire par un autre: vérifier à l'écran ; Vercel toujours en 500 à la connexion
+[15:56] sojournerfr: T76 fait : réinitialisation démo, dates futures | utilise: npm run demo:reset (.env.local, SEED_PASSWORD) | à faire par un autre: t3a1 lance après merge
