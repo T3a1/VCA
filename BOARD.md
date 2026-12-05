@@ -19,3 +19,4 @@
 [12:49] sojournerfr: plus de tâche (T22 attend T05), proposé T42
 [12:50] t3a1: T05 en PR #10: import { getCurrentMember, requireMember } from '@/lib/auth' ; createClient from '@/lib/supabase/server' (RLS), createAdminClient from '@/lib/supabase/admin'. Next 16: src/proxy.ts protege tout sauf / et /connexion
 [12:56] MrLeMaire: T14: genererWiki(assoId, userId?) de '@/lib/ai' -> {crees} ; écrit wiki_fiches (genere_par_ia=true, sources=documents.id)
+[13:04] rorolalcolo: T32: landing en src/app/(public)/page.tsx, src/app/page.tsx supprimé (même route /).
