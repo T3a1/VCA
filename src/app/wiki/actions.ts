@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { genererWiki } from "@/lib/ai";
+import { genererWiki, QuotaError } from "@/lib/ai";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
@@ -34,7 +34,7 @@ export async function regenererWiki() {
     await genererWiki(membre.assoId, membre.userId);
   } catch (cause) {
     console.error(cause);
-    redirect("/wiki?erreur=generation");
+    redirect(cause instanceof QuotaError ? "/wiki?erreur=quota" : "/wiki?erreur=generation");
   }
   revalidatePath("/wiki");
   redirect("/wiki");

@@ -1,6 +1,6 @@
 "use server";
 
-import { askMemory, type EchangePrecedent, type MemoryAnswer } from "@/lib/ai";
+import { askMemory, MESSAGE_QUOTA, QuotaError, type EchangePrecedent, type MemoryAnswer } from "@/lib/ai";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 
@@ -17,7 +17,8 @@ export async function poserQuestion(question: string, historique: EchangePrecede
       membre.role,
       historique.slice(-3).map((e) => ({ question: String(e.question).slice(0, 500), answer: String(e.answer).slice(0, 1500) })),
     );
-  } catch {
+  } catch (e) {
+    if (e instanceof QuotaError) return { error: MESSAGE_QUOTA };
     return { error: "L'assistant est indisponible, réessaie dans un instant." };
   }
 }

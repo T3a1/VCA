@@ -4,6 +4,7 @@ import { Badge, Button, Card, Input } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
+import { MESSAGE_QUOTA } from "@/lib/ai";
 import { GenererWiki } from "./GenererWiki";
 
 const CATEGORIES = [
@@ -40,7 +41,7 @@ export default async function Wiki({ searchParams }: { searchParams: Promise<{ e
       </form>
       {erreur && (
         <p role="alert" className="mb-4 rounded-carte border border-terracotta bg-papier p-3 text-terracotta">
-          La génération a échoué (service IA indisponible ou clé manquante). Réessaie dans un instant.
+          {erreur === "quota" ? MESSAGE_QUOTA : "La génération a échoué (service IA indisponible ou clé manquante). Réessaie dans un instant."}
         </p>
       )}
       {!fiches?.length && mot && <p className="text-brun/70">Aucune fiche ne correspond à « {mot} ».</p>}

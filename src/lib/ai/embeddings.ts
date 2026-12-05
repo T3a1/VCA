@@ -1,3 +1,5 @@
+import { appelerIA } from "./limites";
+
 export const EMBEDDING_MODEL = "gemini-embedding-001";
 export const EMBEDDING_DIMS = 1024;
 const BATCH = 50;
@@ -17,12 +19,7 @@ async function gemini(input: string[], taskType: "RETRIEVAL_DOCUMENT" | "RETRIEV
         })),
       }),
     });
-  // Offre gratuite : limite par minute. Sur 429, on attend et on réessaie.
-  let res = await requete();
-  for (let essai = 0; res.status === 429 && essai < 3; essai++) {
-    await new Promise((r) => setTimeout(r, 21_000));
-    res = await requete();
-  }
+  const res = await appelerIA(requete);
   if (!res.ok) throw new Error(`Gemini embeddings ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = (await res.json()) as { embeddings: { values: number[] }[] };
   return json.embeddings.map((e) => e.values);

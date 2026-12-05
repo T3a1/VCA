@@ -1,3 +1,5 @@
+import { appelerIA } from "./limites";
+
 // Génération de texte via l'API Gemini (offre gratuite). Les noms `askClaude` sont conservés.
 export const CLAUDE_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
@@ -25,12 +27,7 @@ export async function askClaude(opts: {
         generationConfig: { maxOutputTokens: (opts.maxTokens ?? 1024) + 4096 },
       }),
     });
-  // Offre gratuite : débit limité et surcharges ponctuelles, on réessaie une fois.
-  let res = await requete();
-  if (res.status === 429 || res.status === 503) {
-    await new Promise((r) => setTimeout(r, 5_000));
-    res = await requete();
-  }
+  const res = await appelerIA(requete);
   if (!res.ok) throw new Error(`Gemini ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const json = (await res.json()) as {
     candidates?: { content?: { parts?: { text?: string; thought?: boolean }[] } }[];

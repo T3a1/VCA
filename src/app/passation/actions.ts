@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { askClaude } from "@/lib/ai";
+import { askClaude, MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
@@ -84,7 +84,8 @@ export async function repondreEntretien(id: string, reponse?: string): Promise<{
     if (error) return { error: "La réponse n'a pas été enregistrée." };
     revalidatePath("/passation");
     return { messages };
-  } catch {
+  } catch (e) {
+    if (e instanceof QuotaError) return { error: MESSAGE_QUOTA };
     return { error: "L'assistant est indisponible, réessaie dans un instant." };
   }
 }
@@ -107,7 +108,8 @@ export async function genererFiche(id: string): Promise<{ error?: string }> {
     if (error) return { error: "La fiche n'a pas été enregistrée." };
     revalidatePath("/passation");
     return {};
-  } catch {
+  } catch (e) {
+    if (e instanceof QuotaError) return { error: MESSAGE_QUOTA };
     return { error: "Génération impossible, réessaie." };
   }
 }

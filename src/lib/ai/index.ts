@@ -7,3 +7,4 @@ export { genererWiki, genererFiches } from "./wiki";
 export type { WikiCategorie, WikiFicheGeneree } from "./wiki";
 export { askMemory } from "./memory";
 export type { EchangePrecedent, MemoryAnswer, MemorySource } from "./memory";
+export { QuotaError, MESSAGE_QUOTA } from "./limites";
