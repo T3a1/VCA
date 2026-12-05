@@ -142,3 +142,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T139 | P1 Historique des conversations par membre, reprise et suppression | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T140 | P1 Accès à transmettre : rappels des accès sans repreneur et attestation de transfert | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/acces | dep: -
 - [ ] T141 | P1 Bot Discord : commandes prochains événements et échéances | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
+- [ ] T142 | P1 Guide intégré par rôle : aide contextuelle et page « Comment faire » | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/aide | dep: -
