@@ -18,3 +18,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T15 | Pages wiki : liste par catégorie, fiche éditable, sources cliquables | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: T04, T14
 - [ ] T16 | Assistant Q&A sourcé (RAG) : chat, réponse avec citations vers les documents | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: T08
 - [ ] T17 | Événements : formulaire de création, liste, page événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T04, T05
+- [ ] T18 | Publication Discord : message via webhook + événement programmé via bot | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T17
