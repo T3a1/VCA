@@ -1,0 +1,50 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge, Card } from "@/components/ui";
+import { getContexte } from "@/lib/espaces";
+import { createClient } from "@/lib/supabase/server";
+
+export default async function PageAsso({ params }: { params: Promise<{ espace: string; asso: string }> }) {
+  const { espace: espaceSlug, asso: assoSlug } = await params;
+  const { espaces, assos } = await getContexte();
+  const espace = espaces.find((e) => e.slug === espaceSlug);
+  const asso = assos.find((a) => a.espace_id === espace?.id && a.slug === assoSlug);
+  if (!espace || !asso) notFound();
+
+  const supabase = await createClient();
+  const { data: membres, error } = await supabase
+    .from("membres")
+    .select("id, role, poste, profiles(nom)")
+    .eq("asso_id", asso.id)
+    .order("created_at");
+  if (error) throw new Error(`membres: ${error.message}`);
+
+  return (
+    <>
+      <Link href={`/espaces/${espace.slug}`} className="text-sm underline">
+        ← {espace.nom}
+      </Link>
+      <h1 className="mt-2 text-4xl">
+        <span className="surligne">{asso.nom}</span>
+      </h1>
+      <p className="mt-3">
+        <Badge>{asso.type}</Badge> {asso.description}
+      </p>
+      <h2 className="mt-8 text-2xl">Membres</h2>
+      <Card className="mt-4">
+        {membres.length === 0 && <p>Aucun membre pour le moment.</p>}
+        <ul className="flex flex-col gap-2">
+          {membres.map((m) => (
+            <li key={m.id} className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold">
+                {(m.profiles as unknown as { nom: string } | null)?.nom}
+              </span>
+              <Badge ton={m.role === "bureau" ? "terracotta" : "sable"}>{m.role}</Badge>
+              {m.poste && <span className="text-sm">{m.poste.replaceAll("_", " ")}</span>}
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </>
+  );
+}
