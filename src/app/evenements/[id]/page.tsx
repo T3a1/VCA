@@ -5,6 +5,7 @@ import { requireMember } from "@/lib/auth";
 import { publierSurDiscord } from "../actions";
 import { formaterPeriode } from "../dates";
 import { assosGerables, lireEvenement } from "../donnees";
+import { PostsSociaux } from "./PostsSociaux";
 
 const retours: Record<string, string> = {
   ok: "Événement publié sur Discord.",
@@ -53,6 +54,7 @@ export default async function PageEvenement({
           <Button type="submit">Publier sur Discord</Button>
         </form>
       )}
+      {gere && <PostsSociaux evenementId={evenement.id} />}
     </div>
   );
 }
