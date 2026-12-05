@@ -1,9 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import type { MemoryAnswer } from "@/lib/ai";
 import { poserQuestion } from "./actions";
+
+const SUGGESTIONS = [
+  "Quel budget a été validé pour le gala ?",
+  "Qui est le traiteur et à quel tarif ?",
+  "Comment faire une demande de remboursement ?",
+  "Quels sont les contacts clés à connaître ?",
+];
 
 type Echange = { question: string; reponse?: MemoryAnswer; erreur?: string };
 
@@ -12,9 +20,9 @@ export function Chat() {
   const [question, setQuestion] = useState("");
   const [attente, demarrer] = useTransition();
 
-  function envoyer(e: React.FormEvent) {
-    e.preventDefault();
-    const q = question.trim();
+  function envoyer(e: React.FormEvent | null, texte?: string) {
+    e?.preventDefault();
+    const q = (texte ?? question).trim();
     if (!q || attente) return;
     setQuestion("");
     demarrer(async () => {
@@ -28,6 +36,18 @@ export function Chat() {
 
   return (
     <div className="flex max-w-3xl flex-col gap-4">
+      {echanges.length === 0 && (
+        <Card>
+          <p className="mb-3 font-semibold">Essaie par exemple :</p>
+          <div className="flex flex-wrap gap-2">
+            {SUGGESTIONS.map((s) => (
+              <Button key={s} type="button" variant="secondaire" disabled={attente} onClick={() => envoyer(null, s)}>
+                {s}
+              </Button>
+            ))}
+          </div>
+        </Card>
+      )}
       {echanges.map((x, i) => (
         <div key={i} className="flex flex-col gap-2">
           <p className="self-end rounded-carte bg-moutarde px-4 py-2 font-semibold">{x.question}</p>
@@ -41,7 +61,9 @@ export function Chat() {
                   <ul className="mt-4 flex flex-col gap-2 border-t border-brun/20 pt-3">
                     {x.reponse.sources.map((s) => (
                       <li key={s.documentId} className="text-sm">
-                        <Badge>{s.title}</Badge>
+                        <Link href={`/cloud?doc=${s.documentId}`} className="underline decoration-moutarde decoration-2">
+                          <Badge>{s.title}</Badge>
+                        </Link>
                         <p className="mt-1 text-brun/70">{s.excerpt}</p>
                       </li>
                     ))}
@@ -53,7 +75,7 @@ export function Chat() {
         </div>
       ))}
       {attente && <p className="text-brun/70">L'assistant cherche dans les documents…</p>}
-      <form onSubmit={envoyer} className="flex items-end gap-2">
+      <form onSubmit={(e) => envoyer(e)} className="flex items-end gap-2">
         <div className="flex-1">
           <Input
             id="question"

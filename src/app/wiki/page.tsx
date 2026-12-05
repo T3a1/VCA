@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { AppLayout, Badge, Button, Card } from "@/components/ui";
+import { AppLayout, Badge, Card } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { regenererWiki } from "./actions";
+import { GenererWiki } from "./GenererWiki";
 import { LIENS } from "./liens";
 
 const CATEGORIES = [
@@ -24,13 +24,18 @@ export default async function Wiki() {
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-4xl">Wiki</h1>
         {membre.role === "bureau" && (
-          <form action={regenererWiki}>
-            <Button variant="doux">Générer depuis les documents</Button>
-          </form>
+          <GenererWiki />
         )}
       </div>
       {!fiches?.length && (
-        <p className="text-brun/70">Aucune fiche pour l'instant. Le bureau peut les générer depuis les documents.</p>
+        <Card className="mb-6 text-center">
+          <p className="text-xl font-semibold">Le wiki est vide pour l'instant</p>
+          <p className="mt-1 text-brun/70">
+            {membre.role === "bureau"
+              ? "Clique sur « Générer depuis les documents » : l'IA rédige procédures, contacts, partenaires et décisions."
+              : "Le bureau peut le générer automatiquement depuis les documents de l'asso."}
+          </p>
+        </Card>
       )}
       <div className="grid gap-6 md:grid-cols-2">
         {CATEGORIES.map(({ cle, label }) => {
