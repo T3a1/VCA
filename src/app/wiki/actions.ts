@@ -1,0 +1,35 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { genererWiki } from "@/lib/ai";
+import { requireMember } from "@/lib/auth";
+import { createClient } from "@/lib/supabase/server";
+
+const PEUT_ECRIRE = ["bureau", "ancien"];
+
+export async function enregistrerFiche(formData: FormData) {
+  const membre = await requireMember();
+  if (!PEUT_ECRIRE.includes(membre.role)) redirect("/wiki");
+  const id = String(formData.get("id") ?? "");
+  const titre = String(formData.get("titre") ?? "").trim();
+  const contenu = String(formData.get("contenu") ?? "");
+  if (!id || !titre) return;
+
+  const supabase = await createClient();
+  // RLS limite l'écriture à l'asso de l'utilisateur.
+  await supabase
+    .from("wiki_fiches")
+    .update({ titre, contenu, genere_par_ia: false, updated_by: membre.userId, updated_at: new Date().toISOString() })
+    .eq("id", id);
+  revalidatePath("/wiki");
+  redirect(`/wiki/${id}`);
+}
+
+export async function regenererWiki() {
+  const membre = await requireMember();
+  if (membre.role !== "bureau" || !membre.assoId) redirect("/wiki");
+  await genererWiki(membre.assoId, membre.userId);
+  revalidatePath("/wiki");
+  redirect("/wiki");
+}
