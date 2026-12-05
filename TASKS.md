@@ -120,3 +120,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T117 | P1 Dupliquer un ancien événement avec checklist et budget indicatif | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
 - [ ] T118 | P1 Mandats et élections : dates, composition du bureau, historique des anciens | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/mandats | dep: -
 - [ ] T119 | P1 Visite guidée interactive à la première connexion | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/visite | dep: -
+- [ ] T120 | P1 Centre de notifications dans l'application | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/notifications/centre | dep: -
