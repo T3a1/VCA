@@ -41,6 +41,7 @@ export default async function PageCalendrier({ searchParams }: { searchParams: P
           <span className="surligne">Calendrier</span> {titre}
         </h1>
         <nav className="flex gap-2">
+          <Link className={bouton} href="/calendrier/obligations">Obligations</Link>
           <Link className={bouton} href={`/calendrier?mois=${decalerMois(mois, -1)}`}>← Précédent</Link>
           <Link className={bouton} href="/calendrier">Aujourd’hui</Link>
           <Link className={bouton} href={`/calendrier?mois=${decalerMois(mois, 1)}`}>Suivant →</Link>
