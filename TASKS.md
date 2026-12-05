@@ -193,3 +193,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T190 | P2 Assurances et contrats : échéances et alertes de renouvellement | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/contrats | dep: -
 - [ ] T191 | P2 Modèle économique et feuille de route après hackathon | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [ ] T192 | P2 API publique en lecture des événements de l'espace | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/api/public | dep: -
+- [ ] T193 | P2 Export du wiki complet en Markdown et PDF | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki/export | dep: -
