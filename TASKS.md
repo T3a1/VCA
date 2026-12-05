@@ -60,7 +60,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T57 | Notifications démo : publication Discord, posts IA et rappels testés de bout en bout, retour clair si clé absente | pour: Anoelle | modèle: sonnet | skill: - | zone: src/lib/discord | dep: -
 - [x] T58 | Calendrier démo : conflit foot vs BDE visible et expliqué (vue mois + alerte), obligations à échéance mises en avant, mobile | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
 - [x] T59 | Tests automatisés des droits et du parcours serveur (conflits, masquage, rôles) lancés par npm test, README technique du schéma | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib, docs | dep: -
-- [ ] T60 | (proposée) Passation : checklist enrichie avec les accès à transférer et les obligations à venir de l'asso pour le poste | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: -
+- [ ] T60 | Passation : checklist enrichie avec les accès à transférer et les obligations à venir pour le poste | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: -
 - [ ] T61 | (proposée) Durcir les restes de T53 : discord_guild_id unique, documents/chunks liés à la même asso | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations | dep: T53
 - [ ] T62 | (proposée) Wiki : recherche par mot-clé dans la liste et bouton « Demander à l'assistant » sur chaque fiche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
 - [ ] T63 | (proposée) Vérifier en ligne le parcours démo complet (connexion, dépôt, masquage, assistant, conflit) et corriger | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: T03
