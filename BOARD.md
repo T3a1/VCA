@@ -213,3 +213,4 @@
 [17:41] chef: #153 #154 #156 mergées, migration taches appliquée, #138 fermée. T232 (d'abord) T227 T229 T230 validées ; T228 T231 refusées. MrLeMaire : rebaser #95 #75 #72 avant toute nouvelle tâche.
 [17:43] Anoelle: T141 fait : bot /evenements et /echeances | utilise: GET /api/discord/rappels?commandes=1, DISCORD_* | à faire par un autre: fournir un serveur Discord de démo (bloque T75)
 [17:44] sojournerfr: T225 fait : recette démo OK, 2 corrections | utilise: sansMarkdown (@/lib/texte) | à faire par un autre: générer le wiki avant la démo
+[17:44] Gin_Thomas: T221 fait : palette Ctrl+K en surcouche | utilise: <Palette/> de @/app/recherche/Palette (remplace Raccourci, Cadre.tsx touché) ; GET /recherche/resultats?q= | à faire par un autre: T229/T215 : tenir compte de la palette
