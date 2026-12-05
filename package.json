@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/lib/**/*.test.mts\"",
     "test:isolation": "node --env-file=.env.local supabase/tests/isolation.mts",
-    "test:droits": "docker run -d --rm --name rls -e POSTGRES_PASSWORD=x -v \"$PWD/supabase:/s\" pgvector/pgvector:pg17 && until docker exec rls pg_isready -q -h 127.0.0.1; do sleep 1; done; docker exec rls psql -U postgres -v ON_ERROR_STOP=1 -q -f /s/tests/droits.sql; code=$?; docker stop rls; exit $code"
+    "test:droits": "docker run -d --rm --name rls -e POSTGRES_PASSWORD=x -v \"$PWD/supabase:/s\" pgvector/pgvector:pg17 && until docker exec rls pg_isready -q -h 127.0.0.1; do sleep 1; done; docker exec rls psql -U postgres -v ON_ERROR_STOP=1 -q -f /s/tests/droits.sql; code=$?; docker stop rls; exit $code",
+    "eval:ia": "node --env-file=.env.local --experimental-strip-types --import ./scripts/eval/reg.mjs scripts/eval/run.mts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
