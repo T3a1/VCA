@@ -50,3 +50,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T47 | Qualité de la démo IA : tester /assistant et la génération du wiki sur le seed, 10 questions de démo (budget gala, traiteur, procédure trésorerie…), ajuster prompts, seuil et nb de chunks | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T48 | Assistant et wiki : questions suggérées, sources cliquables vers /cloud?doc=, état vide soigné, bouton « Générer le wiki » avec feedback | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T49 | (proposée) Événements : modifier et supprimer, avec revérification des conflits | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T44
+- [ ] T50 | (proposée) Événements : suivre l'asso active (getAssoActive) et son sélecteur | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T43
