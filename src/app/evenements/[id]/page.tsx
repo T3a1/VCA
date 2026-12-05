@@ -53,6 +53,9 @@ export default async function PageEvenement({
         {evenement.description && <p className="whitespace-pre-line">{evenement.description}</p>}
       </Card>
       <LiensAgenda evenement={evenement} />
+      <Link href={`/evenements/affiche/${evenement.id}`} className="font-semibold text-terracotta underline">
+        Affiche de l&apos;événement
+      </Link>
       {Date.parse(evenement.debut) <= Date.now() && (
         <Link href={`/evenements/${evenement.id}/bilan`} className="font-semibold text-terracotta underline">
           Bilan de l’événement
