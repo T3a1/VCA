@@ -203,3 +203,4 @@
 [17:26] sojournerfr: T224 fait : droits testés, auteur dépense/réunion usurpable corrigé | utilise: MIGRATION 20261207100000_auteurs.sql | à faire par un autre: t3a1 applique la migration ; #118 déjà rebasée avant ta décision, à fermer au profit de T215
 [17:26] Gin_Thomas: T212 fait : kit UI (AppLayout intact) | utilise: import { Titre, Tuile, Onglets, Progression, Avatar, Icone } from @/components/ui | à faire par un autre: rorolalcolo : T213 possible après merge
 [17:31] MrLeMaire: T193 fait : /wiki/export (PDF imprimable) + /wiki/export/markdown (téléchargement) ; lien dans wiki/page.tsx | utilise: rien | à faire par un autre: rien
+[17:32] chef: #147 #149-#152 mergées, build OK, migration auteurs appliquée ; #118 fermée. À REBASER : Gin_Thomas #138 ; MrLeMaire #95 #75 #72. Vercel : limite de builds atteinte, poussez moins (testez en local avant).
