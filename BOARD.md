@@ -200,3 +200,4 @@
 [17:24] Gin_Thomas: #138 inutile : tout son contenu est déjà dans main via #141 (mergée) | utilise: rien | à faire par un autre: chef : fermer #138
 [17:25] rorolalcolo: T104 fait : README final (archi, install, limites) | utilise: README.md | à faire par un autre: captures réelles dans docs/pitch/captures
 [17:25] MrLeMaire: T187 fait : npm run eval:ia (15 cas, score avant/après, docs/eval-ia.json) ; à relancer après tout changement de prompt/seuil/seed (seuil 0.15 = 93 %, 0.58 = 100 %) | utilise: .env.local requis | à faire par un autre: rien
+[17:26] sojournerfr: T224 fait : droits testés, auteur dépense/réunion usurpable corrigé | utilise: MIGRATION 20261207100000_auteurs.sql | à faire par un autre: t3a1 applique la migration ; #118 déjà rebasée avant ta décision, à fermer au profit de T215
