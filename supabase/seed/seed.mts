@@ -1,5 +1,5 @@
 // Données de démo « Campus Lille » (100 % fictives). Relançable : recrée l'espace.
-// SEED_PASSWORD=... node --env-file=.env.local supabase/seed/seed.mts
+// Réinitialiser la démo : npm run demo:reset (lit .env.local ; efface puis recrée l'espace « campus-lille »).
 import { readdir, readFile } from "node:fs/promises";
 import { createClient } from "@supabase/supabase-js";
 import { embedDocuments } from "../../src/lib/ai/embeddings.ts";
@@ -139,6 +139,12 @@ for (const [repertoire, asso] of LOTS) {
   }
 }
 
+// Dates toujours futures : si le premier événement est à moins de 7 jours, tout est décalé de semaines entières
+// (jours de semaine et conflit conservés).
+const SEMAINE = 7 * 24 * 3600 * 1000;
+const decalage = Math.max(0, Math.ceil((Date.now() + SEMAINE - Date.parse("2026-12-12T10:00:00+01:00")) / SEMAINE)) * SEMAINE;
+const decaler = (date: string) => new Date(Date.parse(date) + decalage).toISOString();
+
 // ----- Événements (tournoi foot et soirée BDE : même soir, même lieu) -----
 await inserer("evenements", [
   { asso_id: foot.id, titre: "Tournoi inter-promos", lieu: "Gymnase du campus", debut: "2027-01-22T18:00:00+01:00", fin: "2027-01-22T23:00:00+01:00" },
@@ -151,7 +157,7 @@ await inserer("evenements", [
   { asso_id: foot.id, titre: "Assemblée générale de mi-saison", lieu: "Salle B12", debut: "2027-02-04T18:30:00+01:00", fin: "2027-02-04T20:00:00+01:00" },
   { asso_id: solidaire.id, titre: "Maraude du vendredi", lieu: "Départ du hall principal", debut: "2026-12-18T19:00:00+01:00", fin: "2026-12-18T22:00:00+01:00" },
   { asso_id: solidaire.id, titre: "Tri des denrées collectées", lieu: "Local solidaire", debut: "2027-01-09T10:00:00+01:00", fin: "2027-01-09T13:00:00+01:00" },
-].map((e) => ({ ...e, espace_id: espace.id })));
+].map((e) => ({ ...e, debut: decaler(e.debut), fin: decaler(e.fin), espace_id: espace.id })));
 
 // ----- Accès à transmettre (jamais de mot de passe) et passation en cours -----
 await inserer("acces", [
@@ -220,4 +226,5 @@ await inserer("wiki_fiches", [
   fiche(solidaire, "decision", "AG 2026 : collecte élargie", "Collecte étendue aux produits d'hygiène. Subvention municipale acceptée.", "solidaire/2026-10_CR_AG.md"),
 ]);
 
+console.log(`Événements décalés de ${decalage / SEMAINE} semaine(s) ; conflit de démo le ${decaler("2027-01-22T20:00:00+01:00").slice(0, 10)}`);
 console.log(`OK : 3 assos, ${COMPTES.length} comptes (<login>@example.org), ${total} documents${GEMINI_API_KEY ? "" : " SANS embeddings (GEMINI_API_KEY absente)"}`);

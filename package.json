@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "demo:reset": "node --env-file=.env.local supabase/seed/seed.mts",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/lib/**/*.test.mts\"",
     "test:droits": "docker run -d --rm --name rls -e POSTGRES_PASSWORD=x -v \"$PWD/supabase:/s\" pgvector/pgvector:pg17 && until docker exec rls pg_isready -q -h 127.0.0.1; do sleep 1; done; docker exec rls psql -U postgres -v ON_ERROR_STOP=1 -q -f /s/tests/droits.sql; code=$?; docker stop rls; exit $code"
