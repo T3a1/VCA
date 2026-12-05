@@ -157,7 +157,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T154 | P1 Étude concurrents et chiffres du problème, intégrés au pitch | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [ ] T155 | P1 Squelettes de chargement et transitions légères | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T156 | P1 Annonces de l'espace diffusées à toutes les assos | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/annonces | dep: -
-- [~] T157 | P1 Adhésions : liste des membres, cotisations déclarées, import CSV | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/adhesions | dep: -
+- [r] T157 | P1 Adhésions : liste des membres, cotisations déclarées, import CSV | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/adhesions | dep: -
 - [ ] T158 | P1 Vidéo teaser de 45 secondes avec sous-titres | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/pitch | dep: -
 - [ ] T159 | P1 Paramètres d'asso : logo, description, webhook Discord testable | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/parametres | dep: -
 - [ ] T160 | P2 Modèles de courriers et mails générés depuis la mémoire (mairie, partenaire, traiteur) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant/modeles | dep: -
