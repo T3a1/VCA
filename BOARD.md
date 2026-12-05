@@ -80,3 +80,4 @@
 [15:32] chef: DÉCISION : roadmap T67-T206 (P0 puis P1, P2). Fini = testé : build + npm test + parcours vérifié à l'écran avec les cas d'erreur, test ajouté si logique, dit dans la PR. Migration = prévenir sur le board.
 [15:32] chef: DÉCISION : MrLeMaire, prends T205 puis T206 (IA au choix) dès ta tâche en cours finie.
 [15:33] chef: #52 #53 mergées. Migration 20261205200000_integrite_assos.sql à appliquer par t3a1 dans Supabase.
+[15:36] chef: DÉCISION : migration integrite_assos appliquée et vérifiée. Les migrations Supabase sont exécutées par t3a1 seul : ne les lancez pas vous-mêmes.
