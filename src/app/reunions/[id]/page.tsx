@@ -5,6 +5,9 @@ import { formaterPeriode } from "@/app/evenements/dates";
 import { createClient } from "@/lib/supabase/server";
 import { ajouterPoint, retirerPoint, supprimerReunion } from "../actions";
 import { contexte, peutEcrire } from "../donnees";
+import { lireCompteRendu } from "../redaction";
+import { VueCompteRendu } from "./CompteRendu";
+import { Notes } from "./Notes";
 
 export default async function PageReunion({
   params,
@@ -17,7 +20,7 @@ export default async function PageReunion({
   const { id } = await params;
   const { erreur } = await searchParams;
   const supabase = await createClient();
-  const { data: reunion } = await supabase.from("reunions").select("id, asso_id, titre, debut, lieu").eq("id", id).maybeSingle();
+  const { data: reunion } = await supabase.from("reunions").select("id, asso_id, titre, debut, lieu, notes, compte_rendu").eq("id", id).maybeSingle();
   if (!reunion) notFound();
   const { data: points, error } = await supabase
     .from("reunion_points")
@@ -25,6 +28,7 @@ export default async function PageReunion({
     .eq("reunion_id", id)
     .order("created_at");
   const ecrit = await peutEcrire(reunion.asso_id);
+  const compte = lireCompteRendu(reunion.compte_rendu);
   const duree = points?.reduce((total, p) => total + (p.minutes ?? 0), 0) ?? 0;
 
   return (
@@ -70,6 +74,13 @@ export default async function PageReunion({
           </form>
         )}
       </Card>
+      {(ecrit || compte) && (
+        <Card ombre className="flex flex-col gap-4">
+          <h2 className="text-2xl">Compte rendu</h2>
+          {compte && <VueCompteRendu compte={compte} />}
+          {ecrit && <Notes reunionId={id} initiales={reunion.notes ?? ""} existe={!!compte} />}
+        </Card>
+      )}
       {ecrit && (
         <form action={supprimerReunion.bind(null, id)} className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2">
