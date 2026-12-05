@@ -110,3 +110,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T107 | P1 Résumé automatique de chaque document importé, affiché dans le wiki et la recherche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
 - [ ] T108 | P1 Trésorerie (1/3) : migration budgets et dépenses avec RLS, SQL à signaler au chef | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/migrations | dep: -
 - [ ] T109 | P1 Inscriptions : lien public, capacité, liste des participants et export CSV | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
+- [ ] T110 | P1 Détection des manques : sujets de passation sans document, avec suggestions à compléter | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/manques | dep: -
