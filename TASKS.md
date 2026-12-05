@@ -52,3 +52,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T49 | (proposée) Événements : modifier et supprimer, avec revérification des conflits | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T44
 - [ ] T50 | (proposée) Événements : suivre l'asso active (getAssoActive) et son sélecteur | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: T43
 - [ ] T51 | Données de démo riches : passation en cours, accès, obligations, wiki et événements crédibles pour les 3 assos dans le seed | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed, seed | dep: -
+- [ ] T52 | Wiki et assistant sur le seed : 10 questions de démo vérifiées avec les vraies clés, réponses et sources corrigées | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai | dep: -
