@@ -19,7 +19,7 @@ const ACTIONS_IA = ["/assistant", "/api/assistant", "/brief", "/wiki", "/passati
 export function categorie(methode: string, chemin: string): Categorie | null {
   if (methode === "GET") return PAGES_IA.includes(chemin) ? IA : null;
   if (methode !== "POST") return null;
-  if (sous(chemin, "/connexion")) return CONNEXION;
+  if (sous(chemin, "/connexion") || sous(chemin, "/invitation")) return CONNEXION;
   return ACTIONS_IA.some((racine) => sous(chemin, racine)) ? IA : ENVOI;
 }
 
