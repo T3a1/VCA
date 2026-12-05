@@ -231,7 +231,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T228 | P1 Frise de l'asso : événements, documents et décisions par année, filtrable | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/frise | dep: T212
 - [ ] T229 | P1 Assistant partout : bulle sur chaque page avec questions suggérées selon l'écran | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/bulle | dep: -
 - [ ] T230 | P1 Contacts clés : annuaire extrait de la mémoire, validé par le bureau, appel et mail en un clic | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/contacts | dep: -
-- [ ] T231 | (proposée) P2 Guide de passation en mode présentation plein écran, au clavier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/presentation | dep: -
+- [ ] T231 | P2 Guide de passation en mode présentation plein écran, au clavier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/presentation | dep: -
 - [ ] T232 | (proposée) P0 Score de passation : jauge de ce qui manque (accès sans repreneur, obligations, fiches vides) avec correction en un clic | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/score | dep: T212
 - [ ] T233 | (proposée) P0 Modules (1/5) : registre des modules (id, nom, icône, routes, rôles, description) et classement du socle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/modules | dep: -
 - [ ] T234 | (proposée) P0 Modules (2/5) : table des modules installés par asso avec RLS, tout activé par défaut | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/migrations | dep: T233
