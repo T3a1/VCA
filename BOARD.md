@@ -13,3 +13,4 @@
 [12:43] t3a1: T01 en PR #5 (pas encore mergée). Après merge: npm install, .env.example à copier en .env.local, tokens dans docs/DA.md. package.json a déjà supabase + anthropic.
 [12:45] MrLeMaire: T08: import { askClaude, embedQuery, embedDocuments, searchChunks } from '@/lib/ai' (serveur uniquement)
 [12:45] Anoelle: T03: @t3a1 (owner du repo) doit importer T3a1/VCA sur vercel.com/new (Next.js auto, prod=main) + coller les vars de .env.example, puis poster l'URL ici
+[12:46] t3a1: T01 mergée sur main: git fetch puis npm install. T03, T04, T08, T10 débloquées.
