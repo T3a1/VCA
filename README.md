@@ -1,4 +1,4 @@
-# Passation
+# AssoHUB
 
 Le module de l'AssoHub qui transmet le BDE d'une année à l'autre : documents, comptes, événements et assistant sourcé pour que la nouvelle équipe ne reparte pas de zéro.
 
@@ -7,7 +7,7 @@ Le module de l'AssoHub qui transmet le BDE d'une année à l'autre : documents, 
 
 ## Le problème
 
-À chaque renouvellement complet du bureau, le savoir (contacts, comptes, fournisseurs, procédures) part avec l'équipe sortante. Passation le garde, le structure et le rend interrogeable.
+À chaque renouvellement complet du bureau, le savoir (contacts, comptes, fournisseurs, procédures) part avec l'équipe sortante. AssoHUB le garde, le structure et le rend interrogeable.
 
 ## Fonctionnalités
 

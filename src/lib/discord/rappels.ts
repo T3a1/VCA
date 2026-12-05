@@ -23,7 +23,7 @@ const jourParis = (d: Date) => Date.parse(d.toLocaleDateString("sv-SE", { timeZo
 async function envoyerEmails(destinataires: string[], sujet: string, texte: string) {
   const cle = process.env.RESEND_API_KEY;
   if (!cle) throw new Error("RESEND_API_KEY manquante");
-  const from = process.env.RESEND_FROM || "Passation <onboarding@resend.dev>";
+  const from = process.env.RESEND_FROM || "AssoHUB <onboarding@resend.dev>";
   // Un email par personne : les adresses ne sont pas partagées. 100 max par lot.
   for (let i = 0; i < destinataires.length; i += 100) {
     const reponse = await fetch("https://api.resend.com/emails/batch", {

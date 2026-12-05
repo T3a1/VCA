@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Passation",
-    short_name: "Passation",
+    name: "AssoHUB",
+    short_name: "AssoHUB",
     description: "La mémoire de votre asso, transmise d'un bureau à l'autre.",
     start_url: "/accueil",
     display: "standalone",

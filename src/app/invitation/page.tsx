@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button, Card, Input } from "@/components/ui";
 import { accepterInvitation } from "./actions";
 
-export const metadata = { title: "Rejoindre une asso — Passation" };
+export const metadata = { title: "Rejoindre une asso — AssoHUB" };
 
 export default async function Invitation({ searchParams }: { searchParams: Promise<{ erreur?: string }> }) {
   const { erreur } = await searchParams;

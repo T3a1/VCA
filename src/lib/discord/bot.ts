@@ -33,7 +33,7 @@ export async function repondreDepuisMemoire(guildId: string | undefined, questio
     .select("id")
     .eq("discord_guild_id", guildId)
     .maybeSingle();
-  if (!asso) return "Ce serveur n'est relié à aucune asso Passation.";
+  if (!asso) return "Ce serveur n'est relié à aucune asso AssoHUB.";
 
   try {
     const { answer, sources } = await askMemory(asso.id, question.slice(0, 1000), "membre");

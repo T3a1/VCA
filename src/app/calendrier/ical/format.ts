@@ -37,7 +37,7 @@ export function versIcal(evenements: EvenementIcal[], maintenant = new Date()) {
   const lignes = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Passation//Calendrier//FR",
+    "PRODID:-//AssoHUB//Calendrier//FR",
     "CALSCALE:GREGORIAN",
     ...evenements.flatMap((e) => [
       "BEGIN:VEVENT",

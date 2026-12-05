@@ -27,7 +27,7 @@ export function AppLayout({
       <aside className="flex shrink-0 flex-col bg-brun p-3 text-papier md:w-60 md:p-5 print:hidden">
         <div className="flex items-center justify-between">
           <Link href="/accueil" className="font-titre text-2xl font-bold uppercase text-moutarde">
-            Passation
+            AssoHUB
           </Link>
           <button
             type="button"

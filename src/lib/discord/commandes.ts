@@ -43,7 +43,7 @@ export async function repondreListe(guildId: string | undefined, commande: Comma
   try {
     const { data: asso, error } = await createAdminClient().from("assos").select("id, type").eq("discord_guild_id", guildId).maybeSingle();
     if (error) throw new Error(`assos: ${error.message}`);
-    if (!asso) return "Ce serveur n'est relié à aucune asso Passation.";
+    if (!asso) return "Ce serveur n'est relié à aucune asso AssoHUB.";
     const texte = commande === "evenements" ? await evenements(asso.id) : await echeances(asso.id, asso.type as TypeAsso);
     return texte.slice(0, 2000);
   } catch (erreur) {

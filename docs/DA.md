@@ -1,6 +1,6 @@
 # Direction artistique
 
-Référence stricte : `docs/da/Pitch AssoHub.pdf` (seul le nom change : **Passation**).
+Référence stricte : `docs/da/Pitch AssoHub.pdf` (nom produit : **AssoHUB**).
 
 ## Couleurs (classes Tailwind `bg-*`, `text-*`, `border-*`)
 | Token | Hex | Usage |

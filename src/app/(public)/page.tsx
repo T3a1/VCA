@@ -32,7 +32,7 @@ export default function Landing() {
           Ne repartez plus de <span className="surligne">zéro</span> à chaque bureau
         </h1>
         <p className="max-w-2xl text-lg sm:text-xl">
-          Passation garde la mémoire de votre asso et la transmet d&apos;un bureau à l&apos;autre, sans rien perdre.
+          AssoHUB garde la mémoire de votre asso et la transmet d&apos;un bureau à l&apos;autre, sans rien perdre.
         </p>
         <div className="flex flex-wrap gap-3">
           <Link

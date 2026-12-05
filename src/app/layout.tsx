@@ -11,11 +11,11 @@ const DESCRIPTION = "La mémoire de votre asso, transmise d'un bureau à l'autre
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")),
-  title: { default: "Passation", template: "%s · Passation" },
+  title: { default: "AssoHUB", template: "%s · AssoHUB" },
   description: DESCRIPTION,
-  applicationName: "Passation",
-  openGraph: { title: "Passation", description: DESCRIPTION, siteName: "Passation", locale: "fr_FR", type: "website" },
-  twitter: { card: "summary_large_image", title: "Passation", description: DESCRIPTION },
+  applicationName: "AssoHUB",
+  openGraph: { title: "AssoHUB", description: DESCRIPTION, siteName: "AssoHUB", locale: "fr_FR", type: "website" },
+  twitter: { card: "summary_large_image", title: "AssoHUB", description: DESCRIPTION },
 };
 
 export const viewport: Viewport = { themeColor: "#a84826" };

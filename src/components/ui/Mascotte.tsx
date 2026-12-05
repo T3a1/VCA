@@ -9,7 +9,7 @@ export function Mascotte({ className = "" }: { className?: string }) {
       viewBox="0 0 150 120"
       className={className}
       role="img"
-      aria-label="Mascottes Passation"
+      aria-label="Mascottes AssoHUB"
     >
       {hauteurs.map((h, i) => {
         const x = 5 + i * 48;

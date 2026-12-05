@@ -1,12 +1,12 @@
-# Passation — slides de pitch
+# AssoHUB — slides de pitch
 
-Référence visuelle : `docs/da/Pitch AssoHub.pdf` (nom produit = **Passation**).
+Référence visuelle : `docs/da/Pitch AssoHub.pdf` (nom produit = **AssoHUB**).
 Couleurs : fond `#F4EADD`, brun `#3B2A20`, terracotta `#B9532F`, moutarde `#EDB052`, sauge `#7C8455`, sable `#E2C0A0`, papier `#FCF4ED`.
 Typo : titres Oswald Bold MAJUSCULES, texte Open Sauce One.
 
 ---
 
-## 1. Passation
+## 1. AssoHUB
 Le module qui transmet le BDE d'une année à l'autre.
 *Tout votre BDE, au même endroit.*
 

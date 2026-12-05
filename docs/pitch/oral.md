@@ -1,4 +1,4 @@
-# Pitch oral — Passation (5 min)
+# Pitch oral — AssoHUB (5 min)
 
 ## Chronomètre (5 min)
 
@@ -12,7 +12,7 @@
 
 ## Questions / réponses jury
 
-1. **Pourquoi « Passation » et pas un simple drive ?** Un drive stocke, Passation guide : parcours par rôle et assistant qui répond avec les sources.
+1. **Pourquoi AssoHUB et pas un simple drive ?** Un drive stocke, AssoHUB guide : parcours par rôle et assistant qui répond avec les sources.
 2. **Les données sont-elles réelles ?** Non, tout est fictif (espace « Campus Lille », BDE Les Beffrois).
 3. **Comment l'assistant évite-t-il d'inventer ?** Il répond à partir des documents indexés et cite ses sources.
 4. **Que devient une donnée sensible (IBAN, numéros) ?** Elle est masquée avant stockage (`masked_count`).
