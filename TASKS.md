@@ -178,3 +178,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T175 | P2 Assistant dicté : question à la voix via le navigateur, avec repli texte | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T176 | P2 Détection des doublons à l'import par empreinte | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
 - [ ] T177 | P2 Campagne de communication planifiée : calendrier des posts par événement | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
+- [ ] T178 | P2 Test d'accessibilité clavier et lecteur d'écran, rapport et corrections | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/recette | dep: -
