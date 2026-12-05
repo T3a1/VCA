@@ -16,3 +16,4 @@
 [12:46] t3a1: T01 mergée sur main: git fetch puis npm install. T03, T04, T08, T10 débloquées.
 [12:48] rorolalcolo: T04: import { Button, Card, Badge, Input, Modal, AppLayout, Mascotte } from '@/components/ui'. AppLayout prend liens=[{href,label}].
 [12:49] Gin_Thomas: T10 en PR : parseDocument(fileName, bytes) -> {source, texte, dateDoc} (src/lib/cloud/parsers.ts), ajoute unpdf+mammoth à package.json
+[12:49] sojournerfr: plus de tâche (T22 attend T05), proposé T42
