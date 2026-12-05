@@ -12,6 +12,7 @@ const retours: Record<string, string> = {
   ok: "Événement publié sur Discord.",
   echec: "La publication Discord a échoué (en partie ou en totalité), réessayez.",
   droits: "Vous n'avez pas le droit de publier cet événement.",
+  passe: "Message publié. L'événement ayant déjà commencé, il n'est pas programmé sur Discord.",
   config: "Discord n'est pas entièrement configuré : la publication est incomplète.",
 };
 

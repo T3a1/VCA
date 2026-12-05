@@ -62,7 +62,14 @@ export function Formulaire({
               {etat.alerte.messages.map((m) => (
                 <p key={m}>{m}</p>
               ))}
-              {etat.alerte.suggestion && <p>Créneau libre proposé : {etat.alerte.suggestion}</p>}
+              {etat.alerte.suggestion && (
+                <div className="flex flex-wrap items-center gap-3">
+                  <p>Créneau libre proposé : {etat.alerte.suggestion.libelle}</p>
+                  <Button type="submit" variant="secondaire" name="appliquer" value={etat.alerte.suggestion.creneau} disabled={enCours}>
+                    Utiliser ce créneau
+                  </Button>
+                </div>
+              )}
             </div>
           )}
           <div className="flex flex-wrap gap-3">

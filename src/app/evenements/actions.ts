@@ -6,12 +6,12 @@ import { requireMember } from "@/lib/auth";
 import { analyserCreneau } from "@/lib/calendrier";
 import { creerEvenementProgramme, envoyerMessage, publicationManquantes } from "@/lib/discord";
 import { createClient } from "@/lib/supabase/server";
-import { formaterPeriode, parisVersIso } from "./dates";
+import { formaterPeriode, isoVersParis, parisVersIso } from "./dates";
 import { gereEvenement, lireEvenement } from "./donnees";
 
 export type EtatCreation = {
   erreur?: "droits" | "champs" | "dates" | "enregistrement";
-  alerte?: { messages: string[]; suggestion: string | null; jeton: string };
+  alerte?: { messages: string[]; suggestion: { libelle: string; creneau: string } | null; jeton: string };
   valeurs?: Record<string, string>;
 };
 
@@ -21,6 +21,10 @@ export async function enregistrerEvenement(_etat: EtatCreation, formData: FormDa
     ["id", "asso_id", "titre", "lieu", "debut", "fin", "description"].map((n) => [n, champ(n)]),
   );
   const echec = (erreur: EtatCreation["erreur"]): EtatCreation => ({ erreur, valeurs });
+
+  // « Utiliser ce créneau » : on remplit les dates, l'envoi suivant revérifie.
+  const [nouveauDebut, nouvelleFin] = champ("appliquer").split("|");
+  if (nouveauDebut && nouvelleFin) return { valeurs: { ...valeurs, debut: nouveauDebut, fin: nouvelleFin } };
 
   // En modification, l'asso est celle de l'événement, pas celle envoyée par le formulaire.
   const id = champ("id");
@@ -44,9 +48,14 @@ export async function enregistrerEvenement(_etat: EtatCreation, formData: FormDa
       excludeId: id || undefined,
     });
     if (conflits.length > 0) {
-      const libre =
-        suggestion &&
-        formaterPeriode(new Date(suggestion.debut).toISOString(), new Date(suggestion.fin).toISOString());
+      const proposition = suggestion && {
+        debut: new Date(suggestion.debut).toISOString(),
+        fin: new Date(suggestion.fin).toISOString(),
+      };
+      const libre = proposition && {
+        libelle: formaterPeriode(proposition.debut, proposition.fin),
+        creneau: `${isoVersParis(proposition.debut)}|${isoVersParis(proposition.fin)}`,
+      };
       return { valeurs, alerte: { messages: conflits.map((c) => c.message), suggestion: libre, jeton } };
     }
   }
@@ -95,12 +104,14 @@ export async function publierSurDiscord(id: string) {
   const infos = { ...evenement, asso: evenement.assos?.nom ?? null };
   const supabase = await createClient();
   let echec = false;
+  // Discord refuse de programmer un événement déjà commencé.
+  const commence = Date.parse(evenement.debut) <= Date.now();
 
   for (const [colonne, publier] of [
     ["discord_message_id", envoyerMessage],
     ["discord_event_id", creerEvenementProgramme],
   ] as const) {
-    if (evenement[colonne]) continue;
+    if (evenement[colonne] || (commence && colonne === "discord_event_id")) continue;
     try {
       const discordId = await publier(infos);
       const { error } = await supabase
@@ -114,5 +125,7 @@ export async function publierSurDiscord(id: string) {
     }
   }
 
-  retour(!echec ? "ok" : publicationManquantes().length ? "config" : "echec");
+  if (echec) retour(publicationManquantes().length ? "config" : "echec");
+  revalidatePath("/evenements");
+  retour(commence && !evenement.discord_event_id ? "passe" : "ok");
 }
