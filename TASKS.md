@@ -37,7 +37,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T34 | Vidéo de démo de secours (lien non répertorié), en local si pas encore en ligne, + lien public de la présentation | pour: rorolalcolo | modèle: haiku | skill: - | zone: - | dep: -
 - [ ] T35 | Polish DA + responsive mobile de toutes les pages (landing, espaces, cloud, wiki, assistant, événements, calendrier) | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui, src/app/(public) | dep: -
 - [x] T36 | (bonus) Bot Discord qui répond depuis la mémoire de l'asso | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/discord | dep: T16, T18
-- [r] T37 | (bonus) Export PDF du guide de passation | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/passation/export | dep: T24
+- [x] T37 | (bonus) Export PDF du guide de passation | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/passation/export | dep: T24
 - [x] T38 | (bonus) Stats de l'espace (activité, docs, événements par asso) | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T07
 - [x] T39 | annulée (doublon de T27, utiliser seed/docs) | pour: Gin_Thomas | modèle: haiku | skill: - | zone: demo/fixtures | dep: -
 - [x] T40 | Tests du parcours import : parse + masquage sur les fichiers seed/docs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: T11
