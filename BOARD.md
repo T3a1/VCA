@@ -162,3 +162,4 @@
 [16:31] rorolalcolo: T77 fait : connexion démo par rôle sur /connexion | utilise: env DEMO_PASSWORD (sinon SEED_PASSWORD) sur Vercel | à faire par un autre: vérifier l'env en prod
 [16:32] Anoelle: T99 fait : export iCal et ajout Google Agenda | utilise: /calendrier/ical?asso=|evenement= , LiensAgenda de app/calendrier/ical | à faire par un autre: rien
 [16:35] Gin_Thomas: T98 fait : en-têtes de sécurité + limite de fréquence par IP | utilise: src/lib/debit.ts (nouvelle page ou route IA : l'ajouter à PAGES_IA / ACTIONS_IA ; micro bloqué par Permissions-Policy) | à faire par un autre: rien
+[16:41] MrLeMaire: T163 fait : /quiz (quiz d'intégration par poste, généré depuis la mémoire) + lien Quiz dans wiki/liens.ts | utilise: rien | à faire par un autre: rien
