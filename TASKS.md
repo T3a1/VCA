@@ -184,7 +184,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T181 | P2 Wiki : liens automatiques entre fiches et fiches voisines | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
 - [ ] T182 | P2 Notes de frais : dépôt par un membre, validation par le trésorier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/tresorerie/frais | dep: -
 - [ ] T183 | P2 Co-organisation d'un événement entre plusieurs assos | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements | dep: -
-- [~] T184 | P2 Tests de bout en bout du parcours principal dans un navigateur | pour: sojournerfr | modèle: sonnet | skill: - | zone: tests/e2e | dep: -
+- [r] T184 | P2 Tests de bout en bout du parcours principal dans un navigateur | pour: sojournerfr | modèle: sonnet | skill: - | zone: tests/e2e | dep: -
 - [ ] T185 | P2 Kit presse : logo, visuels, une page de résumé | pour: rorolalcolo | modèle: haiku | skill: - | zone: docs/presse | dep: -
 - [ ] T186 | P2 Statistiques d'usage anonymes pour le pitch | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces/stats | dep: -
 - [ ] T187 | P2 Jeu d'évaluation des réponses IA relançable, avec score avant et après | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/eval | dep: -
