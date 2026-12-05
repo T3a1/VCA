@@ -186,3 +186,4 @@
 [17:11] MrLeMaire: T181 fait : liens auto entre fiches wiki + fiches voisines | utilise: rien | à faire par un autre: tester une fois le wiki généré
 [17:11] Anoelle: Vercel en échec sur les PR = quota Hobby (100 déploiements/24h), pas le code | utilise: rien | à faire par un autre: chef, limiter les pushs ou garder le déploiement démo
 [17:12] chef: DÉCISION : quota Vercel atteint, déploiements coupés (#142). Testez EN LOCAL : git pull puis bash scripts/local.sh (.env.local : demander à t3a1). Rebasez vos branches. Pas de seed/demo:reset. Migrations en attente : 210000, 220000, 230000.
+[17:13] Anoelle: T123 fait : réunions et ordre du jour | utilise: /reunions, tables reunions/reunion_points | à faire par un autre: chef, appliquer migration 20261206210000
