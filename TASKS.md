@@ -65,4 +65,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T62 | Wiki : recherche par mot-clé et bouton « Demander à l'assistant » sur chaque fiche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
 - [ ] T63 | PRIORITÉ : sur https://assohub.vercel.app vérifier connexion, dépôt, masquage, assistant, conflit, et corriger | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: -
 - [ ] T64 | Recette en ligne : événements, passation, calendrier, Discord et rappels, avec corrections | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements, src/app/passation, src/app/calendrier | dep: -
-- [ ] T65 | (proposée) Tableau de bord de l'asso : prochains événements, conflits, échéances et passation en cours sur la page d'accueil connectée | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
+- [ ] T65 | Tableau de bord de l'asso : prochains événements, conflits, échéances et passation en cours | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
