@@ -100,3 +100,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T97 | P0 Réponses en streaming avec indicateur et bouton d'arrêt | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T98 | P0 En-têtes de sécurité, limites de taille et de fréquence sur envois et actions IA | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: next.config | dep: -
 - [ ] T99 | P0 Export iCal du calendrier et ajout à Google Agenda | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/calendrier | dep: -
+- [ ] T100 | P0 Partenaires (1/2) : annuaire, contacts, historique, migration avec RLS à signaler | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/partenaires | dep: -
