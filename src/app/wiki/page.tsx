@@ -39,6 +39,9 @@ export default async function Wiki({ searchParams }: { searchParams: Promise<{ e
         <Button variant="secondaire">Chercher</Button>
         {mot && <Link href="/wiki" className="px-2 py-2 font-semibold underline">Effacer</Link>}
       </form>
+      {["bureau", "ancien"].includes(membre.role) && (
+        <p className="mb-4"><Link href="/wiki/coherence" className="font-semibold underline">Vérifier la cohérence des documents</Link></p>
+      )}
       {erreur && (
         <p role="alert" className="mb-4 rounded-carte border border-terracotta bg-papier p-3 text-terracotta">
           {erreur === "quota" ? MESSAGE_QUOTA : "La génération a échoué (service IA indisponible ou clé manquante). Réessaie dans un instant."}

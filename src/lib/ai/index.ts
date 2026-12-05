@@ -10,3 +10,5 @@ export type { EchangePrecedent, MemoryAnswer, MemorySource } from "./memory";
 export { QuotaError, MESSAGE_QUOTA } from "./limites";
 export { detecterManques } from "./manques";
 export type { Manque, ManquesPoste } from "./manques";
+export { detecterContradictions } from "./coherence";
+export type { Contradiction } from "./coherence";
