@@ -62,7 +62,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T59 | Tests automatisés des droits et du parcours serveur (conflits, masquage, rôles) lancés par npm test, README technique du schéma | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib, docs | dep: -
 - [ ] T60 | Passation : checklist enrichie avec les accès à transférer et les obligations à venir pour le poste | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/passation | dep: -
 - [ ] T61 | Durcir les restes de T53 : discord_guild_id unique, documents/chunks liés à la même asso (migration à signaler au chef) | pour: Gin_Thomas | modèle: opus | skill: - | zone: supabase/migrations | dep: -
-- [ ] T62 | (proposée) Wiki : recherche par mot-clé dans la liste et bouton « Demander à l'assistant » sur chaque fiche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
+- [ ] T62 | Wiki : recherche par mot-clé et bouton « Demander à l'assistant » sur chaque fiche | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/wiki | dep: -
 - [ ] T63 | (proposée) Vérifier en ligne le parcours démo complet (connexion, dépôt, masquage, assistant, conflit) et corriger | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: T03
 - [ ] T64 | (proposée) Recette complète sur la vraie base : événements, passation, calendrier, Discord et rappels, avec corrections | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/evenements, src/app/passation, src/app/calendrier | dep: -
 - [ ] T65 | (proposée) Tableau de bord de l'asso : prochains événements, conflits, échéances et passation en cours sur la page d'accueil connectée | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
