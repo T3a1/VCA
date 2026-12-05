@@ -173,7 +173,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T170 | P2 Corbeille avec restauration pendant 30 jours | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/corbeille | dep: -
 - [ ] T171 | P2 QR code de pointage à l'entrée et statistiques de présence | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
 - [x] T172 | P2 Modèles d'asso (BDE, sport, solidaire) : dossiers et checklists préremplis | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed | dep: -
-- [ ] T173 | P2 Page « Fonctionnalités » détaillée avec captures | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public)/fonctionnalites | dep: -
+- [x] T173 | P2 Page « Fonctionnalités » détaillée avec captures | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public)/fonctionnalites | dep: -
 - [ ] T174 | P2 Double authentification optionnelle pour le bureau | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/auth/mfa | dep: -
 - [x] T175 | P2 Assistant dicté : question à la voix via le navigateur, avec repli texte | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [x] T176 | P2 Détection des doublons à l'import par empreinte | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud | dep: -
