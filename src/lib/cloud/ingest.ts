@@ -1,4 +1,4 @@
-import { embedDocuments } from "@/lib/ai";
+import { embedDocuments, resumerDocument } from "@/lib/ai";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { decouper } from "./chunks";
 import { masquer } from "./masking";
@@ -87,6 +87,9 @@ export async function ingestFile(
       throw new ErreurIngestion("enregistrement", erreurChunks);
     }
   }
+
+  // Résumé IA : au mieux, un échec (quota, colonne absente) ne doit jamais faire échouer l'import.
+  await resumerDocument(document.id).catch((e) => console.error("resume", e));
 
   return { documentId: document.id, maskedCount };
 }

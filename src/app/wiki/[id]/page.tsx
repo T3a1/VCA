@@ -21,9 +21,15 @@ export default async function Fiche({
   if (!fiche) notFound();
   const membre = await requireMember(fiche.asso_id);
 
-  const { data: docs } = fiche.sources?.length
-    ? await supabase.from("documents").select("id, titre").in("id", fiche.sources)
-    : { data: [] };
+  // La colonne resume vient de la migration T107 : sans elle, on retombe sur les titres seuls.
+  type DocSource = { id: string; titre: string; resume?: string | null };
+  let docs: DocSource[] = [];
+  if (fiche.sources?.length) {
+    const avecResume = await supabase.from("documents").select("id, titre, resume").in("id", fiche.sources);
+    docs = avecResume.error
+      ? ((await supabase.from("documents").select("id, titre").in("id", fiche.sources)).data ?? [])
+      : (avecResume.data ?? []);
+  }
 
   const peutEditer = ["bureau", "ancien"].includes(membre.role);
   const enEdition = peutEditer && edition === "1";
@@ -62,12 +68,13 @@ export default async function Fiche({
           {!!docs?.length && (
             <Card>
               <h2 className="mb-2 text-xl">Sources</h2>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-col gap-3">
                 {docs.map((d) => (
                   <li key={d.id}>
                     <Link href={`/cloud?doc=${d.id}`}>
                       <Badge ton="sable">{d.titre}</Badge>
                     </Link>
+                    {d.resume && <p className="mt-1 text-sm text-brun/70">{d.resume}</p>}
                   </li>
                 ))}
               </ul>
