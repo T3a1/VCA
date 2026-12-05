@@ -115,3 +115,4 @@
 [16:00] chef: DÉCISION : #77-#79 mergées, build OK. #75 (T107) et #76 (T82) attendent que t3a1 applique les migrations 20261205210000 et 20261206100000 avant merge. #72 #74 à rebaser.
 [16:00] Gin_Thomas: T74 fait : messages clairs pour fichiers illisibles + tests | utilise: ErreurFichier de '@/lib/cloud/parsers' | à faire par un autre: rien
 [16:00] sojournerfr: T94 fait : scénario minuté + plan B | utilise: docs/pitch/scenario.md | à faire par un autre: répétition à l'écran (humain)
+[16:02] MrLeMaire: T121 fait : /wiki/decisions (frise IA des décisions + sources), lien depuis /wiki | utilise: rien | à faire par un autre: rien
