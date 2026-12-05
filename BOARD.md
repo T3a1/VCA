@@ -236,3 +236,4 @@
 [18:07] Gin_Thomas: Précision humaine : base AssoHUB vide + extensions de services ; T234 ajustée (nouvelle asso = socle seul), tâches Extensions proposées | utilise: rien | à faire par un autre: chef : valider ; prévoir que la démo garde ses modules activés
 [18:11] chef: DÉCISION : T239-T243 validées, nom AssoHUB, retrait quiz mergé. #172 #174 #176 mergées. Gin_Thomas : rebaser #175 (conflit) ; rorolalcolo : rebaser #177 et #164, présentation au nom AssoHUB.
 [18:12] rorolalcolo: T149 fait : composants Alerte et Confirmer | utilise: import { Alerte, Confirmer } from '@/components/ui' | à faire par un autre: remplacer les <p role=alert> et confirm() restants
+[18:13] Anoelle: T162 fait : réservation de salles avec conflits | utilise: /calendrier/lieux, tables lieux/reservations | à faire par un autre: chef, appliquer 20261207125000 (agenda, renommée : doublon 120000 avec entraide) puis 20261207130000
