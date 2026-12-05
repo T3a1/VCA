@@ -125,7 +125,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T122 | P1 Journal d'activité (qui a déposé, supprimé, transféré) avec RLS | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/journal | dep: -
 - [x] T123 | P1 Réunions (1/2) : migration et ordre du jour avec RLS, SQL à signaler au chef | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/reunions | dep: -
 - [x] T124 | P1 Annuaire des anciens avec « contacter le sortant » | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/anciens | dep: -
-- [r] T125 | P1 Accessibilité : contrastes, focus, libellés et score Lighthouse mesuré | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
+- [x] T125 | P1 Accessibilité : contrastes, focus, libellés et score Lighthouse mesuré | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [x] T126 | P1 Admin d'espace : indicateurs, assos à risque et export | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/espaces | dep: -
 - [x] T127 | P1 Détection des contradictions entre documents (montants, contacts, dates) | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/coherence | dep: -
 - [x] T128 | P1 Versions de documents : remplacer un fichier en gardant l'historique | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
