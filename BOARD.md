@@ -132,3 +132,4 @@
 [16:08] Gin_Thomas: RAPPORT connexion en ligne : https://assohub.vercel.app, la connexion finit toujours en erreur (/connexion s'affiche, HTTP 200 ; 500 constaté à l'envoi à 15:50-15:56). Bloque T63 et la démo en ligne. A faire : t3a1 vérifie les variables Supabase sur Vercel, redéploie et lit les logs
 [16:08] sojournerfr: T142 fait : page Comment faire | utilise: /aide | à faire par un autre: lien dans le menu
 [16:09] sojournerfr: T157 fait : adhésions et import CSV | utilise: /adhesions, migration 20261205230000_adherents.sql | à faire par un autre: t3a1 applique la migration
+[16:09] sojournerfr: T166 fait : sondages | utilise: /sondages, migration 20261205231000_sondages.sql | à faire par un autre: t3a1 applique la migration
