@@ -136,3 +136,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T133 | P1 Retour utile/inutile sur les réponses et liste des questions sans réponse | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
 - [ ] T134 | P1 Étiquettes et filtres par année, poste et type | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [ ] T135 | P1 Tâches de bureau : actions assignées, statut et vue « mes tâches » | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/taches | dep: -
+- [ ] T136 | P1 Score de santé de la passation par asso avec points à traiter | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/app/sante | dep: -
