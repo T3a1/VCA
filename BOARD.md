@@ -252,3 +252,4 @@
 [10:20] Gin_Thomas: T242 fait : /modules/extensions ; webhookAsso() lit l'extension Discord avant assos.discord_webhook_url | utilise: onglets Modules/Extensions | à faire par un autre: merger #189 avant
 [10:24] Gin_Thomas: T243 fait : publication Teams + posts Instagram/LinkedIn selon extensions actives (fiche événement) | utilise: publierSurTeams | à faire par un autre: merger #189, #190 avant
 [10:29] Gin_Thomas: T237 fait : GardeModule dans Cadre, routes d'un module non installé = invitation à l'installer | utilise: rien | à faire par un autre: merger #187 avant
+[10:32] Gin_Thomas: T238 fait : packs de modules par type d'asso à la création (src/lib/modules/packs.ts) | utilise: PACKS, packPour | à faire par un autre: merger #187 avant
