@@ -57,7 +57,7 @@ Page `/options` (« Settings » en anglais) :
 - raccourcis clavier (`Ctrl + K`) activables ou non ;
 - liens vers les notifications, le compte et l'export des données.
 
-Les choix sont enregistrés dans le navigateur (`localStorage`, clé `options`). Logique pure testée dans `src/lib/options.ts`. Audit détaillé : [`recette/accessibilite.md`](recette/accessibilite.md).
+Les choix sont enregistrés dans le navigateur (`localStorage`, clé `options`) et dans le profil (colonne `profiles.options`), reprise sur un nouvel appareil. Logique pure testée dans `src/lib/options.ts`. Audit détaillé : [`recette/accessibilite.md`](recette/accessibilite.md).
 
 ## Langue
 
