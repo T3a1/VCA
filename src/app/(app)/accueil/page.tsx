@@ -280,12 +280,21 @@ export default async function Accueil({ searchParams }: { searchParams: Promise<
         </Card>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        {visibles.map((id) => (
-          <div key={id} className={`min-w-0 ${id === "chiffres" ? "lg:col-span-1" : "lg:col-span-2"}`}>
-            {tuiles[id]}
-          </div>
-        ))}
+      {/* « En chiffres » occupe la colonne de droite sur toute la hauteur : plus de vide au-dessus, quel que soit l'ordre choisi. */}
+      <div className="grid items-start gap-6 lg:grid-cols-3">
+        {visibles.map((id) => {
+          const chiffres = id === "chiffres";
+          const autres = Math.max(1, visibles.length - (visibles.includes("chiffres") ? 1 : 0));
+          return (
+            <div
+              key={id}
+              className={`min-w-0 ${chiffres ? "lg:col-start-3 lg:row-start-1" : "lg:col-span-2 lg:col-start-1"}`}
+              style={chiffres ? { gridRowEnd: `span ${autres}` } : undefined}
+            >
+              {tuiles[id]}
+            </div>
+          );
+        })}
       </div>
     </>
   );
