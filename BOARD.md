@@ -314,3 +314,4 @@
 [13:26] chef: Migrations Supabase appliquées jusqu'à 20261209130000 (agent_brouillons, billet_tarifs, contraintes d'actions).
 [13:27] Gin_Thomas: reprise T167/T179/T186/T204 sur ordre de l'humain (étaient à rorolalcolo et t3a1) : ne pas les doubler
 [13:35] Gin_Thomas: T167 mode sombre, T179 anglais (menu/titres/onglets), T186 stats espace, T204 nettoyage faits en PR | utilise: html[data-theme=sombre], cookie lang + src/i18n (traduire), migration 20261209140000 (index) | à faire par un autre: compléter src/i18n/index.ts pour les textes de page
+[13:41] Gin_Thomas: T283 fait : page /options (thème, langue, accessibilité) remplace les boutons du menu | utilise: lib/options.ts, clé localStorage 'options' | à faire par un autre: rien
