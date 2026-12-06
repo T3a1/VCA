@@ -228,7 +228,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T225 | P0 Recette en local du scénario de démo sur le dernier main : chaque écran, cas d'erreur, liste de bugs et corrections hors src/components/ui | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/recette | dep: -
 - [x] T226 | P0 Sécurité finale : secrets dans l'historique, en-têtes HTTP, routes API sans session, rapport et corrections | pour: sojournerfr | modèle: sonnet | skill: - | zone: docs/securite, src/app/api | dep: -
 - [x] T227 | P1 Assistant : panneau latéral montrant le passage source surligné à côté de la réponse | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/assistant | dep: -
-- [ ] T228 | P1 Frise de l'asso : événements, documents et décisions par année, filtrable | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/frise | dep: T212
+- [~] T228 | P1 Frise de l'asso : événements, documents et décisions par année, filtrable | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/frise | dep: T212
 - [x] T229 | P1 Assistant partout : bulle sur chaque page avec questions suggérées selon l'écran | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/bulle | dep: -
 - [x] T230 | P1 Contacts clés : annuaire extrait de la mémoire, validé par le bureau, appel et mail en un clic | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/contacts | dep: -
 - [ ] T231 | P2 Guide de passation en mode présentation plein écran, au clavier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/presentation | dep: -
