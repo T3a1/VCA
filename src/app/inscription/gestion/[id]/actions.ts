@@ -1,5 +1,6 @@
 "use server";
 
+import { lirePrix } from "@/lib/billetterie";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
@@ -52,4 +53,20 @@ export async function pointer(id: string, inscriptionId: string, present: boolea
   const base = `/inscription/gestion/${id}${retour}`;
   revalidatePath(`/inscription/gestion/${id}`);
   redirect(error || !data?.length ? `${base}${base.includes("?") ? "&" : "?"}erreur=1` : base);
+}
+
+export async function ajouterTarif(id: string, formData: FormData) {
+  const supabase = await autoriser(id);
+  const nom = String(formData.get("nom") ?? "").trim().slice(0, 80);
+  const prix = lirePrix(String(formData.get("prix") ?? ""));
+  const places = Number(formData.get("places") || 0);
+  if (!nom || prix === null) terminer(id, true);
+  const { error } = await supabase.from("billet_tarifs").insert({ evenement_id: id, nom, prix, places: Number.isInteger(places) && places > 0 ? places : null });
+  terminer(id, !!error);
+}
+
+export async function retirerTarif(id: string, tarifId: string) {
+  const supabase = await autoriser(id);
+  const { error } = await supabase.from("billet_tarifs").delete().eq("id", tarifId).eq("evenement_id", id);
+  terminer(id, !!error);
 }

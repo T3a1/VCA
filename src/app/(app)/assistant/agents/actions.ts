@@ -9,7 +9,7 @@ import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 
 const UUID = /^[0-9a-f-]{36}$/i;
-const ACTIONS: ActionAgentId[] = ["subvention", "billetterie", "post", "reunion", "retroplanning", "sponsoring"];
+const ACTIONS: ActionAgentId[] = ["subvention", "billetterie", "tarifs", "post", "reunion", "retroplanning", "sponsoring"];
 
 async function bureau() {
   const asso = await getAssoActive();
@@ -67,6 +67,12 @@ export async function confirmerLivrable(brut: Livrable, evenementId: string): Pr
     if (error) return { error: "La demande n'a pas pu être créée (module Subventions activé ? droits du bureau ?)." };
     revalidatePath("/tresorerie/subventions");
     return { ok: true, href: `/tresorerie/subventions/${data.id}`, message: "Demande créée en brouillon dans Subventions." };
+  }
+  if (livrable.action === "tarifs") {
+    const { error } = await supabase.from("billet_tarifs").insert(livrable.tarifs.map((t) => ({ evenement_id: evenementId, nom: t.nom, prix: t.prix, places: t.places })));
+    if (error) return { error: "Les tarifs n'ont pas pu être créés (migration des tarifs appliquée ? droits du bureau ?)." };
+    revalidatePath(`/inscription/gestion/${evenementId}`);
+    return { ok: true, href: `/inscription/gestion/${evenementId}`, message: `${livrable.tarifs.length} tarif(s) ajouté(s) à la billetterie.` };
   }
   if (livrable.action === "billetterie") {
     const { error } = await supabase.from("inscription_reglages").upsert({ evenement_id: evenementId, ouvertes: true, capacite: livrable.capacite });
