@@ -282,4 +282,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T279 | P1 Agents président (résumé de la semaine) et passation (dossier du poste qui change) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: T277
 - [r] T280 | P2 Choix du responsable affiché si plusieurs membres correspondent, et détection des doublons de tâches reformulées | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/reunions | dep: -
 - [r] T281 | P2 Prix et paliers de billetterie, agent trésorier propose les tarifs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
-- [~] T282 | P2 Agents filtrés par poste réel (mandats) au lieu de tout le bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: -
+- [r] T282 | P2 Agents filtrés par poste réel (mandats) au lieu de tout le bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: -
