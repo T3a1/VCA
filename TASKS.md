@@ -239,7 +239,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T236 | P0 Modules (4/5) : menu, palette Ctrl+K et accueil construits depuis les modules installés | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T234
 - [r] T237 | P1 Modules (5/5) : page « module non installé » qui bloque les routes et propose de l'activer | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/modules | dep: T234
 - [r] T238 | P1 Store : packs prêts à l'emploi selon le type d'asso (BDE, sport, solidaire) à la création | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T235
-- [~] T239 | P0 Refonte visuelle (1/2) : nouvelle direction claire et aérée (couleurs, typo, espacements, composants, navigation), maquette sur l'accueil à valider | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
+- [r] T239 | P0 Refonte visuelle (1/2) : nouvelle direction claire et aérée (couleurs, typo, espacements, composants, navigation), maquette sur l'accueil à valider | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T240 | P0 Refonte visuelle (2/2) : appliquer la direction validée à toutes les pages | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: -
 - [r] T241 | P0 Extensions (1/3) : registre des services (Discord, Instagram, Teams, LinkedIn…) et activation par asso, secrets côté serveur uniquement | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/extensions | dep: T234
 - [r] T242 | P0 Extensions (2/3) : onglet Extensions du store avec réglages simples par service, Discord existant branché en premier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/modules | dep: T235
