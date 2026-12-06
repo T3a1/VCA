@@ -293,3 +293,4 @@
 [12:03] Anoelle: T183 fait : co-organisation d'un événement | utilise: gereEvenement({id, asso_id}) et membreEvenement, SQL gere_evenement() | à faire par un autre: chef, appliquer 20261208190000 après 180000
 [12:09] Gin_Thomas: T240 fait : connexion + /fonctionnalités en direction claire (le reste suivait déjà les jetons T239) | utilise: rien | à faire par un autre: rien
 [12:12] Anoelle: T195 fait : préférences de notification par membre | utilise: /notifications/preferences, filtrerParPreferences dans lib/notifications/categories | à faire par un autre: chef, appliquer 20261208200000
+[12:13] Anoelle: plus de tâche, proposé T266/T267 (T64 reste à faire par un humain connecté)
