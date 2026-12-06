@@ -1,5 +1,5 @@
 import { createPublicKey, verify } from "node:crypto";
-import { askMemory, MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
+import { askMemory } from "@/lib/ai";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /** Bot Discord (serveur uniquement) : commande /question qui répond depuis la mémoire de l'asso. */

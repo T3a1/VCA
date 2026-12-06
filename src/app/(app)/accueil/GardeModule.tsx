@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { Card, Envoyer, Icone, Titre } from "@/components/ui";
+import { Card, Envoyer, Titre } from "@/components/ui";
 import type { NomIcone } from "@/components/ui/Icone";
 import { installer } from "@/app/(app)/modules/actions";
 
