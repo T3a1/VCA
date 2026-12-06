@@ -152,3 +152,15 @@ export const textePost = (l: Extract<Livrable, { action: "post" }>) => `${l.lege
 
 /** Texte prêt à coller dans un mail. */
 export const texteMail = (l: Extract<Livrable, { action: "sponsoring" }>) => `Objet : ${l.objet}\n\n${l.corps}`;
+
+/** Libellé d'une action dans l'historique (agents et cartes @ de l'assistant). */
+export const LIBELLE_ACTION: Record<string, string> = {
+  subvention: "Demande de subvention",
+  billetterie: "Billetterie",
+  post: "Post Instagram",
+  reunion: "Réunion",
+  retroplanning: "Rétroplanning",
+  sponsoring: "Mail de sponsoring",
+  tache: "Tâche",
+  annonce: "Annonce",
+};
