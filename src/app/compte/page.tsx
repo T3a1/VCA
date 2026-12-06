@@ -64,6 +64,34 @@ export default async function Compte({ searchParams }: { searchParams: Promise<{
             </div>
           </form>
         </Card>
+        <Card>
+          <h2 className="mb-3 text-2xl">Mes données</h2>
+          <p className="mb-3">Télécharge tout ce que l&apos;application garde sur toi (profil, appartenances, tâches, conversations) au format JSON.</p>
+          <a
+            href="/api/compte/export"
+            className="inline-flex min-h-10 items-center rounded-bouton border border-trait bg-papier px-4 py-2 font-semibold hover:bg-sable"
+          >
+            Exporter mes données
+          </a>
+        </Card>
+        <Card>
+          <h2 className="mb-3 text-2xl">Supprimer mon compte</h2>
+          <p className="mb-3">
+            Ton compte et tes données personnelles sont effacés définitivement. Les documents et fiches de l&apos;association restent à l&apos;asso.
+          </p>
+          <form action={supprimerMonCompte} className="flex flex-col gap-3">
+            <Input id="email" name="email" type="email" label="Saisis ton e-mail pour confirmer" required autoComplete="off" />
+            <div>
+              <Confirmer
+                question="Supprimer définitivement ton compte ? Cette action est irréversible."
+                titre="Supprimer mon compte"
+                confirmation="Supprimer"
+              >
+                Supprimer mon compte
+              </Confirmer>
+            </div>
+          </form>
+        </Card>
       </div>
     </>
   );
