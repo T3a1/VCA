@@ -219,7 +219,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T216 | P0 Célébrations : mascotte qui réagit et confettis après dépôt, passation, tâche cochée | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: T213
 - [x] T217 | P0 Cloud refait : grille ou liste, zone de dépôt plein écran, aperçu latéral, menu d'actions par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [ ] T218 | P1 Page publique d'accueil : promesse, captures, démo en un clic par rôle | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public) | dep: -
-- [r] T219 | P1 Accueil modulaire : chaque membre choisit, masque et réordonne ses tuiles | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T214
+- [x] T219 | P1 Accueil modulaire : chaque membre choisit, masque et réordonne ses tuiles | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: T214
 - [ ] T220 | P1 Modules activables par asso : le bureau choisit ce qui apparaît dans le menu | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/espaces | dep: T215
 - [x] T221 | P1 Palette Ctrl+K : actions rapides (déposer, créer un événement, aller à) en plus de la recherche | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/recherche | dep: -
 - [ ] T222 | P1 Passe d'homogénéité : titres, formulaires, listes et états vides de toutes les pages avec le kit | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: -
