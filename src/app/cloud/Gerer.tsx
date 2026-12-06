@@ -109,10 +109,10 @@ export function Gerer({
           {confirme ? (
             <form action={executer(supprimerDocument)} className="flex flex-col gap-2">
               <p className="font-semibold text-terracotta">
-                Supprimer définitivement le fichier et ses extraits mémorisés ? Cette action est irréversible.
+                Mettre ce document à la corbeille ? Il reste restaurable pendant 30 jours.
               </p>
               <div className="flex flex-wrap gap-2">
-                <Envoyer enCours="Suppression…">Oui, supprimer</Envoyer>
+                <Envoyer enCours="Suppression…">Oui, mettre à la corbeille</Envoyer>
                 <Button type="button" variant="secondaire" onClick={() => setConfirme(false)}>
                   Annuler
                 </Button>
@@ -121,7 +121,7 @@ export function Gerer({
           ) : (
             <div className="flex flex-wrap justify-between gap-2">
               <Button type="button" variant="doux" onClick={() => setConfirme(true)}>
-                Supprimer…
+                Mettre à la corbeille…
               </Button>
               <Button type="button" variant="secondaire" onClick={fermer}>
                 Fermer

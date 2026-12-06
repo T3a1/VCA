@@ -28,7 +28,7 @@ const ICONES: Record<string, NomIcone> = {
   "Événements de l'espace": "calendrier", Documents: "document", Wiki: "livre", Membres: "personnes", Obligations: "tampon", Aide: "cloche" };
 
 /** Lanceur plein écran : Ctrl+K (ou ⌘K), le bouton de l'en-tête (événement `palette:ouvrir`) ou un lien /recherche. */
-export function Palette() {
+export function Palette({ masques = [] }: { masques?: string[] }) {
   const router = useRouter();
   const fenetre = useRef<HTMLDialogElement>(null);
   const [saisie, setSaisie] = useState("");
@@ -83,7 +83,8 @@ export function Palette() {
     };
   }, [q]);
 
-  const filtrer = (entrees: Entree[]) => entrees.filter((e) => contient(e.titre, q));
+  const masque = (href: string) => masques.some((r) => href === r || href.startsWith(`${r}/`));
+  const filtrer = (entrees: Entree[]) => entrees.filter((e) => !masque(e.href) && contient(e.titre, q));
   const cherche = q.length >= 2 && reponse.q !== q;
   const groupes: { titre: string; entrees: Entree[] }[] = [
     { titre: "Actions", entrees: filtrer(ACTIONS) },

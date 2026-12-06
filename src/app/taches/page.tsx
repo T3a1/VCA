@@ -1,13 +1,14 @@
 import { Alerte, Badge, Button, Card, EtatVide, Input, Onglets, Select, Titre } from "@/components/ui";
 import { createClient } from "@/lib/supabase/server";
 import { changerStatut, creerTache, supprimerTache } from "./actions";
-import { contexte, STATUTS } from "./donnees";
+import { contexte, STATUTS, type Statut } from "./donnees";
 import { ONGLETS_TACHES } from "./onglets";
+import { Tableau } from "./Tableau";
 
 export default async function PageTaches({ searchParams }: { searchParams: Promise<{ vue?: string; erreur?: string }> }) {
   const { membre, assoId, gere } = await contexte();
   const params = await searchParams;
-  const vue = params.vue === "toutes" ? "toutes" : "mes";
+  const vue = params.vue === "toutes" || params.vue === "tableau" ? params.vue : "mes";
   const supabase = await createClient();
 
   let requete = supabase
@@ -32,14 +33,27 @@ export default async function PageTaches({ searchParams }: { searchParams: Promi
         Tâches
       </Titre>
       <Onglets onglets={ONGLETS_TACHES} actif={`/taches?vue=${vue}`} label="Vues des tâches" />
-      <div className="flex max-w-2xl flex-col gap-6">
+      <div className={`flex flex-col gap-6 ${vue === "tableau" ? "" : "max-w-2xl"}`}>
         {params.erreur && <Alerte ton="erreur">La modification n&apos;a pas été enregistrée.</Alerte>}
         {!assoId && <EtatVide>Choisis une association pour voir ses tâches.</EtatVide>}
         {(taches.error || membres.error) && <Alerte ton="erreur">Les tâches sont momentanément indisponibles.</Alerte>}
         {assoId && !taches.error && liste.length === 0 && (
           <EtatVide>{vue === "mes" ? "Aucune tâche ne t'est assignée." : "Aucune tâche pour le moment."}</EtatVide>
         )}
-        {liste.map((t) => {
+        {vue === "tableau" && assoId && !taches.error && (
+          <Tableau
+            initiales={(taches.data ?? []).map((t) => ({
+              id: t.id as string,
+              titre: t.titre as string,
+              statut: t.statut as Statut,
+              responsable: equipe.find((m) => m.id === t.responsable_id)?.nom ?? "Sans responsable",
+              echeance: t.echeance as string | null,
+              retard: t.statut !== "fait" && !!t.echeance && t.echeance < aujourdhui,
+              deplacable: gere || t.responsable_id === membre.userId,
+            }))}
+          />
+        )}
+        {vue !== "tableau" && liste.map((t) => {
           const retard = t.statut !== "fait" && t.echeance && t.echeance < aujourdhui;
           return (
             <Card key={t.id} className="flex flex-col gap-2">
