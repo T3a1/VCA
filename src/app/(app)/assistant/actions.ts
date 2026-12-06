@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { parisVersIso } from "@/app/(app)/evenements/dates";
 import { askClaude, askMemory, MESSAGE_QUOTA, QuotaError, type EchangePrecedent, type MemoryAnswer } from "@/lib/ai";
-import { correspond } from "@/lib/assistant/mentions";
+import { candidats, doublonDe } from "@/lib/taches-liens";
 import { consigne, parserProposition, TYPES, validerProposition, type Proposition, type TypeAction } from "@/lib/assistant/propositions";
 import { createClient } from "@/lib/supabase/server";
 import { requireMember } from "@/lib/auth";
@@ -58,10 +58,24 @@ export async function proposerAction(type: string, texte: string): Promise<{ pro
     });
     let proposition = parserProposition(t, brut);
     if (!proposition) return { error: "Je n'ai pas bien compris : reformule avec plus de détails (date, lieu…)." };
-    if (proposition.type === "tache" && proposition.responsableNom && membre.assoId) {
-      const { data } = await (await createClient()).from("membres").select("user_id, profiles(nom)").eq("asso_id", membre.assoId);
-      const cible = (data ?? []).find((m) => correspond([m.profiles].flat()[0]?.nom ?? "", proposition!.type === "tache" ? proposition!.responsableNom ?? "" : ""));
-      proposition = { ...proposition, responsableId: cible?.user_id ?? null, responsableNom: cible ? [cible.profiles].flat()[0]?.nom ?? null : proposition.responsableNom };
+    if (proposition.type === "tache" && membre.assoId) {
+      const supabase = await createClient();
+      const [{ data: membres }, { data: existantes }] = await Promise.all([
+        supabase.from("membres").select("user_id, profiles(nom)").eq("asso_id", membre.assoId),
+        supabase.from("taches").select("titre").eq("asso_id", membre.assoId).neq("statut", "fait"),
+      ]);
+      const liste = (membres ?? []).flatMap((m) => {
+        const nom = ([m.profiles].flat()[0] as { nom?: string } | null)?.nom?.trim();
+        return nom ? [{ id: m.user_id as string, nom }] : [];
+      });
+      const trouves = proposition.responsableNom ? candidats(proposition.responsableNom, liste) : [];
+      proposition = {
+        ...proposition,
+        responsableId: trouves.length === 1 ? trouves[0].id : null,
+        responsableNom: trouves.length === 1 ? trouves[0].nom : proposition.responsableNom,
+        candidats: trouves.length > 1 ? trouves : undefined,
+        doublon: doublonDe(proposition.titre, (existantes ?? []).map((t) => String(t.titre))),
+      };
     }
     return { proposition };
   } catch (e) {

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { Alerte, Badge, Button, Card, Case, Input, Onglets, Titre } from "@/components/ui";
+import { Alerte, Badge, Button, Card, Case, Input, Onglets, Select, Titre } from "@/components/ui";
+import { candidats, doublonDe } from "@/lib/taches-liens";
 import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { secretPartage } from "@/lib/partage";
 import { createClient } from "@/lib/supabase/server";
@@ -50,6 +51,18 @@ export default async function PageReunion({
     .filter(({ l }) => l.length > 0)
     .map(({ g, l }) => `${TITRES[g]} :\n${l.map((x) => `- ${x.contenu} (${x.auteur})`).join("\n")}`)
     .join("\n\n");
+  // Pour choisir le responsable de chaque action et repérer les tâches déjà créées.
+  const aTaches = ecrit && !!compte && compte.actions.length > 0;
+  const [{ data: membresBruts }, { data: dejaFaites }] = aTaches
+    ? await Promise.all([
+        supabase.from("membres").select("user_id, profiles(nom)").eq("asso_id", reunion.asso_id),
+        supabase.from("taches").select("titre").eq("asso_id", reunion.asso_id),
+      ])
+    : [{ data: [] }, { data: [] }];
+  const membresListe = (membresBruts ?? []).flatMap((m) => {
+    const nom = ([m.profiles].flat()[0] as { nom?: string } | null)?.nom?.trim();
+    return nom ? [{ id: m.user_id as string, nom }] : [];
+  });
   const duree = points?.reduce((total, p) => total + (p.minutes ?? 0), 0) ?? 0;
 
   return (
@@ -115,9 +128,28 @@ export default async function PageReunion({
           <Card ombre className="flex max-w-2xl flex-col gap-4">
             <h2 className="text-2xl">Compte rendu</h2>
             {compte && <VueCompteRendu compte={compte} />}
-            {ecrit && compte && compte.actions.length > 0 && (
-              <form action={creerTachesDuCompteRendu.bind(null, id)}>
-                <Button type="submit" variant="secondaire">Créer les {compte.actions.length} tâche(s) de ce compte rendu</Button>
+            {aTaches && compte && (
+              <form action={creerTachesDuCompteRendu.bind(null, id)} className="flex flex-col gap-3 border-t border-trait/20 pt-3">
+                <h3 className="text-xl">Créer les tâches</h3>
+                <p className="text-sm">Vérifie les responsables, décoche ce que tu ne veux pas créer.</p>
+                {compte.actions.map((a, i) => {
+                  const trouves = a.responsable ? candidats(a.responsable, membresListe) : [];
+                  const doublon = doublonDe(a.action, (dejaFaites ?? []).map((t) => String(t.titre)));
+                  return (
+                    <div key={i} className="flex flex-col gap-1 rounded-bouton border border-trait p-3">
+                      <Case name={`garder_${i}`} defaultChecked={!doublon}>{a.action}</Case>
+                      {doublon && <p className="text-sm text-terracotta">Ressemble à la tâche existante « {doublon} ».</p>}
+                      {a.responsable && trouves.length > 1 && <p className="text-sm text-terracotta">« {a.responsable} » correspond à {trouves.length} membres : choisis.</p>}
+                      {a.responsable && trouves.length === 0 && <p className="text-sm">« {a.responsable} » n&apos;est pas un membre connu.</p>}
+                      <Select id={`responsable_${i}`} label="Responsable" name={`responsable_${i}`} defaultValue={trouves.length === 1 ? trouves[0].id : ""}>
+                        <option value="">Sans responsable</option>
+                        {membresListe.map((m) => <option key={m.id} value={m.id}>{m.nom}</option>)}
+                      </Select>
+                      {a.echeance && <p className="text-sm">Pour le {a.echeance.split("-").reverse().join("/")}</p>}
+                    </div>
+                  );
+                })}
+                <Button type="submit" variant="secondaire" className="self-start">Créer les tâches cochées</Button>
               </form>
             )}
             {ecrit && <Notes reunionId={id} initiales={reunion.notes?.trim() ? reunion.notes : notesDirect} existe={!!compte} />}
