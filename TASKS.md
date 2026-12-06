@@ -285,3 +285,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T282 | P2 Agents filtrés par poste réel (mandats) au lieu de tout le bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: -
 - [x] T283 | P2 Page Options : affichage (thème), langue et accessibilité regroupés dans un onglet du menu | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/options | dep: -
 - [ ] T284 | P1 Correctifs mode sombre (couleurs en dur), barre mobile (groupe du bas), texte très grand, traductions de l'accueil/assistant/Cloud | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
+- [ ] T285 | P2 Options : notifications, raccourcis clavier, accessibilité (dyslexie, interligne, liens soulignés), accueil (réinitialiser), compte et données (export, suppression) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/options | dep: T284
