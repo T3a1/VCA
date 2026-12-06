@@ -4,7 +4,7 @@ import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { historiqueDispo } from "../dispo";
 import { ongletsAssistant } from "../onglets";
-import { Agents } from "./Agents";
+import { Agents, type LigneJournal } from "./Agents";
 
 export default async function PageAgents() {
   const asso = await getAssoActive();
@@ -13,6 +13,16 @@ export default async function PageAgents() {
   const depuis = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const { data } = permis
     ? await (await createClient()).from("evenements").select("id, titre, debut").eq("asso_id", asso.id).gte("debut", depuis).order("debut").limit(30)
+    : { data: [] };
+  // Brouillons et historique du membre ; table absente (migration pas appliquée) : liste vide.
+  const { data: lignes } = permis
+    ? await (await createClient())
+        .from("agent_brouillons")
+        .select("id, evenement_id, source, action, statut, contenu, resultat, href, created_at")
+        .eq("asso_id", asso.id)
+        .neq("statut", "annule")
+        .order("created_at", { ascending: false })
+        .limit(40)
     : { data: [] };
   return (
     <>
@@ -25,7 +35,7 @@ export default async function PageAgents() {
       ) : !data?.length ? (
         <EtatVide>Crée d&apos;abord un événement : les agents travaillent à partir de lui.</EtatVide>
       ) : (
-        <Agents evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} />
+        <Agents evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} lignes={(lignes ?? []) as LigneJournal[]} />
       )}
     </>
   );

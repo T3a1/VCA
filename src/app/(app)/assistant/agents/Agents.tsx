@@ -3,17 +3,30 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, Button, Card, Select, ZoneTexte } from "@/components/ui";
-import { AGENTS, textePost, texteMail, type ActionAgentId, type Livrable } from "@/lib/agents";
-import { confirmerLivrable, preparerLivrable } from "./actions";
+import { AGENTS, LIBELLE_ACTION, textePost, texteMail, validerLivrable, type ActionAgentId, type Livrable } from "@/lib/agents";
+import { annulerBrouillon, confirmerLivrable, preparerLivrable } from "./actions";
 
-type Etat = { etat: "attente" | "pret" | "enCours" | "fini"; livrable?: Livrable; erreur?: string; message?: string; href?: string };
+type Etat = { etat: "attente" | "pret" | "enCours" | "fini"; id?: string | null; livrable?: Livrable; erreur?: string; message?: string; href?: string };
+export type LigneJournal = { id: string; evenement_id: string | null; source: "agent" | "assistant"; action: string; statut: "brouillon" | "confirme"; contenu: Record<string, unknown>; resultat: string | null; href: string | null; created_at: string };
+
+/** Reprend, pour un événement, le dernier brouillon de chaque action : à confirmer ou déjà fait. */
+function etatsPour(lignes: LigneJournal[], evenement: string): Partial<Record<ActionAgentId, Etat>> {
+  const sortie: Partial<Record<ActionAgentId, Etat>> = {};
+  for (const l of lignes) {
+    if (l.source !== "agent" || l.evenement_id !== evenement || sortie[l.action as ActionAgentId]) continue;
+    const livrable = validerLivrable(l.action, l.contenu);
+    if (!livrable) continue;
+    sortie[l.action as ActionAgentId] = l.statut === "brouillon" ? { etat: "pret", livrable, id: l.id } : { etat: "fini", livrable, id: l.id, message: l.resultat ?? "Fait.", href: l.href ?? undefined };
+  }
+  return sortie;
+}
 
 const jour = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
 
-export function Agents({ evenements }: { evenements: { id: string; titre: string; debut: string }[] }) {
+export function Agents({ evenements, lignes }: { evenements: { id: string; titre: string; debut: string }[]; lignes: LigneJournal[] }) {
   const [evenement, setEvenement] = useState(evenements[0].id);
   const [consignes, setConsignes] = useState<Partial<Record<ActionAgentId, string>>>({});
-  const [etats, setEtats] = useState<Partial<Record<ActionAgentId, Etat>>>({});
+  const [etats, setEtats] = useState<Partial<Record<ActionAgentId, Etat>>>(() => etatsPour(lignes, evenements[0].id));
   const [copie, setCopie] = useState<string | null>(null);
   const copier = (cle: string, texte: string) => navigator.clipboard.writeText(texte).then(() => { setCopie(cle); setTimeout(() => setCopie(null), 2000); }).catch(() => {});
   const maj = (a: ActionAgentId, e: Etat | undefined) => setEtats((p) => ({ ...p, [a]: e }));
@@ -21,18 +34,19 @@ export function Agents({ evenements }: { evenements: { id: string; titre: string
   async function preparer(a: ActionAgentId) {
     maj(a, { etat: "attente" });
     const r = await preparerLivrable(a, evenement, consignes[a] ?? "").catch(() => ({ error: "Connexion interrompue." }));
-    maj(a, "error" in r ? { etat: "pret", erreur: r.error } : { etat: "pret", livrable: r.livrable });
+    maj(a, "error" in r ? { etat: "pret", erreur: r.error } : { etat: "pret", livrable: r.livrable, id: r.id });
   }
   async function confirmer(a: ActionAgentId, l: Livrable) {
-    maj(a, { etat: "enCours", livrable: l });
-    const r = await confirmerLivrable(l, evenement).catch(() => ({ error: "Connexion interrompue." }));
-    maj(a, "error" in r ? { etat: "pret", livrable: l, erreur: r.error } : { etat: "fini", livrable: l, message: r.message, href: r.href });
+    const id = etats[a]?.id ?? undefined;
+    maj(a, { etat: "enCours", livrable: l, id });
+    const r = await confirmerLivrable(l, evenement, id).catch(() => ({ error: "Connexion interrompue." }));
+    maj(a, "error" in r ? { etat: "pret", livrable: l, id, erreur: r.error } : { etat: "fini", livrable: l, message: r.message, href: r.href });
   }
 
   return (
     <div className="flex flex-col gap-4">
       <Card className="max-w-xl">
-        <Select id="evenement-agent" label="Événement concerné" value={evenement} onChange={(e) => { setEvenement(e.target.value); setEtats({}); }}>
+        <Select id="evenement-agent" label="Événement concerné" value={evenement} onChange={(e) => { setEvenement(e.target.value); setEtats(etatsPour(lignes, e.target.value)); }}>
           {evenements.map((e) => (
             <option key={e.id} value={e.id}>{e.titre} · {jour(e.debut)}</option>
           ))}
@@ -102,7 +116,7 @@ export function Agents({ evenements }: { evenements: { id: string; titre: string
                         <Button type="button" disabled={s?.etat === "enCours"} onClick={() => confirmer(action.id, l)}>
                           {s?.etat === "enCours" ? "Création…" : "Confirmer"}
                         </Button>
-                        <Button type="button" variant="secondaire" disabled={s?.etat === "enCours"} onClick={() => maj(action.id, undefined)}>Annuler</Button>
+                        <Button type="button" variant="secondaire" disabled={s?.etat === "enCours"} onClick={() => { void annulerBrouillon(s?.id ?? "").catch(() => {}); maj(action.id, undefined); }}>Annuler</Button>
                       </div>
                     )}
                     {s?.etat === "fini" && <p>{s.message} <Link href={s.href ?? "/"} className="font-semibold underline">Ouvrir</Link></p>}
@@ -113,6 +127,30 @@ export function Agents({ evenements }: { evenements: { id: string; titre: string
           </Card>
         ))}
       </div>
+      <Historique lignes={lignes} />
     </div>
+  );
+}
+
+const jourHeure = (iso: string) => new Date(iso).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" });
+
+/** Ce que les agents et l'assistant ont déjà fait pour ce membre. */
+function Historique({ lignes }: { lignes: LigneJournal[] }) {
+  const faites = lignes.filter((l) => l.statut === "confirme").slice(0, 15);
+  if (faites.length === 0) return null;
+  return (
+    <Card className="flex max-w-3xl flex-col gap-2">
+      <h2 className="text-2xl">Historique</h2>
+      <ul className="flex flex-col gap-2">
+        {faites.map((l) => (
+          <li key={l.id} className="flex flex-wrap items-center gap-2 text-sm">
+            <Badge ton={l.source === "agent" ? "sauge" : "sable"}>{LIBELLE_ACTION[l.action] ?? l.action}</Badge>
+            <span className="break-words">{l.resultat ?? "Fait."}</span>
+            {l.href && <Link href={l.href} className="font-semibold underline">Ouvrir</Link>}
+            <span className="ml-auto text-brun/60">{jourHeure(l.created_at)}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }
