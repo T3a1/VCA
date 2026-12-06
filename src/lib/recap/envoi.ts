@@ -34,6 +34,12 @@ async function lire<T>(nom: string, requete: PromiseLike<{ data: unknown; error:
   return (data ?? []) as Ligne<T>[];
 }
 
+/** Date AAAA-MM-JJ décalée de `jours` jours (négatif = avant). */
+const plusJoursDe = (jour: string, jours: number) => {
+  const [a, m, j] = jour.split("-").map(Number);
+  return new Date(Date.UTC(a, m - 1, j + jours)).toISOString().slice(0, 10);
+};
+
 const parAsso = <T>(lignes: Ligne<T>[], id: string) => lignes.filter((l) => l.asso_id === id);
 
 /** Ce qui arrive dans les 7 prochains jours, pour chaque asso. */
@@ -45,7 +51,7 @@ export async function collecterRecaps(maintenant: Date): Promise<(EntreesRecap &
   const { data: assos, error } = await supabase.from("assos").select("id, nom").order("nom");
   if (error) throw new Error(`assos: ${error.message}`);
 
-  const [evenements, taches, echeances, bureaux, mandats] = await Promise.all([
+  const [evenements, taches, echeances, bureaux, mandats, contrats, frais, subventions] = await Promise.all([
     lire<{ titre: string; debut: string; lieu: string | null }>(
       "evenements",
       supabase.from("evenements").select("asso_id, titre, debut, lieu").gte("debut", maintenant.toISOString()).lt("debut", fin),
@@ -72,6 +78,20 @@ export async function collecterRecaps(maintenant: Date): Promise<(EntreesRecap &
       "mandats",
       supabase.from("mandats").select("asso_id, poste, personne, fin").not("fin", "is", null),
     ),
+    lire<{ intitule: string; echeance: string; preavis_jours: number }>(
+      "contrats",
+      supabase.from("contrats").select("asso_id, intitule, echeance, preavis_jours").gte("echeance", jourParis(maintenant)),
+    ),
+    lire<{ id: string }>("notes_frais", supabase.from("notes_frais").select("asso_id, id").eq("statut", "en_attente")),
+    lire<{ titre: string; echeance_compte_rendu: string }>(
+      "subventions",
+      supabase
+        .from("subventions")
+        .select("asso_id, titre, echeance_compte_rendu")
+        .in("statut", ["acceptee"])
+        .not("echeance_compte_rendu", "is", null)
+        .lte("echeance_compte_rendu", horizon),
+    ),
   ]);
 
   return assos.map((a) => ({
@@ -81,6 +101,11 @@ export async function collecterRecaps(maintenant: Date): Promise<(EntreesRecap &
     taches: parAsso(taches, a.id).map((t) => ({ titre: t.titre, echeance: t.echeance, responsable: t.profiles?.nom ?? null })),
     echeances: parAsso(echeances, a.id),
     mandats: parAsso(mandats, a.id).map((m) => ({ poste: m.poste, personne: m.personne, fin: m.fin })),
+    contrats: parAsso(contrats, a.id)
+      .map((c) => ({ intitule: c.intitule, echeance: c.echeance, preavis: plusJoursDe(c.echeance, -c.preavis_jours) }))
+      .filter((c) => c.preavis <= horizon),
+    fraisEnAttente: parAsso(frais, a.id).length,
+    subventions: parAsso(subventions, a.id).map((x) => ({ titre: x.titre, echeance: x.echeance_compte_rendu })),
     emails: [...new Set(parAsso(bureaux, a.id).flatMap((m) => m.profiles?.email ?? []))],
   }));
 }
