@@ -1,5 +1,6 @@
 /** Publication Discord (serveur uniquement) : message par webhook, événement programmé par le bot. */
 
+import { lireSecret } from "@/lib/extensions/serveur";
 import { schemaAbsent } from "@/lib/supabase/absent";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -34,6 +35,9 @@ export function masquerWebhook(valeur: string): string {
 
 /** Webhook enregistré pour l'asso (service role : colonne non lisible côté utilisateur). Null si absent ou schéma non migré. */
 export async function webhookAsso(assoId: string): Promise<string | null> {
+  // L'extension Discord du store prime ; l'ancien réglage des paramètres de l'asso reste le repli.
+  const extension = await lireSecret(assoId, "discord", "webhook").catch(() => null);
+  if (extension) return extension;
   const { data, error } = await createAdminClient()
     .from("assos")
     .select("discord_webhook_url")
