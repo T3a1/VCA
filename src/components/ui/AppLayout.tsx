@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icone, type NomIcone } from "./Icone";
+import { BoutonTheme } from "./BoutonTheme";
 import { Mascotte } from "./Mascotte";
 
 /** `aussi` : autres préfixes de pages qui rendent ce lien actif (sous-pages d'un module). */
@@ -140,6 +141,7 @@ export function AppLayout({
             );
           })}
         </nav>
+        <BoutonTheme className="mt-4 hidden self-start md:block" />
         <Mascotte className="mt-auto hidden w-32 self-end pt-4 md:block" />
       </aside>
       <main id="contenu" tabIndex={-1} className="apparition min-w-0 flex-1 p-4 pb-24 focus:outline-none md:p-8 md:pb-8">
