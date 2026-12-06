@@ -21,6 +21,12 @@ const EN: Record<string, string> = {
   // Cadre et réglages
   "Aller au contenu": "Skip to content", Menu: "Menu", Fermer: "Close", "Navigation principale": "Main navigation",
   "Accès rapides": "Quick access", "Mode sombre": "Dark mode", "Mode clair": "Light mode", Langue: "Language",
+  Options: "Settings", "Affichage, langue et accessibilité.": "Display, language and accessibility.",
+  Affichage: "Display", "Thème de l'interface": "Interface theme", Clair: "Light", Sombre: "Dark", Automatique: "Automatic",
+  Accessibilité: "Accessibility", "Taille du texte": "Text size", Normale: "Normal", Grande: "Large", "Très grande": "Extra large",
+  "Réduire les animations": "Reduce motion", "Supprime les mouvements et transitions.": "Removes movement and transitions.",
+  "Contraste renforcé": "High contrast", "Bordures et textes plus marqués.": "Stronger borders and text.",
+  "Ces choix sont enregistrés dans ce navigateur uniquement.": "These choices are saved in this browser only.",
   // États vides et pages
   "Rien en attente.": "Nothing pending.", "Aucun budget pour le moment.": "No budget yet.",
   "Les agents sont réservés au bureau.": "Agents are reserved for the board.",
