@@ -5,6 +5,18 @@ import { useEffect, useRef, useState } from "react";
 import { Icone } from "@/components/ui/Icone";
 
 type Notif = { type: string; titre: string; detail: string; href: string; reste: number };
+const CLE_VUES = "notifications-vues";
+const cleDe = (n: Notif) => `${n.type}|${n.titre}|${n.href}`;
+const lireVues = (): string[] => {
+  try {
+    return JSON.parse(localStorage.getItem(CLE_VUES) ?? "[]");
+  } catch {
+    return [];
+  }
+};
+/** Prévient le bouton de l'en-tête du nombre de notifications non lues. */
+const annoncer = (n: number) => window.dispatchEvent(new CustomEvent("notifications:compte", { detail: n }));
+
 type Etat = { chargement: boolean; erreur: boolean; asso: string | null; liste: Notif[] };
 
 /** Panneau de notifications superposé, comme la palette de recherche : ouvert par le bouton de l'en-tête ou un lien vers le centre. */
@@ -13,22 +25,33 @@ export function Panneau() {
   const fenetre = useRef<HTMLDialogElement>(null);
   const [etat, setEtat] = useState<Etat>({ chargement: true, erreur: false, asso: null, liste: [] });
 
-  async function charger() {
+  async function charger(): Promise<Notif[] | null> {
     setEtat((e) => ({ ...e, chargement: true, erreur: false }));
     try {
       const r = await fetch("/notifications/liste", { cache: "no-store" });
       if (!r.ok) throw new Error(String(r.status));
       const j = (await r.json()) as { asso: string | null; notifications: Notif[] };
       setEtat({ chargement: false, erreur: false, asso: j.asso, liste: j.notifications });
+      return j.notifications;
     } catch {
       setEtat((e) => ({ ...e, chargement: false, erreur: true }));
+      return null;
     }
   }
 
   useEffect(() => {
     const ouvrir = () => {
       fenetre.current?.showModal();
-      void charger();
+      // Ouvrir le panneau vaut lecture : tout ce qui est affiché est marqué comme vu.
+      void charger().then((liste) => {
+        if (!liste) return;
+        try {
+          localStorage.setItem(CLE_VUES, JSON.stringify(liste.map(cleDe)));
+        } catch {
+          /* stockage indisponible : le compteur reviendra */
+        }
+        annoncer(0);
+      });
     };
     // En capture, avant le lien Next : le clic simple ouvre le panneau, Ctrl+clic garde la page.
     const clic = (e: MouseEvent) => {
@@ -37,9 +60,22 @@ export function Panneau() {
       e.preventDefault();
       ouvrir();
     };
+    // Compteur de non lues, calculé un peu après l'affichage pour ne pas ralentir la page.
+    const attente = setTimeout(async () => {
+      try {
+        const r = await fetch("/notifications/liste", { cache: "no-store" });
+        if (!r.ok) return;
+        const j = (await r.json()) as { notifications: Notif[] };
+        const vues = new Set(lireVues());
+        annoncer(j.notifications.filter((n) => !vues.has(cleDe(n))).length);
+      } catch {
+        /* pas de pastille plutôt qu'une erreur */
+      }
+    }, 1500);
     window.addEventListener("notifications:ouvrir", ouvrir);
     document.addEventListener("click", clic, true);
     return () => {
+      clearTimeout(attente);
       window.removeEventListener("notifications:ouvrir", ouvrir);
       document.removeEventListener("click", clic, true);
     };
@@ -55,7 +91,7 @@ export function Panneau() {
       ref={fenetre}
       aria-label="Notifications"
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="mx-auto mt-[10vh] w-[min(36rem,calc(100%-1.5rem))] rounded-carte border border-brun bg-papier p-0 text-brun shadow-carte backdrop:bg-brun/60 open:animate-[entree-carte_260ms_ease-out] motion-reduce:open:animate-none"
+      className="mb-auto ml-auto mr-3 mt-16 w-[min(26rem,calc(100%-1.5rem))] md:mr-6 rounded-carte border border-brun bg-papier p-0 text-brun shadow-carte backdrop:bg-brun/60 open:animate-[entree-carte_260ms_ease-out] motion-reduce:open:animate-none"
     >
       <div className="flex max-h-[75vh] flex-col">
         <div className="flex items-center gap-3 border-b border-brun px-4 py-3">
