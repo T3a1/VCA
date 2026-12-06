@@ -9,6 +9,9 @@ export default async function Notifications() {
       <Titre icone="cloche" sousTitre={`Ce qui demande ton attention${asso ? ` pour ${asso.nom}` : ""}, le plus pressé d'abord.`}>
         Notifications
       </Titre>
+      <Link href="/notifications/preferences" className="self-start font-semibold text-terracotta underline">
+        Choisir mes notifications
+      </Link>
       {notifications.length === 0 && <EtatVide>Rien à signaler pour le moment.</EtatVide>}
       <ul className="flex max-w-2xl flex-col gap-2">
         {notifications.map((n, i) => (

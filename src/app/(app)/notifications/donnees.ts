@@ -1,5 +1,6 @@
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
+import { filtrerParPreferences } from "@/lib/notifications/categories";
 import { alertesFinMandat, alertesPassation, dansLePreavis, joursRestants, parUrgence } from "@/lib/notifications/regles";
 import { schemaAbsent } from "@/lib/supabase/absent";
 import { createClient } from "@/lib/supabase/server";
@@ -81,5 +82,7 @@ export async function lireNotifications() {
       );
     }
   }
-  return { asso, notifications: parUrgence(notifications) };
+  // Préférences du membre : table absente avant la migration, on affiche tout.
+  const { data: prefs } = await (await createClient()).from("preferences_notification").select("masquees").eq("user_id", membre.userId).maybeSingle();
+  return { asso, notifications: parUrgence(filtrerParPreferences(notifications, prefs?.masquees ?? [])) };
 }
