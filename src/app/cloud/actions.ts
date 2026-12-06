@@ -193,32 +193,17 @@ export async function remplacerDocument(formData: FormData): Gestion {
   return null;
 }
 
-/** Supprime le document, ses extraits (cascade en base) et le fichier original. */
+/** Met le document à la corbeille : masqué partout, restaurable 30 jours (page /cloud/corbeille). */
 export async function supprimerDocument(formData: FormData): Gestion {
   const cible = await cibleDocument(formData);
   if (!cible) return ERREURS.droits;
-  // Lus avant la suppression : la cascade efface les versions avec le document.
-  const versions = await cible.supabase
-    .from("document_versions")
-    .select("storage_path")
-    .eq("document_id", cible.id)
-    .eq("asso_id", cible.assoId);
   const { data, error } = await cible.supabase
     .from("documents")
-    .delete()
+    .update({ supprime_le: new Date().toISOString() })
     .eq("id", cible.id)
     .eq("asso_id", cible.assoId)
-    .select("storage_path");
+    .select("id");
   if (error || !data.length) return ERREURS.enregistrement;
-
-  // La ligne d'abord : un fichier orphelin est invisible, une ligne sans fichier ne l'est pas.
-  const chemins = [...data, ...(versions.data ?? [])]
-    .map((l) => l.storage_path as string | null)
-    .filter((c): c is string => !!c && cheminDeLAsso(c, cible.assoId));
-  if (chemins.length > 0) {
-    const retrait = await createAdminClient().storage.from("docs").remove(chemins);
-    if (retrait.error) console.error(retrait.error);
-  }
   revalidatePath("/cloud");
   return null;
 }
