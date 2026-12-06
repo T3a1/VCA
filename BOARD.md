@@ -257,3 +257,4 @@
 [10:38] Gin_Thomas: T223 fait : seed enrichi (événements passés, budgets, dépenses, adhérents, tâches, réunions, partenaires) | utilise: npm run demo:reset après merge | à faire par un autre: lancer le reset sur la base de démo
 [10:41] Gin_Thomas: T164 fait : cartes Export et Suppression remises sur /compte (le backend était déjà là) | utilise: rien | à faire par un autre: rien
 [10:42] Gin_Thomas: T227 fait : panneau latéral du passage source dans Chat.tsx | utilise: rien | à faire par un autre: rien
+[10:43] Gin_Thomas: T229 fait : <Bulle/> dans Cadre (src/components/bulle) ; questions par préfixe de route dans PAR_ECRAN | utilise: rien | à faire par un autre: rien
