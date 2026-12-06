@@ -266,3 +266,4 @@
 [10:56] Gin_Thomas: T244 fait : mentions # et @ dans l'assistant (src/lib/assistant/mentions.ts) ; les @ ouvrent les pages existantes, pas d'exécution directe | utilise: rien | à faire par un autre: rien
 [10:57] Gin_Thomas: T245 fait : suggestions de l'assistant par poste (PAR_POSTE dans src/lib/assistant/suggestions.ts) | utilise: ContexteAsso.poste | à faire par un autre: rien
 [10:59] Gin_Thomas: Ajouté sur demande de l'humain : T246 audit perf (docs/PERF.md) puis T247 corrections, P0
+[11:03] Gin_Thomas: T228 fait : la frise existait (/passation/frise), ajout des documents et du filtre par type | utilise: elementsDocuments, construireFrise(…, types) | à faire par un autre: rien
