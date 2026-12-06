@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Icone } from "@/components/ui/Icone";
 
 /** Ouvre le panneau de notifications (écouté par Panneau) ; une petite pastille indique les non lues. */
-export function BoutonNotifications() {
+export function BoutonNotifications({ label = "Notifications" }: { label?: string }) {
   const [non, setNon] = useState(0);
   useEffect(() => {
     const maj = (e: Event) => setNon((e as CustomEvent<number>).detail);
@@ -19,7 +19,7 @@ export function BoutonNotifications() {
     >
       <Icone nom="cloche" />
       <span className="relative">
-        <span className="sr-only sm:not-sr-only">Notifications</span>
+        <span className="sr-only sm:not-sr-only">{label}</span>
         {non > 0 && (
           <span
             role="status"

@@ -6,24 +6,9 @@ import { reinitialiserAccueil } from "@/app/(app)/accueil/actions";
 import { Button, Card } from "@/components/ui";
 import { BoutonLangue } from "@/components/ui/BoutonLangue";
 import { traduire, type Lang } from "@/i18n";
-import { attributs, CLE_OPTIONS, DEFAUT, lireOptions, type Options as Opts, type Texte, type Theme } from "@/lib/options";
-
-const NOMS = ["data-theme", "data-texte", "data-anim", "data-contraste", "data-interligne", "data-police", "data-liens"] as const;
-
-/** Applique les options sur <html> et les mémorise dans le navigateur. */
-function appliquer(o: Opts) {
-  const a = attributs(o, matchMedia("(prefers-color-scheme: dark)").matches);
-  for (const n of NOMS) {
-    const v = a[n];
-    if (v) document.documentElement.setAttribute(n, v);
-    else document.documentElement.removeAttribute(n);
-  }
-  try {
-    localStorage.setItem(CLE_OPTIONS, JSON.stringify(o));
-  } catch {
-    /* stockage indisponible : le choix vaut pour cette page seulement */
-  }
-}
+import { appliquerOptions } from "@/lib/options-dom";
+import { enregistrerOptions } from "./actions";
+import { CLE_OPTIONS, DEFAUT, lireOptions, type Options as Opts, type Texte, type Theme } from "@/lib/options";
 
 function Choix<T extends string>({ nom, valeur, options, onChange }: { nom: string; valeur: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
   return (
@@ -69,7 +54,8 @@ export function OptionsSite({ lang }: { lang: Lang }) {
   const maj = (suite: Partial<Opts>) => {
     const n = { ...o, ...suite };
     setO(n);
-    appliquer(n);
+    appliquerOptions(n);
+    void enregistrerOptions(JSON.stringify(n)).catch(() => {});
   };
   return (
     <div className="flex max-w-2xl flex-col gap-4">
@@ -120,7 +106,7 @@ export function OptionsSite({ lang }: { lang: Lang }) {
           <li><a href="/api/compte/export" className="font-semibold text-terracotta underline">{t("Exporter mes données")}</a></li>
         </ul>
       </Card>
-      <p className="text-sm text-brun/70">{t("Ces choix sont enregistrés dans ce navigateur uniquement.")}</p>
+      <p className="text-sm text-brun/70">{t("Ces choix sont enregistrés dans ce navigateur et dans ton profil.")}</p>
     </div>
   );
 }

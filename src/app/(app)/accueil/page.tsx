@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { euros } from "@/app/(app)/tresorerie/montants";
 import { Badge, Card, EtatVide, Icone, type NomIcone, Progression, Titre } from "@/components/ui";
+import { traduire } from "@/i18n";
+import { langue } from "@/i18n/serveur";
 import { requireMember } from "@/lib/auth";
 import { COOKIE_MASQUE, COOKIE_VUES, lireVues, premiersPas } from "@/lib/accueil/premiers-pas";
 import { getContexte } from "@/lib/espaces";
@@ -58,6 +60,8 @@ const jour = (date: string) =>
   new Date(date).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "short" });
 
 export default async function Accueil() {
+  const lang = await langue();
+  const t = (x: string) => traduire(x, lang);
   const { active, membres } = await getContexte();
   if (membres.length === 0) redirect("/espaces/nouveau");
   const membre = await requireMember(active?.id);
@@ -150,7 +154,7 @@ export default async function Accueil() {
   const tuiles = {
     taches: (
       <Card ombre className="flex flex-col gap-3">
-        <h2 className="text-2xl">Mes tâches</h2>
+        <h2 className="text-2xl">{t("Mes tâches")}</h2>
         {!mesTaches.data?.length && <p>Aucune tâche ne t’est assignée.</p>}
         <ul className="flex flex-col gap-2">
           {mesTaches.data?.map((t) => (
@@ -160,12 +164,12 @@ export default async function Accueil() {
             </li>
           ))}
         </ul>
-        <Link href="/taches" className="font-semibold underline">Toutes mes tâches</Link>
+        <Link href="/taches" className="font-semibold underline">{t("Toutes mes tâches")}</Link>
       </Card>
     ),
     reunions: (
       <Card ombre className="flex flex-col gap-3">
-        <h2 className="text-2xl">Prochaines réunions</h2>
+        <h2 className="text-2xl">{t("Prochaines réunions")}</h2>
         {!mesReunions.data?.length && <p>Aucune réunion à venir.</p>}
         <ul className="flex flex-col gap-2">
           {mesReunions.data?.map((r) => (
@@ -179,7 +183,7 @@ export default async function Accueil() {
     ),
     avenir: (
     <Card ombre className="flex flex-col gap-3">
-      <h2 className="text-2xl">À venir</h2>
+      <h2 className="text-2xl">{t("À venir")}</h2>
       {aVenir.length === 0 && <p>Rien d’urgent pour le moment.</p>}
       <ul className="flex flex-col">
         {aVenir.map((x) => (
@@ -198,7 +202,7 @@ export default async function Accueil() {
     ),
     activite: (
     <Card className="flex flex-col gap-3 max-md:hidden">
-      <h2 className="text-2xl">Activité récente</h2>
+      <h2 className="text-2xl">{t("Activité récente")}</h2>
       {tableau.activite.length === 0 && <p>Aucune activité : commence par déposer un document.</p>}
       <ul className="flex flex-col">
         {tableau.activite.map((a) => (
@@ -218,15 +222,15 @@ export default async function Accueil() {
     ),
     chiffres: (
     <Card className="flex h-fit flex-col gap-3">
-      <h2 className="text-2xl">En chiffres</h2>
+      <h2 className="text-2xl">{t("En chiffres")}</h2>
       <ul className="flex flex-col">
         {chiffres.map((c) => (
           <li key={c.libelle} className="border-b border-sable last:border-b-0">
             <Link href={c.href} className="flex min-h-11 items-center gap-3 py-2 hover:bg-sable">
               <Icone nom={c.icone} />
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold">{c.libelle}</span>
-                <span className="block text-sm">{c.detail}</span>
+                <span className="block font-semibold">{t(c.libelle)}</span>
+                <span className="block text-sm">{t(c.detail)}</span>
               </span>
               <strong className={`font-titre text-3xl ${c.alerte ? "text-terracotta" : ""}`}>{c.valeur}</strong>
             </Link>
@@ -235,7 +239,7 @@ export default async function Accueil() {
       </ul>
       {tableau.tresorerie && (
         <div className="flex flex-col gap-2 border-t border-trait pt-3">
-          <h3 className="text-xl">Budget</h3>
+          <h3 className="text-xl">{t("Budget")}</h3>
           <Progression valeur={tableau.tresorerie.depense} max={tableau.tresorerie.prevu} label="Part du budget dépensée" />
           <p className="text-sm">
             {euros(tableau.tresorerie.depense)} dépensés sur {euros(tableau.tresorerie.prevu)}, solde{" "}
@@ -281,7 +285,7 @@ export default async function Accueil() {
               }`}
             >
               <Icone nom={a.icone} />
-              {a.titre}
+              {t(a.titre)}
             </Link>
           </li>
         ))}
