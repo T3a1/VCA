@@ -1,6 +1,6 @@
 // Frise de la mémoire : logique pure (aucun accès base), testée par frise.test.mts.
 
-export type TypeFrise = "mandat" | "ag" | "evenement" | "decision" | "journal";
+export type TypeFrise = "mandat" | "ag" | "evenement" | "decision" | "document" | "journal";
 
 export type ElementFrise = {
   id: string;
@@ -15,7 +15,7 @@ export type ElementFrise = {
 
 export type GroupeAnnee = { annee: string; elements: ElementFrise[] };
 
-export const TYPES_FRISE: TypeFrise[] = ["mandat", "ag", "evenement", "decision", "journal"];
+export const TYPES_FRISE: TypeFrise[] = ["mandat", "ag", "evenement", "decision", "document", "journal"];
 
 const JOUR = /^\d{4}-\d{2}-\d{2}/;
 
@@ -64,6 +64,11 @@ export function elementsEvenements(lignes: { id: string; titre: string; debut: s
   return lignes.map((e) => ({ id: e.id, type: "evenement", date: jourParis(e.debut), titre: e.titre, detail: e.lieu ?? undefined, href: `/evenements/${e.id}` }));
 }
 
+/** Documents du cloud, datés par leur date propre (date_doc) sinon par leur dépôt. */
+export function elementsDocuments(lignes: { id: string; titre: string; date_doc: string | null; created_at: string }[]): ElementFrise[] {
+  return lignes.map((d) => ({ id: d.id, type: "document", date: d.date_doc && JOUR.test(d.date_doc) ? d.date_doc.slice(0, 10) : jourParis(d.created_at), titre: d.titre, href: `/cloud?doc=${d.id}` }));
+}
+
 export function elementsDecisions(lignes: { id: string; titre: string; contenu: string; created_at: string }[]): ElementFrise[] {
   return lignes.map((f) => ({
     id: f.id,
@@ -85,11 +90,11 @@ export function elementsJournal(lignes: { id: string; action: string; objet: str
  * Groupe les éléments par année scolaire, la plus récente d'abord, chaque groupe du plus récent au plus ancien.
  * Les éléments sans date lisible sont écartés. `annee` filtre sur une année scolaire.
  */
-export function construireFrise(elements: ElementFrise[], annee?: string | null): GroupeAnnee[] {
+export function construireFrise(elements: ElementFrise[], annee?: string | null, types?: TypeFrise[] | null): GroupeAnnee[] {
   const parAnnee = new Map<string, ElementFrise[]>();
   for (const e of elements) {
     const a = anneeScolaire(e.date);
-    if (!a || (annee && a !== annee)) continue;
+    if (!a || (annee && a !== annee) || (types && !types.includes(e.type))) continue;
     parAnnee.set(a, [...(parAnnee.get(a) ?? []), e]);
   }
   return [...parAnnee.entries()]

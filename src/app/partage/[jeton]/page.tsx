@@ -25,6 +25,7 @@ export default async function PagePartage({ params }: Props) {
     .from("documents")
     .select("titre, contenu, masked_count, assos(nom)")
     .eq("id", lu.docId)
+    .is("supprime_le", null)
     .maybeSingle();
   if (!doc) notFound();
 

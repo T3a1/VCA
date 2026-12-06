@@ -11,6 +11,7 @@ export { Envoyer } from "./Envoyer";
 export { EtatVide } from "./EtatVide";
 export { Titre } from "./Titre";
 export { Icone, type NomIcone } from "./Icone";
+export { Compteur } from "./Compteur";
 export { Tuile } from "./Tuile";
 export { Onglets } from "./Onglets";
 export { Progression } from "./Progression";
