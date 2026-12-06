@@ -75,7 +75,7 @@ export function Modeles({ asso, president }: { asso: string; president: string }
           Les passages entre crochets restent à compléter. Relis avant d&apos;envoyer ou de signer.
         </Alerte>
         {erreur && <Alerte ton="erreur" className="print:hidden">{erreur}</Alerte>}
-        <article className="rounded-carte border border-brun bg-papier p-5 print:border-0 print:p-0" aria-label="Aperçu du document">
+        <article className="rounded-carte border border-trait bg-papier p-5 print:border-0 print:p-0" aria-label="Aperçu du document">
           <h2 className="mb-3 text-2xl">{modele.titre}</h2>
           <div className="whitespace-pre-wrap">{texte}</div>
         </article>

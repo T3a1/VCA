@@ -37,7 +37,7 @@ export default async function Connexion({ searchParams }: { searchParams: Promis
               key={c.login}
               name="login"
               value={c.login}
-              className="flex min-h-16 items-center gap-3 rounded-carte border border-brun bg-papier p-3 text-left transition hover:bg-sable hover:shadow-carte active:translate-x-px active:translate-y-px motion-reduce:transition-none sm:[&:last-of-type:nth-of-type(odd)]:col-span-2"
+              className="flex min-h-16 items-center gap-3 rounded-carte border border-trait bg-papier p-3 text-left transition hover:bg-sable hover:shadow-carte active:translate-x-px active:translate-y-px motion-reduce:transition-none sm:[&:last-of-type:nth-of-type(odd)]:col-span-2"
             >
               <Avatar nom={c.nom} className="size-11 text-base" />
               <span className="min-w-0">
@@ -49,7 +49,7 @@ export default async function Connexion({ searchParams }: { searchParams: Promis
         </form>
       </section>
 
-      <form action={seConnecter} className="flex flex-col gap-3 border-t border-brun pt-5">
+      <form action={seConnecter} className="flex flex-col gap-3 border-t border-trait pt-5">
         <h2 className="text-xl">Ou connecte-toi</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <Input id="email" name="email" type="email" label="Email" required autoComplete="email" />

@@ -3,9 +3,9 @@ import type { ButtonHTMLAttributes, Ref } from "react";
 type Variant = "primaire" | "secondaire" | "doux";
 
 const variants: Record<Variant, string> = {
-  primaire: "bg-terracotta text-papier border-brun shadow-carte hover:brightness-110",
-  secondaire: "bg-papier text-brun border-brun hover:bg-sable",
-  doux: "bg-moutarde text-brun border-brun hover:brightness-105",
+  primaire: "bg-terracotta text-papier border-trait shadow-carte hover:brightness-110",
+  secondaire: "bg-papier text-brun border-trait hover:bg-sable",
+  doux: "bg-moutarde text-brun border-trait hover:brightness-105",
 };
 
 export function Button({

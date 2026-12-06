@@ -31,7 +31,7 @@ const nomDe = (s: Sortant) => {
 
 function Section({ titre, n, children, vide }: { titre: string; n: number; children: React.ReactNode; vide?: string }) {
   return (
-    <section className="flex flex-col gap-2 border-t border-brun pt-4">
+    <section className="flex flex-col gap-2 border-t border-trait pt-4">
       <h2 className="text-2xl">
         {titre} <Badge>{n}</Badge>
       </h2>
@@ -67,7 +67,7 @@ export default async function PassationMandat({ searchParams }: { searchParams: 
   const membresR = (await supabase.from("membres").select("user_id, poste, role, profiles(nom)").eq("asso_id", id).eq("role", "bureau").limit(100)) as unknown as Res<Sortant>;
   const sortants = ok(membresR);
   const sortant = sortants.find((s) => s.user_id === demande) ?? null;
-  const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-brun bg-moutarde" : "border-brun/40 hover:bg-sable"}`;
+  const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-trait bg-moutarde" : "border-trait/40 hover:bg-sable"}`;
   const choix = (
     <nav aria-label="Choisir le poste sortant" className="flex gap-2 overflow-x-auto pb-1 print:hidden">
       {sortants.map((s) => (

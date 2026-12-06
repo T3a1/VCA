@@ -134,7 +134,7 @@ export default async function Accueil() {
           <li key={a.href}>
             <Link
               href={a.href}
-              className={`inline-flex min-h-11 items-center gap-2 rounded-bouton border border-brun px-4 py-2 font-semibold ${
+              className={`inline-flex min-h-11 items-center gap-2 rounded-bouton border border-trait px-4 py-2 font-semibold ${
                 i === 0 ? "bg-terracotta text-papier shadow-carte hover:brightness-110" : "bg-papier hover:bg-sable"
               }`}
             >
@@ -202,7 +202,7 @@ export default async function Accueil() {
             ))}
           </ul>
           {tableau.tresorerie && (
-            <div className="flex flex-col gap-2 border-t border-brun pt-3">
+            <div className="flex flex-col gap-2 border-t border-trait pt-3">
               <h3 className="text-xl">Budget</h3>
               <Progression valeur={tableau.tresorerie.depense} max={tableau.tresorerie.prevu} label="Part du budget dépensée" />
               <p className="text-sm">

@@ -126,7 +126,7 @@ export function Chat({
                   <Retour question={x.question} reponse={x.reponse?.answer ?? ""} trouve={!!x.reponse?.sources.length} />
                 )}
                 {!!x.reponse?.sources.length && (
-                  <ul className="mt-4 flex flex-col gap-2 border-t border-brun/20 pt-3">
+                  <ul className="mt-4 flex flex-col gap-2 border-t border-trait/20 pt-3">
                     {x.reponse.sources.map((s) => (
                       <li key={s.documentId} className="text-sm">
                         <Link href={`/cloud?doc=${s.documentId}`} className="underline decoration-moutarde decoration-2">

@@ -9,7 +9,7 @@ export function Avatar({ nom, className = "size-9 text-sm" }: { nom: string; cla
     <span
       role="img"
       aria-label={nom}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-brun font-semibold ${ton} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-trait font-semibold ${ton} ${className}`}
     >
       {initiales}
     </span>

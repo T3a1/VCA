@@ -36,9 +36,9 @@ export function AppLayout({
       >
         Aller au contenu
       </a>
-      <aside className="flex shrink-0 flex-col bg-brun p-3 text-papier md:sticky md:top-0 md:h-screen md:w-60 md:overflow-y-auto md:p-5 print:hidden">
+      <aside className="flex shrink-0 flex-col border-b border-sable bg-papier p-3 text-brun md:border-b-0 md:border-r md:sticky md:top-0 md:h-screen md:w-60 md:overflow-y-auto md:p-5 print:hidden">
         <div className="flex items-center justify-between">
-          <Link href="/accueil" className="font-titre text-2xl font-bold uppercase text-moutarde">
+          <Link href="/accueil" className="font-titre text-2xl font-semibold text-terracotta">
             AssoHUB
           </Link>
           <button
@@ -46,7 +46,7 @@ export function AppLayout({
             aria-expanded={ouvert}
             aria-controls="nav-principale"
             onClick={() => setOuvert((o) => !o)}
-            className="rounded-bouton border border-papier px-3 py-1 text-sm font-semibold md:hidden"
+            className="rounded-bouton border border-trait px-3 py-1 text-sm font-semibold md:hidden"
           >
             {ouvert ? "Fermer" : "Menu"}
           </button>
@@ -68,8 +68,8 @@ export function AppLayout({
                 replie ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
               }`}
             >
-            <div className={`flex min-h-0 flex-col overflow-hidden ${i > 0 ? "mt-2 border-t border-papier/30 pt-2" : ""}`}>
-              {g.titre && <p className="px-3 pt-1 text-xs font-semibold uppercase tracking-wide text-moutarde">{g.titre}</p>}
+            <div className={`flex min-h-0 flex-col overflow-hidden ${i > 0 ? "mt-2 border-t border-sable pt-2" : ""}`}>
+              {g.titre && <p className="px-3 pt-1 text-xs font-semibold uppercase tracking-wide text-brun/60">{g.titre}</p>}
               {g.liens.map((l) => {
                 const actif = estActif(chemin, l);
                 return (
@@ -84,7 +84,7 @@ export function AppLayout({
                       <Link
                         href={l.href}
                         aria-current={actif ? "page" : undefined}
-                        className={`mb-1 flex items-center gap-2 rounded-bouton px-3 py-2 font-semibold transition hover:translate-x-1 hover:bg-terracotta ${actif ? "bg-terracotta" : ""}`}
+                        className={`mb-1 flex items-center gap-2 rounded-bouton px-3 py-2 font-semibold transition hover:translate-x-1 hover:bg-sable ${actif ? "bg-moutarde/60" : ""}`}
                       >
                         {l.icone && <Icone nom={l.icone} className="size-4" />}
                         {l.label}

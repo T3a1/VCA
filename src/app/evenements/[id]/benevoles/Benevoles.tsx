@@ -39,7 +39,7 @@ export async function Benevoles({ evenement, gere, etat }: Props) {
         <Alerte ton="erreur">{etat === "complet" ? "Ce créneau est complet." : "La modification n’a pas été enregistrée."}</Alerte>
       )}
       {creneaux.length === 0 && <p>Aucun créneau pour le moment.</p>}
-      <ul className="flex flex-col divide-y divide-brun/30">
+      <ul className="flex flex-col divide-y divide-trait/30">
         {creneaux.map((c) => {
           const inscrit = c.benevoles.some((b) => b.user_id === membre.userId);
           const complet = c.benevoles.length >= c.places;

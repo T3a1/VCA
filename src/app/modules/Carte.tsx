@@ -22,7 +22,7 @@ export function Carte({ module: m, installe, gere }: { module: Module; installe:
     >
       <div className="flex items-center gap-3">
         <span
-          className={`flex size-12 shrink-0 items-center justify-center rounded-carte border border-brun transition-all duration-300 motion-reduce:transition-none ${actif ? "rotate-6 scale-110 bg-moutarde" : "bg-sable"}`}
+          className={`flex size-12 shrink-0 items-center justify-center rounded-carte border border-trait transition-all duration-300 motion-reduce:transition-none ${actif ? "rotate-6 scale-110 bg-moutarde" : "bg-sable"}`}
         >
           <Icone nom={m.icone} className="size-6" />
         </span>

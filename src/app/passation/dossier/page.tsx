@@ -31,7 +31,7 @@ type Contact = { id: string; nom: string; categorie: string | null; contact_nom:
 
 function Section({ titre, n, children }: { titre: string; n: number; children: React.ReactNode }) {
   return (
-    <section className="flex flex-col gap-2 border-t border-brun pt-4">
+    <section className="flex flex-col gap-2 border-t border-trait pt-4">
       <h2 className="text-2xl">
         {titre} <Badge>{n}</Badge>
       </h2>
@@ -50,7 +50,7 @@ export default async function DossierPassation({ searchParams }: { searchParams:
   const mandatsRes = (await supabase.from("mandats").select("poste").eq("asso_id", id).limit(300)) as Res<{ poste: string }>;
   const postes = [...new Set([...Object.values(POSTES).map((p) => p.label), ...ok(mandatsRes).map((x) => x.poste)])].sort((a, b) => a.localeCompare(b, "fr"));
   const poste = demande && postes.includes(demande) ? demande : null;
-  const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-brun bg-moutarde" : "border-brun/40 hover:bg-sable"}`;
+  const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-trait bg-moutarde" : "border-trait/40 hover:bg-sable"}`;
   const entete = (
     <>
       <Titre icone="fleche" actions={poste ? <Imprimer /> : undefined} sousTitre="Tout ce qu'un successeur doit savoir sur un poste, rassemblé sur une page à imprimer.">

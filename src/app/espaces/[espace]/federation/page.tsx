@@ -96,7 +96,7 @@ export default async function Federation({
         <Card className="mt-6 overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
-              <tr className="border-b-2 border-brun">
+              <tr className="border-b-2 border-trait">
                 {COLONNES.map((c) => {
                   const actif = c.cle === col;
                   const suivant = actif && !desc ? "desc" : "asc";
@@ -113,7 +113,7 @@ export default async function Federation({
             </thead>
             <tbody>
               {lignes.map((l) => (
-                <tr key={l.id} className="border-b border-brun/30">
+                <tr key={l.id} className="border-b border-trait/30">
                   <th scope="row" className="p-2 font-normal">
                     <Link href={`/espaces/${espace.slug}/${l.slug}`} className="font-semibold underline">
                       {l.nom}

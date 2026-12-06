@@ -1,6 +1,6 @@
 import { lienGoogle, type EvenementIcal } from "./format";
 
-const style = "rounded-bouton border border-brun bg-papier px-3 py-1 font-semibold hover:bg-sable";
+const style = "rounded-bouton border border-trait bg-papier px-3 py-1 font-semibold hover:bg-sable";
 
 export function LiensAgenda({ evenement }: { evenement: EvenementIcal }) {
   return (

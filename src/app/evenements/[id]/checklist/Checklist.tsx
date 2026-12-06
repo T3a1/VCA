@@ -35,7 +35,7 @@ export async function Checklist({ evenementId, assoId, gere, echec }: Props) {
       </div>
       {echec && <Alerte ton="erreur">La modification n’a pas été enregistrée.</Alerte>}
       {actions.data.length === 0 && <p>Aucune action pour le moment.</p>}
-      <ul className="flex flex-col divide-y divide-brun/30">
+      <ul className="flex flex-col divide-y divide-trait/30">
         {actions.data.map((a) => (
           <li key={a.id} className="flex flex-wrap items-center gap-2 py-2">
             <div className="min-w-0 flex-1">

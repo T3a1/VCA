@@ -76,7 +76,7 @@ export default async function PageAnnee({ searchParams }: { searchParams: Promis
                   </Link>
                 ))}
                 {m.precedents.length > 0 && (
-                  <div className="mt-auto border-t border-brun/30 pt-2 text-sm">
+                  <div className="mt-auto border-t border-trait/30 pt-2 text-sm">
                     <p className="font-semibold">L’an dernier en {MOIS[m.mois - 1].toLowerCase()}</p>
                     <ul className="list-disc pl-5">
                       {m.precedents.map((e) => (

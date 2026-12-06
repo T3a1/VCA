@@ -61,7 +61,7 @@ export default async function Frise({ searchParams }: { searchParams: Promise<{ 
   const annees = anneesDisponibles(elements);
   const annee = demandee && annees.includes(demandee) ? demandee : null;
   const groupes = construireFrise(elements, annee);
-  const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-brun bg-moutarde" : "border-brun/40 hover:bg-sable"}`;
+  const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-trait bg-moutarde" : "border-trait/40 hover:bg-sable"}`;
 
   return (
     <>
@@ -95,7 +95,7 @@ export default async function Frise({ searchParams }: { searchParams: Promise<{ 
 
           <ul aria-label="Légende" className="flex flex-wrap gap-2">
             {(Object.keys(STYLES) as TypeFrise[]).map((t) => (
-              <li key={t} className={`flex items-center gap-1.5 rounded-full border border-brun px-2.5 py-0.5 text-sm font-semibold ${STYLES[t].pastille}`}>
+              <li key={t} className={`flex items-center gap-1.5 rounded-full border border-trait px-2.5 py-0.5 text-sm font-semibold ${STYLES[t].pastille}`}>
                 <Icone nom={STYLES[t].icone} className="size-4" />
                 {STYLES[t].label}
               </li>
@@ -107,15 +107,15 @@ export default async function Frise({ searchParams }: { searchParams: Promise<{ 
               <h2 id={`annee-${g.annee}`} className="mb-3 text-2xl">
                 <span className="surligne">Année {g.annee}</span> <Badge>{g.elements.length}</Badge>
               </h2>
-              <ol className="ml-5 flex flex-col gap-4 border-l-2 border-brun pl-6">
+              <ol className="ml-5 flex flex-col gap-4 border-l-2 border-trait pl-6">
                 {g.elements.map((e) => {
                   const s = STYLES[e.type];
                   return (
                     <li key={`${e.type}-${e.id}`} className="relative">
-                      <span className={`absolute -left-[3.2rem] top-0 flex size-9 items-center justify-center rounded-full border-2 border-brun ${s.pastille}`}>
+                      <span className={`absolute -left-[3.2rem] top-0 flex size-9 items-center justify-center rounded-full border-2 border-trait ${s.pastille}`}>
                         <Icone nom={s.icone} className="size-5" />
                       </span>
-                      <Link href={e.href} className="block rounded-carte border border-brun bg-papier px-4 py-3 shadow-carte hover:bg-sable">
+                      <Link href={e.href} className="block rounded-carte border border-trait bg-papier px-4 py-3 shadow-carte hover:bg-sable">
                         <p className="text-sm font-semibold text-brun/70">
                           <time dateTime={e.date}>{jourFr(e.date)}</time> · {s.label}
                         </p>

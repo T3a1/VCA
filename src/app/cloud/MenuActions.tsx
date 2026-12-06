@@ -25,11 +25,11 @@ export function MenuActions({ label, children }: { label: string; children: Reac
     <details ref={menu} className="relative shrink-0">
       <summary
         aria-label={label}
-        className="flex size-10 cursor-pointer list-none items-center justify-center rounded-bouton border border-brun bg-papier font-semibold hover:bg-sable [&::-webkit-details-marker]:hidden"
+        className="flex size-10 cursor-pointer list-none items-center justify-center rounded-bouton border border-trait bg-papier font-semibold hover:bg-sable [&::-webkit-details-marker]:hidden"
       >
         ⋯
       </summary>
-      <div className="absolute right-0 z-30 mt-1 flex w-48 flex-col gap-2 rounded-carte border border-brun bg-papier p-3 shadow-carte">
+      <div className="absolute right-0 z-30 mt-1 flex w-48 flex-col gap-2 rounded-carte border border-trait bg-papier p-3 shadow-carte">
         {children}
       </div>
     </details>

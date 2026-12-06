@@ -54,7 +54,7 @@ export function Passation({ p }: { p: PassationData }) {
           </li>
         ))}
       </ul>
-      <div className="border-t border-brun/20 pt-4">
+      <div className="border-t border-trait/20 pt-4">
         <h3 className="mb-2 text-xl">Entretien avec le sortant</h3>
         {messages.map((m, i) => (
           <p key={i} className={`mb-2 rounded-carte px-3 py-2 ${m.role === "user" ? "self-end bg-moutarde font-semibold" : "bg-sable"}`}>{m.content}</p>
@@ -78,11 +78,11 @@ export function Passation({ p }: { p: PassationData }) {
         </Button>
       )}
       {p.fiche_poste && (
-        <div className="border-t border-brun/20 pt-4">
+        <div className="border-t border-trait/20 pt-4">
           <h3 className="mb-2 text-xl">Fiche de poste</h3>
           <p className="whitespace-pre-wrap">{p.fiche_poste}</p>
           {p.infos_a_transmettre && (<><h3 className="mb-2 mt-4 text-xl">À transmettre</h3><p className="whitespace-pre-wrap">{p.infos_a_transmettre}</p></>)}
-          <Link href={`/passation/quiz?poste=${p.poste}`} className="mt-4 inline-flex min-h-10 items-center rounded-bouton border border-brun bg-papier px-4 py-2 font-semibold hover:bg-sable">Passer le quiz de ce poste</Link>
+          <Link href={`/passation/quiz?poste=${p.poste}`} className="mt-4 inline-flex min-h-10 items-center rounded-bouton border border-trait bg-papier px-4 py-2 font-semibold hover:bg-sable">Passer le quiz de ce poste</Link>
         </div>
       )}
     </Card>
