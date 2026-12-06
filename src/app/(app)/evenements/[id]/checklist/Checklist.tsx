@@ -1,12 +1,13 @@
 import { Alerte, Badge, Button, Card, Input, Select } from "@/components/ui";
-import { getCurrentMember } from "@/lib/auth";
+import { assosDeLEvenement, membreEvenement } from "../../donnees";
 import { createClient } from "@/lib/supabase/server";
 import { ajouterAction, ajouterModele, basculerAction, retirerAction } from "./actions";
 
 type Props = { evenementId: string; assoId: string; gere: boolean; echec: boolean };
 
 export async function Checklist({ evenementId, assoId, gere, echec }: Props) {
-  if (!(await getCurrentMember(assoId))) return null; // organisation interne à l'asso
+  const assos = await assosDeLEvenement({ id: evenementId, asso_id: assoId });
+  if (!(await membreEvenement({ id: evenementId, asso_id: assoId }))) return null; // organisation interne à l'asso
   const supabase = await createClient();
   const [actions, membres] = await Promise.all([
     supabase
@@ -15,14 +16,19 @@ export async function Checklist({ evenementId, assoId, gere, echec }: Props) {
       .eq("evenement_id", evenementId)
       .order("echeance", { nullsFirst: false })
       .order("created_at"),
-    supabase.from("membres").select("user_id, profiles(nom)").eq("asso_id", assoId),
+    supabase.from("membres").select("user_id, profiles(nom)").in("asso_id", assos),
   ]);
   // Table absente tant que la migration n'est pas appliquée : la fiche reste utilisable.
   if (actions.error || membres.error) {
     console.error(actions.error?.message ?? membres.error?.message);
     return <Card>La checklist d&apos;organisation est momentanément indisponible.</Card>;
   }
-  const equipe = membres.data.map((m) => ({ id: m.user_id as string, nom: [m.profiles].flat()[0]?.nom || "Sans nom" }));
+  // Un membre de deux assos co-organisatrices n'apparaît qu'une fois.
+  const equipe = [
+    ...new Map(
+      membres.data.map((m) => [m.user_id as string, { id: m.user_id as string, nom: [m.profiles].flat()[0]?.nom || "Sans nom" }]),
+    ).values(),
+  ];
   const nom = (id: string | null) => equipe.find((m) => m.id === id)?.nom;
   const aujourdhui = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Paris" });
   const faits = actions.data.filter((a) => a.fait).length;
