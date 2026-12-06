@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import type { MemorySource } from "@/lib/ai";
 import { correspond, developper, mentionEnCours, type ActionMention, type EvenementMention } from "@/lib/assistant/mentions";
+import { LIBELLES, lireCommande, type Proposition, type TypeAction } from "@/lib/assistant/propositions";
+import { confirmerAction, proposerAction } from "./actions";
 import { Dictee } from "./Dictee";
 import { sauvegarderConversation, type EchangeSauve } from "./historique";
 import { Retour } from "./Retour";
@@ -18,7 +20,13 @@ const SUGGESTIONS_PAR_DEFAUT = [
   "Quels sont les contacts clés à connaître ?",
 ];
 
-type Echange = { question: string; reponse?: { answer: string; sources: MemorySource[] }; erreur?: string };
+type ActionEtat = { type: TypeAction; etat: "prepare" | "propose" | "enCours" | "cree" | "annule"; proposition?: Proposition; message?: string; href?: string };
+type Echange = { question: string; reponse?: { answer: string; sources: MemorySource[] }; erreur?: string; action?: ActionEtat };
+
+const JOUR_HEURE = (iso: string) => {
+  const [d, h] = iso.split("T");
+  return `${d.split("-").reverse().join("/")} à ${h.replace(":", " h ")}`;
+};
 
 export function Chat({
   questionInitiale = "",
@@ -63,10 +71,35 @@ export function Chat({
   const maj = (fn: (e: Echange) => Echange) =>
     setEchanges((prev) => prev.map((x, i) => (i === prev.length - 1 ? fn(x) : x)));
 
+  const majAt = (i: number, fn: (e: Echange) => Echange) => setEchanges((prev) => prev.map((x, j) => (j === i ? fn(x) : x)));
+
+  /** « @Créer une tâche … » : l'IA prépare l'action, une carte demande confirmation avant toute écriture. */
+  async function preparerAction(q: string, cmd: { type: TypeAction; texte: string }) {
+    setQuestion("");
+    const rang = echanges.length;
+    setEchanges((prev) => [...prev, { question: q, action: { type: cmd.type, etat: "prepare" } }]);
+    setAttente(true);
+    const r = await proposerAction(cmd.type, cmd.texte).catch(() => ({ error: "L'assistant est indisponible, réessaie dans un instant." }));
+    majAt(rang, (x) => ("error" in r ? { question: x.question, erreur: r.error } : { ...x, action: { type: cmd.type, etat: "propose", proposition: r.proposition } }));
+    setAttente(false);
+  }
+
+  async function confirmer(rang: number, proposition: Proposition) {
+    majAt(rang, (x) => ({ ...x, action: { ...x.action!, etat: "enCours" } }));
+    const r = await confirmerAction(proposition).catch(() => ({ error: "Connexion interrompue." }));
+    majAt(rang, (x) =>
+      "error" in r
+        ? { ...x, action: { ...x.action!, etat: "propose", message: r.error } }
+        : { ...x, reponse: { answer: r.message, sources: [] }, action: { ...x.action!, etat: "cree", message: r.message, href: r.href } },
+    );
+  }
+
   async function envoyer(e: React.FormEvent | null, texte?: string) {
     e?.preventDefault();
     const q = (texte ?? question).trim();
     if (!q || attente) return;
+    const commande = lireCommande(q);
+    if (commande) return preparerAction(q, commande);
     const historique = echanges.flatMap((x) => (x.reponse ? [{ question: x.question, answer: x.reponse.answer }] : []));
     setQuestion("");
     setEchanges((prev) => [...prev, { question: q, reponse: { answer: "", sources: [] } }]);
@@ -121,7 +154,12 @@ export function Chat({
           }))
       : actions
           .filter((a) => correspond(a.titre, mention.filtre))
-          .map((a) => ({ cle: a.id, titre: a.titre, choisir: () => router.push(a.href) }));
+          .map((a) => ({
+            cle: a.id,
+            titre: a.titre,
+            // Les actions que l'assistant sait exécuter s'écrivent dans la question ; les autres ouvrent leur page.
+            choisir: () => (a.id === "tache" || a.id === "reunion" || a.id === "annonce" ? setQuestion(`@${a.titre} `) : router.push(a.href)),
+          }));
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,48rem)_20rem] lg:items-start">
@@ -154,6 +192,57 @@ export function Chat({
           <Card ombre>
             {x.erreur ? (
               <p role="alert" className="text-terracotta">{x.erreur}</p>
+            ) : x.action ? (
+              <div className="flex flex-col gap-3">
+                <p className="text-xl font-titre">{LIBELLES[x.action.type]}</p>
+                {x.action.etat === "prepare" && <p>Je prépare l&apos;action…</p>}
+                {x.action.proposition && (
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                    <dt className="font-semibold">Titre</dt>
+                    <dd className="break-words">{x.action.proposition.titre}</dd>
+                    {x.action.proposition.type === "tache" && (
+                      <>
+                        <dt className="font-semibold">Responsable</dt>
+                        <dd>{x.action.proposition.responsableNom ?? "Sans responsable"}</dd>
+                        <dt className="font-semibold">Échéance</dt>
+                        <dd>{x.action.proposition.echeance ? x.action.proposition.echeance.split("-").reverse().join("/") : "Aucune"}</dd>
+                      </>
+                    )}
+                    {x.action.proposition.type === "annonce" && (
+                      <>
+                        <dt className="font-semibold">Message</dt>
+                        <dd className="whitespace-pre-wrap break-words">{x.action.proposition.message}</dd>
+                      </>
+                    )}
+                    {x.action.proposition.type === "reunion" && (
+                      <>
+                        <dt className="font-semibold">Quand</dt>
+                        <dd>{JOUR_HEURE(x.action.proposition.debut)}</dd>
+                        <dt className="font-semibold">Lieu</dt>
+                        <dd>{x.action.proposition.lieu ?? "Non précisé"}</dd>
+                      </>
+                    )}
+                  </dl>
+                )}
+                {x.action.message && x.action.etat === "propose" && <p role="alert" className="text-terracotta">{x.action.message}</p>}
+                {(x.action.etat === "propose" || x.action.etat === "enCours") && x.action.proposition && (
+                  <div className="flex flex-wrap gap-2">
+                    <Button type="button" disabled={x.action.etat === "enCours"} onClick={() => confirmer(i, x.action!.proposition!)}>
+                      {x.action.etat === "enCours" ? "Création…" : "Confirmer"}
+                    </Button>
+                    <Button type="button" variant="secondaire" disabled={x.action.etat === "enCours"} onClick={() => majAt(i, (e) => ({ ...e, action: { ...e.action!, etat: "annule" } }))}>
+                      Annuler
+                    </Button>
+                  </div>
+                )}
+                {x.action.etat === "cree" && (
+                  <p>
+                    {x.action.message}{" "}
+                    <Link href={x.action.href ?? "/"} className="font-semibold underline">Ouvrir</Link>
+                  </p>
+                )}
+                {x.action.etat === "annule" && <p>Action annulée : rien n&apos;a été créé.</p>}
+              </div>
             ) : (
               <>
                 <p className="whitespace-pre-wrap">

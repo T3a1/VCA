@@ -1,6 +1,11 @@
 "use server";
 
-import { askMemory, MESSAGE_QUOTA, QuotaError, type EchangePrecedent, type MemoryAnswer } from "@/lib/ai";
+import { revalidatePath } from "next/cache";
+import { parisVersIso } from "@/app/(app)/evenements/dates";
+import { askClaude, askMemory, MESSAGE_QUOTA, QuotaError, type EchangePrecedent, type MemoryAnswer } from "@/lib/ai";
+import { correspond } from "@/lib/assistant/mentions";
+import { consigne, parserProposition, TYPES, validerProposition, type Proposition, type TypeAction } from "@/lib/assistant/propositions";
+import { createClient } from "@/lib/supabase/server";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 
@@ -22,4 +27,72 @@ export async function poserQuestion(question: string, historique: EchangePrecede
     if (e instanceof QuotaError) return { error: MESSAGE_QUOTA };
     return { error: "L'assistant est indisponible, réessaie dans un instant." };
   }
+}
+
+/** Qui peut déclencher quoi : même règle que les pages (et la RLS tranche en dernier). */
+async function droit(type: TypeAction) {
+  const membre = await requireMember((await getAssoActive())?.id);
+  const bureau = membre.role === "bureau" || membre.role === "admin_espace";
+  const permis = type === "annonce" ? membre.role === "admin_espace" : bureau;
+  return { membre, permis, asso: await getAssoActive() };
+}
+const REFUS: Record<TypeAction, string> = {
+  tache: "Seul le bureau peut créer une tâche.",
+  reunion: "Seul le bureau peut préparer une réunion.",
+  annonce: "Seul l'administrateur de l'espace peut publier une annonce.",
+};
+
+/** Étape 1 : l'IA comprend la phrase et prépare l'action. Rien n'est écrit. */
+export async function proposerAction(type: string, texte: string): Promise<{ proposition: Proposition } | { error: string }> {
+  if (!(TYPES as string[]).includes(type)) return { error: "Action inconnue." };
+  const t = type as TypeAction;
+  const phrase = texte.trim().slice(0, 1000);
+  if (!phrase) return { error: "Dis ce qu'il faut faire après l'action, par exemple « relancer la mairie vendredi »." };
+  const { membre, permis } = await droit(t);
+  if (!permis) return { error: REFUS[t] };
+  try {
+    const brut = await askClaude({
+      system: consigne(t),
+      maxTokens: 500,
+      messages: [{ role: "user", content: `Date de référence : ${new Date().toISOString().slice(0, 10)}\n\n${phrase}` }],
+    });
+    let proposition = parserProposition(t, brut);
+    if (!proposition) return { error: "Je n'ai pas bien compris : reformule avec plus de détails (date, lieu…)." };
+    if (proposition.type === "tache" && proposition.responsableNom && membre.assoId) {
+      const { data } = await (await createClient()).from("membres").select("user_id, profiles(nom)").eq("asso_id", membre.assoId);
+      const cible = (data ?? []).find((m) => correspond([m.profiles].flat()[0]?.nom ?? "", proposition!.type === "tache" ? proposition!.responsableNom ?? "" : ""));
+      proposition = { ...proposition, responsableId: cible?.user_id ?? null, responsableNom: cible ? [cible.profiles].flat()[0]?.nom ?? null : proposition.responsableNom };
+    }
+    return { proposition };
+  } catch (e) {
+    console.error("assistant-action", e);
+    return { error: e instanceof QuotaError ? MESSAGE_QUOTA : "L'assistant est indisponible, réessaie dans un instant." };
+  }
+}
+
+/** Étape 2 : après confirmation, la proposition est revalidée puis écrite avec les droits de l'utilisateur. */
+export async function confirmerAction(brut: Proposition): Promise<{ ok: true; href: string; message: string } | { error: string }> {
+  const proposition = validerProposition(String(brut?.type), brut as unknown as Record<string, unknown>);
+  if (!proposition) return { error: "Action invalide." };
+  const { membre, permis, asso } = await droit(proposition.type);
+  if (!permis || !asso || !membre.assoId) return { error: REFUS[proposition.type] };
+  const supabase = await createClient();
+  if (proposition.type === "tache") {
+    const { error } = await supabase.from("taches").insert({ asso_id: membre.assoId, titre: proposition.titre, responsable_id: proposition.responsableId, echeance: proposition.echeance });
+    if (error) return { error: "La tâche n'a pas pu être créée." };
+    revalidatePath("/taches");
+    return { ok: true, href: "/taches?vue=toutes", message: `Tâche « ${proposition.titre} » créée.` };
+  }
+  if (proposition.type === "annonce") {
+    const { error } = await supabase.from("annonces").insert({ espace_id: asso.espace_id, titre: proposition.titre, message: proposition.message });
+    if (error) return { error: "L'annonce n'a pas pu être publiée." };
+    revalidatePath("/annonces");
+    return { ok: true, href: "/annonces", message: `Annonce « ${proposition.titre} » publiée.` };
+  }
+  const debut = parisVersIso(proposition.debut);
+  if (!debut) return { error: "Date de réunion invalide." };
+  const { data, error } = await supabase.from("reunions").insert({ asso_id: membre.assoId, titre: proposition.titre, debut, lieu: proposition.lieu, created_by: membre.userId }).select("id").single();
+  if (error) return { error: "La réunion n'a pas pu être créée." };
+  revalidatePath("/reunions");
+  return { ok: true, href: `/reunions/${data.id}`, message: `Réunion « ${proposition.titre} » créée.` };
 }
