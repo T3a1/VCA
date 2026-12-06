@@ -23,7 +23,11 @@ export const viewport: Viewport = { themeColor: "#a84826" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={oswald.variable}>
+    <html lang="fr" className={oswald.variable} suppressHydrationWarning>
+      <head>
+        {/* Applique le thème choisi avant le premier affichage (évite un flash clair). */}
+        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(e){}' }} />
+      </head>
       <body className="min-h-screen antialiased">
         {children}
         <EnregistrerServiceWorker />
