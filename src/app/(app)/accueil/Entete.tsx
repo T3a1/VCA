@@ -10,10 +10,10 @@ import { BoutonRecherche } from "./BoutonRecherche";
 export async function Entete() {
   const { mesAssos, active } = await getContexte();
   return (
-    <header className="mb-8 flex flex-wrap items-center justify-between gap-3 print:hidden">
+    <header className="mb-4 flex items-center justify-between gap-2 md:mb-8 md:flex-wrap md:gap-3 print:hidden">
       {active ? (
-        <form action={choisirAsso} className="flex flex-wrap items-center gap-2">
-          <label htmlFor="asso-active" className="font-semibold">
+        <form action={choisirAsso} className="flex min-w-0 items-center gap-2">
+          <label htmlFor="asso-active" className="sr-only font-semibold md:not-sr-only">
             Asso
           </label>
           <select
@@ -21,7 +21,7 @@ export async function Entete() {
             name="asso"
             key={active.id}
             defaultValue={active.id}
-            className="max-w-full rounded-bouton border border-trait bg-papier px-3 py-2"
+            className="min-w-0 max-w-full rounded-bouton border border-trait bg-papier px-2 py-2 md:px-3"
           >
             {mesAssos.map((a) => (
               <option key={a.id} value={a.id}>
@@ -34,13 +34,13 @@ export async function Entete() {
       ) : (
         <span />
       )}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex shrink-0 items-center gap-2 md:flex-wrap md:gap-3">
         <BoutonRecherche />
         <BoutonNotifications />
-        <Link href="/compte" className="font-semibold underline">
+        <Link href="/compte" className="hidden font-semibold underline md:inline">
           Mon compte
         </Link>
-        <form action={seDeconnecter}>
+        <form action={seDeconnecter} className="hidden md:block">
           <Button variant="secondaire">Se déconnecter</Button>
         </form>
       </div>

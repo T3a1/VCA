@@ -19,6 +19,7 @@ const EN: Record<string, string> = {
   Sondages: "Polls", Tableau: "Board", "Tableau de bord": "Dashboard", "Toutes les tâches": "All tasks", "Vue d'ensemble": "Overview",
   Statistiques: "Statistics", Organisation: "Organization", "Réseau": "Network", "Mémoire": "Memory", Gestion: "Management", "Vie de l'asso": "Association life",
   // Cadre et réglages
+  Plus: "More", "Mon compte": "My account", "Se déconnecter": "Sign out",
   "Aller au contenu": "Skip to content", Menu: "Menu", Fermer: "Close", "Navigation principale": "Main navigation",
   "Accès rapides": "Quick access", "Mode sombre": "Dark mode", "Mode clair": "Light mode", Langue: "Language",
   Options: "Settings", "Affichage, langue et accessibilité.": "Display, language and accessibility.",

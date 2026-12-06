@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icone, type NomIcone } from "./Icone";
 import { traduire, type Lang } from "@/i18n";
+import { seDeconnecter } from "@/lib/auth/actions";
 import { Mascotte } from "./Mascotte";
 
 /** `aussi` : autres préfixes de pages qui rendent ce lien actif (sous-pages d'un module). */
@@ -65,27 +66,21 @@ export function AppLayout({
       >
         {traduire("Aller au contenu", lang)}
       </a>
-      <aside className="flex shrink-0 flex-col border-b border-sable bg-papier p-3 text-brun md:border-b-0 md:border-r md:sticky md:top-0 md:h-screen md:w-60 md:overflow-y-auto md:p-5 print:hidden">
+      <aside className="sticky top-0 z-30 flex shrink-0 flex-col border-b border-sable bg-papier px-4 py-2 text-brun md:border-b-0 md:border-r md:h-screen md:w-60 md:overflow-y-auto md:p-5 print:hidden">
         <div className="flex items-center justify-between">
           <Link href="/accueil" className="font-titre text-2xl font-semibold text-terracotta">
             AssoHUB
           </Link>
-          <button
-            type="button"
-            aria-expanded={ouvert}
-            aria-controls="nav-principale"
-            onClick={() => setOuvert((o) => !o)}
-            className="rounded-bouton border border-trait px-3 py-1 text-sm font-semibold md:hidden"
-          >
-            {traduire(ouvert ? "Fermer" : "Menu", lang)}
-          </button>
         </div>
         <nav
           id="nav-principale"
           aria-label={traduire("Navigation principale", lang)}
-          className={`mt-4 max-h-[70vh] flex-col gap-1 overflow-y-auto md:mt-8 md:flex md:max-h-none md:overflow-visible ${ouvert ? "flex" : "hidden"}`}
+          className={`flex-col gap-1 md:static md:mt-8 md:flex md:max-h-none md:overflow-visible md:bg-transparent md:p-0 ${ouvert ? "fixed inset-0 z-50 flex overflow-y-auto bg-fond px-4 pb-24 pt-4" : "hidden"}`}
           onClick={() => setOuvert(false)}
         >
+          <div className="mb-2 flex items-center justify-between md:hidden">
+            <span className="font-titre text-2xl font-semibold text-terracotta">AssoHUB</span>
+          </div>
           {menu.map((g, i) => {
             // Un groupe dont tous les liens sont retirés se replie avec eux.
             const replie = g.liens.every((l) => l.masque);
@@ -142,10 +137,16 @@ export function AppLayout({
             </div>
             );
           })}
+          <div className="mt-4 flex flex-col gap-2 border-t border-sable pt-4 md:hidden">
+            <Link href="/compte" className="rounded-bouton px-3 py-2 font-semibold hover:bg-sable">{traduire("Mon compte", lang)}</Link>
+            <form action={seDeconnecter}>
+              <button type="submit" className="w-full rounded-bouton border border-trait px-3 py-2 text-left font-semibold hover:bg-sable">{traduire("Se déconnecter", lang)}</button>
+            </form>
+          </div>
         </nav>
         <Mascotte className="mt-auto hidden w-32 self-end pt-4 md:block" />
       </aside>
-      <main id="contenu" tabIndex={-1} className="apparition min-w-0 flex-1 p-4 pb-24 focus:outline-none md:p-8 md:pb-8">
+      <main id="contenu" tabIndex={-1} className="apparition min-w-0 flex-1 p-3 pb-24 sm:p-4 sm:pb-24 focus:outline-none md:p-8 md:pb-8">
         {entete}
         {children}
       </main>
@@ -168,13 +169,11 @@ export function AppLayout({
           type="button"
           aria-expanded={ouvert}
           aria-controls="nav-principale"
-          onClick={() => {
-            setOuvert((o) => !o);
-            window.scrollTo({ top: 0, behavior: "smooth" });
-          }}
-          className="flex min-h-14 flex-1 flex-col items-center justify-center text-xs font-semibold"
+          onClick={() => setOuvert((o) => !o)}
+          className={`flex min-h-14 flex-1 flex-col items-center justify-center text-xs font-semibold ${ouvert ? "bg-terracotta" : ""}`}
         >
-          {traduire("Menu", lang)}
+          <span aria-hidden className="text-lg leading-none">{ouvert ? "✕" : "☰"}</span>
+          {traduire(ouvert ? "Fermer" : "Plus", lang)}
         </button>
       </nav>
     </div>

@@ -7,7 +7,7 @@ export function Card({
 }: HTMLAttributes<HTMLDivElement> & { ombre?: boolean }) {
   return (
     <div
-      className={`entree rounded-carte border border-trait bg-papier p-5 ${ombre ? "shadow-carte" : ""} ${className}`}
+      className={`entree rounded-carte border border-trait bg-papier p-4 sm:p-5 ${ombre ? "shadow-carte" : ""} ${className}`}
       {...props}
     />
   );
