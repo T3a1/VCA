@@ -263,4 +263,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T260 | P1 Notifications : panneau en haut à droite, pastille de non lues discrète sur le bouton | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/notifications | dep: T259
 - [r] T261 | P1 Menu latéral : corriger le survol qui déborde à droite et ajouter des micro-animations (barre active qui glisse, icône qui bouge, ondulation au clic) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [r] T262 | P1 Accueil : la tuile « En chiffres » s'aligne en haut à droite sans vide au-dessus | pour: Gin_Thomas | modèle: haiku | skill: - | zone: src/app/(app)/accueil | dep: -
-- [ ] T263 | P2 Menu : titre de rubrique « Mémoire et transmission » trop long (deux lignes), le raccourcir et l'aligner à gauche | pour: Gin_Thomas | modèle: haiku | skill: - | zone: src/lib/modules | dep: -
+- [~] T263 | P2 Menu : titre de rubrique « Mémoire et transmission » trop long (deux lignes), le raccourcir et l'aligner à gauche | pour: Gin_Thomas | modèle: haiku | skill: - | zone: src/lib/modules | dep: -
