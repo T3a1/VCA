@@ -203,7 +203,25 @@ export function Chat({
                     {x.action.proposition.type === "tache" && (
                       <>
                         <dt className="font-semibold">Responsable</dt>
-                        <dd>{x.action.proposition.responsableNom ?? "Sans responsable"}</dd>
+                        <dd>
+                          {x.action.proposition.candidats ? (
+                            <select
+                              aria-label="Responsable"
+                              className="rounded-bouton border border-trait bg-papier px-2 py-1"
+                              value={x.action.proposition.responsableId ?? ""}
+                              onChange={(ev) => {
+                                const choisi = x.action!.proposition as Extract<Proposition, { type: "tache" }>;
+                                const m = choisi.candidats?.find((c) => c.id === ev.target.value);
+                                majAt(i, (e) => ({ ...e, action: { ...e.action!, proposition: { ...choisi, responsableId: m?.id ?? null, responsableNom: m?.nom ?? null } } }));
+                              }}
+                            >
+                              <option value="">Choisir : « {x.action.proposition.responsableNom} » correspond à {x.action.proposition.candidats.length} membres</option>
+                              {x.action.proposition.candidats.map((c) => <option key={c.id} value={c.id}>{c.nom}</option>)}
+                            </select>
+                          ) : (
+                            (x.action.proposition.responsableNom ?? "Sans responsable")
+                          )}
+                        </dd>
                         <dt className="font-semibold">Échéance</dt>
                         <dd>{x.action.proposition.echeance ? x.action.proposition.echeance.split("-").reverse().join("/") : "Aucune"}</dd>
                       </>
@@ -223,6 +241,9 @@ export function Chat({
                       </>
                     )}
                   </dl>
+                )}
+                {x.action.proposition?.type === "tache" && x.action.proposition.doublon && (
+                  <p role="alert" className="text-terracotta">Ressemble à la tâche existante « {x.action.proposition.doublon} » : confirme seulement si c&apos;est bien une autre tâche.</p>
                 )}
                 {x.action.message && x.action.etat === "propose" && <p role="alert" className="text-terracotta">{x.action.message}</p>}
                 {(x.action.etat === "propose" || x.action.etat === "enCours") && x.action.proposition && (
