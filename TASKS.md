@@ -283,4 +283,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T280 | P2 Choix du responsable affiché si plusieurs membres correspondent, et détection des doublons de tâches reformulées | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/reunions | dep: -
 - [x] T281 | P2 Prix et paliers de billetterie, agent trésorier propose les tarifs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
 - [x] T282 | P2 Agents filtrés par poste réel (mandats) au lieu de tout le bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: -
-- [r] T283 | P2 Page Options : affichage (thème), langue et accessibilité regroupés dans un onglet du menu | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/options | dep: -
+- [x] T283 | P2 Page Options : affichage (thème), langue et accessibilité regroupés dans un onglet du menu | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/options | dep: -
