@@ -8,7 +8,7 @@ import { contexte, STATUTS } from "./donnees";
 const texte = (f: FormData, nom: string) => String(f.get(nom) ?? "").trim().slice(0, 200);
 
 function terminer(vue: string, echec: unknown): never {
-  const suite = `/taches?vue=${vue === "toutes" ? "toutes" : "mes"}`;
+  const suite = `/taches?vue=${vue === "toutes" || vue === "tableau" ? vue : "mes"}`;
   if (echec) redirect(`${suite}&erreur=1`);
   revalidatePath("/taches");
   redirect(suite);
@@ -43,4 +43,14 @@ export async function supprimerTache(vue: string, tacheId: string) {
   // La RLS réserve la suppression au bureau : aucune ligne supprimée sinon.
   const { data, error } = await supabase.from("taches").delete().eq("id", tacheId).select("id");
   terminer(vue, error || !data?.length);
+}
+
+/** Déplacement par glisser-déposer : renvoie false si refusé (droits ou statut inconnu). */
+export async function deplacerTache(tacheId: string, statut: string): Promise<boolean> {
+  await contexte();
+  if (!Object.hasOwn(STATUTS, statut) || !/^[0-9a-f-]{36}$/i.test(tacheId)) return false;
+  const { data, error } = await (await createClient()).rpc("changer_statut_tache", { p_tache: tacheId, p_statut: statut });
+  if (error || !data) return false;
+  revalidatePath("/taches");
+  return true;
 }

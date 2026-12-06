@@ -38,6 +38,7 @@ export function Chat({
   actions?: ActionMention[];
 }) {
   const router = useRouter();
+  const [ouverte, setOuverte] = useState<MemorySource | null>(null);
   const [echanges, setEchanges] = useState<Echange[]>(conversation?.echanges ?? []);
   const [question, setQuestion] = useState(questionInitiale);
   const [attente, setAttente] = useState(false);
@@ -123,7 +124,8 @@ export function Chat({
           .map((a) => ({ cle: a.id, titre: a.titre, choisir: () => router.push(a.href) }));
 
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,48rem)_20rem] lg:items-start">
+    <div className="flex min-w-0 flex-col gap-4">
       {echanges.length === 0 && (
         <Card>
           <p className="mb-3 text-2xl font-titre">Quel événement préparez-vous aujourd&apos;hui ?</p>
@@ -165,9 +167,14 @@ export function Chat({
                   <ul className="mt-4 flex flex-col gap-2 border-t border-brun/20 pt-3">
                     {x.reponse.sources.map((s) => (
                       <li key={s.documentId} className="text-sm">
-                        <Link href={`/cloud?doc=${s.documentId}`} className="underline decoration-moutarde decoration-2">
-                          <Badge>{s.title}</Badge>
-                        </Link>
+                        <button
+                          type="button"
+                          aria-pressed={ouverte?.documentId === s.documentId}
+                          onClick={() => setOuverte(ouverte?.documentId === s.documentId ? null : s)}
+                          className="underline decoration-moutarde decoration-2"
+                        >
+                          <Badge ton={ouverte?.documentId === s.documentId ? "moutarde" : "sable"}>{s.title}</Badge>
+                        </button>
                         <p className="mt-1 text-brun/70">{s.excerpt}</p>
                       </li>
                     ))}
@@ -219,6 +226,26 @@ export function Chat({
           </Button>
         )}
       </form>
+    </div>
+    {ouverte && (
+      <aside aria-label="Passage source" className="lg:sticky lg:top-4">
+        <Card ombre className="flex flex-col gap-3">
+          <div className="flex items-start justify-between gap-2">
+            <h2 className="text-xl break-words">{ouverte.title}</h2>
+            <Button type="button" variant="secondaire" onClick={() => setOuverte(null)} aria-label="Fermer le passage">
+              ×
+            </Button>
+          </div>
+          <p className="text-sm font-semibold">Passage utilisé pour répondre :</p>
+          <blockquote className="whitespace-pre-wrap text-sm">
+            <mark className="surligne box-decoration-clone leading-relaxed">{ouverte.excerpt}</mark>
+          </blockquote>
+          <Link href={`/cloud?doc=${ouverte.documentId}`} className="font-semibold text-terracotta underline">
+            Ouvrir le document
+          </Link>
+        </Card>
+      </aside>
+    )}
     </div>
   );
 }

@@ -74,6 +74,7 @@ export default async function Nouveau({ searchParams }: { searchParams: Promise<
           <h2 className="text-2xl">2. L&apos;asso</h2>
           <Input id="asso_nom" name="asso_nom" label="Nom de l'asso" maxLength={80} required />
           <Choix nom="asso_type" label="Type d'asso" options={Object.entries(TYPES_ASSO)} />
+          <p className="text-sm">Les modules adaptés à ce type sont installés pour toi ; tu pourras en ajouter ou en retirer dans le store.</p>
           <Input id="asso_description" name="asso_description" label="Description (facultative)" maxLength={300} />
         </Card>
         <Card className="flex flex-col gap-3">

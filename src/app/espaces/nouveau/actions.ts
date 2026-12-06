@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { POSTES } from "@/app/passation/postes";
 import { COOKIE_ASSO, getContexte } from "@/lib/espaces";
 import { slugLibre, TYPES_ASSO, TYPES_ESPACE } from "@/lib/espaces/demarrage";
+import { packPour } from "@/lib/modules/packs";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
@@ -85,6 +86,11 @@ export async function demarrer(formData: FormData) {
     if (e4) throw e4;
     const { error: e5 } = await admin.from("dossiers").insert(DOSSIERS.map((d) => ({ ...d, asso_id: assoId })));
     if (e5) throw e5;
+    // Pack de modules du type d'asso ; table absente (migration non appliquée) = tout reste visible, on ignore.
+    const { error: e6 } = await admin
+      .from("asso_modules")
+      .insert(packPour(typeAsso).map((module_id) => ({ asso_id: assoId, module_id })));
+    if (e6 && e6.code !== "PGRST205" && e6.code !== "42P01") throw e6;
     reussi = true;
   } catch (cause) {
     console.error("demarrage", cause);

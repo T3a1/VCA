@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
+import { Bulle } from "@/components/bulle/Bulle";
 import { Palette } from "@/app/recherche/Palette";
 import { AppLayout } from "@/components/ui";
 import { VisiteGuidee } from "@/components/visite/VisiteGuidee";
 import { getContexte } from "@/lib/espaces";
-import { navigation } from "@/lib/modules";
+import { MODULES, navigation } from "@/lib/modules";
 import { modulesInstalles } from "@/lib/modules/installes";
 import { Entete } from "./Entete";
+import { GardeModule } from "./GardeModule";
 
 /** Rôle effectif dans l'asso active : admin d'espace s'il l'est pour son espace, sinon son rôle dans l'asso. */
 function roleActif(
@@ -22,19 +24,27 @@ export async function Cadre({ children }: { children: ReactNode }) {
   let installes: string[] | null = null;
   if (active) {
     try {
-      // Aucun module enregistré (démo, table absente) : tout reste visible.
-      const choisis = await modulesInstalles(active.id);
-      installes = choisis && choisis.length > 0 ? choisis : null;
+      // null (table absente) : tout reste visible ; une liste vide est une base vide.
+      installes = await modulesInstalles(active.id);
     } catch {
       installes = null;
     }
   }
-  const groupes = navigation(active ? roleActif(membres, active) : "membre", installes);
+  const role = active ? roleActif(membres, active) : "membre";
+  const groupes = navigation(role, installes);
+  // Modules non installés : leurs pages affichent une invitation à les activer.
+  const bloques = installes
+    ? MODULES.filter((m) => m.categorie !== "socle" && !installes.includes(m.id)).map(({ id, nom, description, icone, routes }) => ({ id, nom, description, icone, routes }))
+    : [];
+  const masques = groupes.flatMap((g) => g.liens.filter((l) => l.masque).flatMap((l) => [l.href, ...(l.aussi ?? [])]));
   return (
     <AppLayout groupes={groupes} entete={<Entete />}>
-      <Palette />
+      <Palette masques={masques} />
       <VisiteGuidee />
-      {children}
+      {groupes.some((g) => g.liens.some((l) => l.href === "/assistant")) && <Bulle />}
+      <GardeModule bloques={bloques} gere={role === "bureau" || role === "admin_espace"}>
+        {children}
+      </GardeModule>
     </AppLayout>
   );
 }
