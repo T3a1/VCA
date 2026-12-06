@@ -1,6 +1,6 @@
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { gereEvenement, lireEvenement } from "../../../../evenements/donnees";
+import { gereEvenement, lireEvenement } from "@/app/(app)/evenements/donnees";
 import { versCsv } from "../../../csv";
 
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {

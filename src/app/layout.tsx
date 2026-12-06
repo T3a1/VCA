@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Oswald } from "next/font/google";
-import "@fontsource/open-sauce-one/300.css";
 import "@fontsource/open-sauce-one/400.css";
 import "@fontsource/open-sauce-one/600.css";
 import "./globals.css";

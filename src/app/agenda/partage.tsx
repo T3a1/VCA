@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { formaterPeriode } from "@/app/evenements/dates";
+import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import type { FichePublique } from "./public";
 
 export const TAILLE = { width: 1200, height: 630 };

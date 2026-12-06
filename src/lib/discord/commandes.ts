@@ -1,6 +1,6 @@
-import { formaterPeriode } from "@/app/evenements/dates";
-import { calculerLignes } from "@/app/calendrier/obligations/calcul";
-import { echeance, obligationsPour, type TypeAsso } from "@/app/calendrier/obligations/referentiel";
+import { formaterPeriode } from "@/app/(app)/evenements/dates";
+import { calculerLignes } from "@/app/(app)/calendrier/obligations/calcul";
+import { echeance, obligationsPour, type TypeAsso } from "@/app/(app)/calendrier/obligations/referentiel";
 import { obligationsARelancer, delaiObligation } from "@/lib/recap/obligations";
 import { schemaAbsent } from "@/lib/supabase/absent";
 import { createAdminClient } from "@/lib/supabase/admin";

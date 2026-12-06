@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { echeance, obligationsPour } from "../../app/calendrier/obligations/referentiel.ts";
+import { echeance, obligationsPour } from "../../app/(app)/calendrier/obligations/referentiel.ts";
 
 test("chaque type d'asso a ses obligations propres et communes", () => {
   const titres = (t: Parameters<typeof obligationsPour>[0]) => obligationsPour(t).map((o) => o.titre);

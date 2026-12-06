@@ -1,6 +1,6 @@
 /** Rappels J-7 / J-1 (serveur uniquement, lancés par le cron quotidien). */
 
-import { formaterPeriode } from "@/app/evenements/dates";
+import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { envoyerEmails } from "@/lib/email";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { envoyerWebhook, manquantes, webhookAsso } from "./index";

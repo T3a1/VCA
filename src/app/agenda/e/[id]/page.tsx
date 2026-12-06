@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Card, Mascotte, Titre } from "@/components/ui";
-import { formaterPeriode } from "@/app/evenements/dates";
+import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { lireEvenementPublic } from "../../public";
 
 export const dynamic = "force-dynamic";
