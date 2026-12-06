@@ -1,7 +1,7 @@
 // Frise de la mémoire : node --test src/lib/frise.test.mts
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { anneeScolaire, anneesDisponibles, construireFrise, elementsAg, elementsEvenements, elementsMandats, jourParis, type ElementFrise } from "./frise.ts";
+import { elementsDocuments, anneeScolaire, anneesDisponibles, construireFrise, elementsAg, elementsEvenements, elementsMandats, jourParis, type ElementFrise } from "./frise.ts";
 
 const el = (id: string, date: string): ElementFrise => ({ id, type: "evenement", date, titre: id, href: "/" });
 
@@ -47,4 +47,15 @@ test("AG et événements : lien vers la source, détail tronqué", () => {
   const ev = elementsEvenements([{ id: "e1", titre: "Gala", debut: "2026-03-04T18:00:00Z", lieu: null }]);
   assert.equal(ev[0].href, "/evenements/e1");
   assert.equal(ev[0].date, "2026-03-04");
+});
+
+test("documents : date propre sinon dépôt ; filtre par type", () => {
+  const docs = elementsDocuments([
+    { id: "a", titre: "CR AG", date_doc: "2025-10-04", created_at: "2026-02-01T10:00:00Z" },
+    { id: "b", titre: "Devis", date_doc: null, created_at: "2026-02-01T10:00:00Z" },
+  ]);
+  assert.deepEqual(docs.map((d) => d.date), ["2025-10-04", "2026-02-01"]);
+  const mix = [...docs, el("e1", "2026-01-15")];
+  assert.equal(construireFrise(mix, null, ["document"]).flatMap((g) => g.elements).length, 2);
+  assert.equal(construireFrise(mix, null, null).flatMap((g) => g.elements).length, 3);
 });
