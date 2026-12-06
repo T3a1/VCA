@@ -277,3 +277,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T274 | P1 Agents IA par poste (trésorier, communication, secrétaire) : cadre commun (agent = consigne + actions préparées, confirmation avant écriture, brouillons enregistrés) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/agents | dep: -
 - [r] T275 | P1 Agent trésorier : prépare une demande de budget/subvention et crée la billetterie d'un événement | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/agents | dep: T274
 - [r] T276 | P1 Agent communication : prépare le post Instagram (légende, hashtags, visuel généré) pour un événement | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/agents | dep: T274
+- [ ] T277 | P1 Brouillons des agents et cartes @action enregistrés en base avec historique (survivent au rechargement) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: -
