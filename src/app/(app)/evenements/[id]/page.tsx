@@ -103,6 +103,9 @@ export default async function PageEvenement({
           <Link href={`/evenements/${evenement.id}/modifier`} className="font-semibold text-terracotta underline">
             Modifier l&apos;événement
           </Link>
+          <Link href={`/assistant/agents?evenement=${evenement.id}`} className="font-semibold text-terracotta underline">
+            Préparer avec les agents (rétroplanning, billetterie, post)
+          </Link>
           <Link href={`/evenements/${evenement.id}/dupliquer`} className="font-semibold text-terracotta underline">
             Dupliquer l&apos;événement
           </Link>

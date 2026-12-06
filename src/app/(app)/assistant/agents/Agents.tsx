@@ -21,12 +21,15 @@ function etatsPour(lignes: LigneJournal[], evenement: string): Partial<Record<Ac
   return sortie;
 }
 
+const PACK: ActionAgentId[] = ["retroplanning", "billetterie", "post"];
+
 const jour = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
 
-export function Agents({ evenements, lignes, visibles }: { evenements: { id: string; titre: string; debut: string }[]; lignes: LigneJournal[]; visibles: AgentId[] | null }) {
-  const [evenement, setEvenement] = useState(evenements[0].id);
+export function Agents({ evenements, lignes, visibles, initial }: { evenements: { id: string; titre: string; debut: string }[]; lignes: LigneJournal[]; visibles: AgentId[] | null; initial?: string }) {
+  const depart = evenements.some((e) => e.id === initial) ? (initial as string) : evenements[0].id;
+  const [evenement, setEvenement] = useState(depart);
   const [consignes, setConsignes] = useState<Partial<Record<ActionAgentId, string>>>({});
-  const [etats, setEtats] = useState<Partial<Record<ActionAgentId, Etat>>>(() => etatsPour(lignes, evenements[0].id));
+  const [etats, setEtats] = useState<Partial<Record<ActionAgentId, Etat>>>(() => etatsPour(lignes, depart));
   const [copie, setCopie] = useState<string | null>(null);
   const copier = (cle: string, texte: string) => navigator.clipboard.writeText(texte).then(() => { setCopie(cle); setTimeout(() => setCopie(null), 2000); }).catch(() => {});
   const maj = (a: ActionAgentId, e: Etat | undefined) => setEtats((p) => ({ ...p, [a]: e }));
@@ -43,8 +46,35 @@ export function Agents({ evenements, lignes, visibles }: { evenements: { id: str
     maj(a, "error" in r ? { etat: "pret", livrable: l, id, erreur: r.error } : { etat: "fini", livrable: l, message: r.message, href: r.href });
   }
 
+  // Pack de lancement : rétroplanning, billetterie et post préparés d'un coup, puis validés d'un clic.
+  const enPack = PACK.some((a) => etats[a]?.etat === "attente" || etats[a]?.etat === "enCours");
+  const aConfirmer = PACK.filter((a) => a !== "post" && etats[a]?.etat === "pret" && etats[a]?.livrable);
+  async function preparerPack() {
+    await Promise.all(PACK.map((a) => preparer(a)));
+  }
+  async function confirmerPack() {
+    for (const a of aConfirmer) await confirmer(a, etats[a]!.livrable!);
+  }
+
   return (
     <div className="flex flex-col gap-4">
+      <Card ombre className="flex max-w-xl flex-col gap-3">
+        <h2 className="text-2xl">Lancer l&apos;événement</h2>
+        <p className="text-sm">Prépare d&apos;un coup le rétroplanning, la billetterie et le post Instagram, relis, puis valide en un clic.</p>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" disabled={enPack} onClick={preparerPack}>{enPack ? "Les agents préparent…" : "Préparer le pack"}</Button>
+          {aConfirmer.length > 0 && (
+            <Button type="button" variant="secondaire" disabled={enPack} onClick={confirmerPack}>Tout confirmer ({aConfirmer.length})</Button>
+          )}
+        </div>
+        <ul className="text-sm" aria-live="polite">
+          {PACK.map((a) => (
+            <li key={a}>
+              {LIBELLE_ACTION[a]} : {etats[a]?.etat === "attente" ? "en préparation…" : etats[a]?.etat === "enCours" ? "création…" : etats[a]?.etat === "fini" ? (etats[a]?.message ?? "fait") : etats[a]?.erreur ? `échec (${etats[a]?.erreur})` : etats[a]?.livrable ? (a === "post" ? "prêt à copier" : "prêt à confirmer") : "pas préparé"}
+            </li>
+          ))}
+        </ul>
+      </Card>
       <Card className="max-w-xl">
         <Select id="evenement-agent" label="Événement concerné" value={evenement} onChange={(e) => { setEvenement(e.target.value); setEtats(etatsPour(lignes, e.target.value)); }}>
           {evenements.map((e) => (
