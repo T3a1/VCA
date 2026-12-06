@@ -4,7 +4,7 @@
 
 - Next.js 16 (App Router, React 19, TypeScript), Tailwind CSS 4.
 - Supabase : Postgres + RLS, Auth, pgvector (embeddings 1024 dimensions), client `@supabase/ssr`.
-- IA : API Anthropic (`@anthropic-ai/sdk`) et embeddings, appelées côté serveur seulement.
+- IA : Gemini (assistant, agents) et embeddings, appelés côté serveur seulement.
 - Hébergement : Vercel (crons inclus, déploiement Git désactivé dans `vercel.json`).
 
 ## Registre de modules : `src/lib/modules`
