@@ -2,9 +2,11 @@
 
 import { sansMarkdown } from "@/lib/texte";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import type { MemorySource } from "@/lib/ai";
+import { correspond, developper, mentionEnCours, type ActionMention, type EvenementMention } from "@/lib/assistant/mentions";
 import { Dictee } from "./Dictee";
 import { sauvegarderConversation, type EchangeSauve } from "./historique";
 import { Retour } from "./Retour";
@@ -23,13 +25,19 @@ export function Chat({
   conversation,
   historique = false,
   suggestions = SUGGESTIONS_PAR_DEFAUT,
+  evenements = [],
+  actions = [],
 }: {
   questionInitiale?: string;
   conversation?: { id: string; echanges: EchangeSauve[] };
   /** Vrai si la base gère l'historique : sinon la conversation n'est pas enregistrée (comme avant). */
   historique?: boolean;
   suggestions?: string[];
+  /** Événements à venir (cible des #) et actions (cible des @) proposés dans la zone de question. */
+  evenements?: EvenementMention[];
+  actions?: ActionMention[];
 }) {
+  const router = useRouter();
   const [ouverte, setOuverte] = useState<MemorySource | null>(null);
   const [echanges, setEchanges] = useState<Echange[]>(conversation?.echanges ?? []);
   const [question, setQuestion] = useState(questionInitiale);
@@ -69,7 +77,7 @@ export function Chat({
       const res = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, historique }),
+        body: JSON.stringify({ question: developper(q, evenements), historique }),
         signal: controleur.signal,
       });
       if (!res.ok || !res.body) throw new Error("indisponible");
@@ -97,12 +105,40 @@ export function Chat({
     }
   }
 
+  const mention = mentionEnCours(question);
+  const jourCourt = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
+  const options: { cle: string; titre: string; detail?: string; choisir: () => void }[] = !mention
+    ? []
+    : mention.car === "#"
+      ? evenements
+          .filter((e) => correspond(e.titre, mention.filtre))
+          .slice(0, 6)
+          .map((e) => ({
+            cle: e.id,
+            titre: e.titre,
+            detail: jourCourt(e.debut),
+            choisir: () => setQuestion(`${question.slice(0, mention.debut)}#${e.titre} `),
+          }))
+      : actions
+          .filter((a) => correspond(a.titre, mention.filtre))
+          .map((a) => ({ cle: a.id, titre: a.titre, choisir: () => router.push(a.href) }));
+
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,48rem)_20rem] lg:items-start">
     <div className="flex min-w-0 flex-col gap-4">
       {echanges.length === 0 && (
         <Card>
-          <p className="mb-3 font-semibold">Essaie par exemple :</p>
+          <p className="mb-3 text-2xl font-titre">Quel événement préparez-vous aujourd&apos;hui ?</p>
+          {evenements.length > 0 && (
+            <div className="mb-4 flex flex-wrap gap-2">
+              {evenements.slice(0, 4).map((e) => (
+                <Button key={e.id} type="button" variant="doux" onClick={() => setQuestion(`Que dois-je préparer pour #${e.titre} ? `)}>
+                  {e.titre}
+                </Button>
+              ))}
+            </div>
+          )}
+          <p className="mb-3 font-semibold">Ou essaie par exemple :</p>
           <div className="flex flex-wrap gap-2">
             {suggestions.map((s) => (
               <Button key={s} type="button" variant="secondaire" disabled={attente} onClick={() => envoyer(null, s)}>
@@ -149,6 +185,18 @@ export function Chat({
           </Card>
         </div>
       ))}
+      {options.length > 0 && (
+        <ul role="listbox" aria-label={mention?.car === "#" ? "Événements" : "Actions"} className="flex flex-col rounded-carte border border-trait bg-papier p-1 shadow-carte">
+          {options.map((o) => (
+            <li key={o.cle} role="option" aria-selected={false}>
+              <button type="button" onClick={o.choisir} className="w-full rounded-bouton px-3 py-2 text-left hover:bg-sable">
+                <span className="font-semibold">{o.titre}</span>
+                {o.detail && <span className="ml-2 text-sm">{o.detail}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <form onSubmit={(e) => envoyer(e)} className="flex items-end gap-2">
         <div className="flex-1">
           <Input
@@ -156,7 +204,7 @@ export function Chat({
             label="Ta question"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Quel budget a été validé pour le gala ?"
+            placeholder="Pose ta question · # pour un événement · @ pour une action"
             maxLength={1000}
           />
         </div>
