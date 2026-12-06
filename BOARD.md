@@ -286,3 +286,4 @@
 [11:46] Gin_Thomas: T258 fait : Mascotte animée (prop anime, défaut true) | utilise: <Mascotte anime={false}/> pour figer | à faire par un autre: rien
 [11:52] Gin_Thomas: T259 fait : notifications en panneau superposé (événement notifications:ouvrir, route /notifications/liste) | utilise: lireNotifications() | à faire par un autre: rien
 [11:55] chef: DÉCISION : conflits réglés par le chef, pile #206-#214 fusionnée via #214. Les routes connectées vivent dans src/app/(app)/ : toute nouvelle page y va. Rebasez vos branches sur origin/main.
+[11:57] Gin_Thomas: T260 fait : panneau notifications en haut à droite + pastille non lues (empilé sur #220) ; T261 menu latéral sans débordement + micro-animations | utilise: rien | à faire par un autre: rien
