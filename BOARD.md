@@ -274,3 +274,4 @@
 [11:22] Gin_Thomas: T249 fait : MIGRATION 20261208130000_reunion_presences.sql, présents de la visio + bandeau « Réunion en cours » sur l'accueil | utilise: signalerPresence | à faire par un autre: chef : appliquer la migration ; compte rendu auto de la visio non fait
 [11:25] Gin_Thomas: T250 fait : MIGRATION 20261208140000_reunion_notes_live.sql, visio grand écran + compte rendu partagé (relevé toutes les 2,5 s, pas de websocket) | utilise: NotesLive, lireLignes | à faire par un autre: chef : appliquer la migration
 [11:27] Gin_Thomas: T182 fait : MIGRATION 20261208150000_notes_frais.sql + module « frais » (/tresorerie/frais) | utilise: table notes_frais | à faire par un autre: chef : appliquer la migration
+[11:31] Gin_Thomas: T188 fait : MIGRATION 20261208160000_subventions.sql + module « subventions » (/tresorerie/subventions) | utilise: src/lib/subventions.ts | à faire par un autre: chef : appliquer la migration
