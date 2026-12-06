@@ -197,7 +197,7 @@ export default async function Accueil() {
     </Card>
     ),
     activite: (
-    <Card className="flex flex-col gap-3">
+    <Card className="flex flex-col gap-3 max-md:hidden">
       <h2 className="text-2xl">Activité récente</h2>
       {tableau.activite.length === 0 && <p>Aucune activité : commence par déposer un document.</p>}
       <ul className="flex flex-col">

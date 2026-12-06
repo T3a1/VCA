@@ -34,6 +34,18 @@ html[data-theme="sombre"] {
   --shadow-carte: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -14px rgb(0 0 0 / 0.7);
 }
 
+/* Mobile : champs à 16 px (pas de zoom automatique sur iOS), tableaux défilables, cibles tactiles confortables. */
+@media (max-width: 767px) {
+  html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+  body { padding-top: env(safe-area-inset-top); touch-action: manipulation; }
+  a, button, summary, label { touch-action: manipulation; }
+  button:active, a:active { opacity: 0.85; }
+  input, select, textarea { font-size: 16px; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  main h2 { font-size: 1.35rem; }
+  main button, main select, main input:not([type="checkbox"]):not([type="radio"]) { min-height: 2.5rem; }
+}
+
 /* Options d'accessibilité (page Options) : texte plus grand, animations coupées, contraste renforcé. */
 html[data-texte="grand"] { font-size: 112.5%; }
 html[data-texte="tres-grand"] { font-size: 125%; }

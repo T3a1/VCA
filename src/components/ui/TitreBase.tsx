@@ -14,18 +14,18 @@ export function TitreBase({
   sousTitre?: ReactNode;
 }) {
   return (
-    <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div className="flex min-w-0 items-center gap-3">
+    <header className="mb-4 flex flex-wrap items-center justify-between gap-3 md:mb-6">
+      <div className="flex min-w-0 items-center gap-2 md:gap-3">
         {icone && (
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-carte border border-trait bg-moutarde shadow-carte">
+          <span className="flex size-10 shrink-0 md:size-12 items-center justify-center rounded-carte border border-trait bg-moutarde shadow-carte">
             <Icone nom={icone} className="size-6" />
           </span>
         )}
         <div className="min-w-0">
-          <h1 className="text-3xl break-words sm:text-4xl">
+          <h1 className="text-2xl break-words sm:text-3xl md:text-4xl">
             <span className="surligne">{children}</span>
           </h1>
-          {sousTitre && <p className="mt-1">{sousTitre}</p>}
+          {sousTitre && <p className="mt-1 text-sm md:text-base">{sousTitre}</p>}
         </div>
       </div>
       {actions}
