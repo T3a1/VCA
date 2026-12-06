@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { AGENTS, agentDe, parserLivrable, textePost, validerLivrable } from "./index.ts";
+
+test("post : hashtags nettoyés, dédoublonnés, préfixés", () => {
+  const l = parserLivrable("post", '```json\n{"legende":"Gala !","hashtags":["gala","#gala","bde asso"," "],"visuel":"affiche"}\n```');
+  assert.ok(l && l.action === "post");
+  assert.deepEqual(l.hashtags, ["#gala", "#bdeasso"]);
+  assert.equal(textePost(l), "Gala !\n\n#gala #bdeasso");
+});
+
+test("subvention : titre et dossier obligatoires, montant borné", () => {
+  assert.equal(validerLivrable("subvention", { titre: "x" }), null);
+  const l = validerLivrable("subvention", { titre: "CVEC", dossier: "d", montant: "1500.456" });
+  assert.equal(l && l.action === "subvention" && l.montant, 1500.46);
+  assert.equal((validerLivrable("subvention", { titre: "a", dossier: "d", montant: -5 }) as { montant: number }).montant, 0);
+});
+
+test("billetterie : capacité entière positive", () => {
+  assert.equal(validerLivrable("billetterie", { capacite: 0 }), null);
+  assert.equal((validerLivrable("billetterie", { capacite: 149.6, explication: "e" }) as { capacite: number }).capacite, 150);
+});
+
+test("chaque action appartient à un agent", () => {
+  assert.equal(agentDe("post")?.id, "communication");
+  assert.equal(agentDe("billetterie")?.id, "tresorier");
+  assert.equal(validerLivrable("inconnu", { titre: "x" }), null);
+});
+
+test("réunion : date et heure obligatoires, points nettoyés", () => {
+  assert.equal(validerLivrable("reunion", { titre: "Prépa", debut: "lundi" }), null);
+  const l = validerLivrable("reunion", { titre: "Prépa", debut: "2027-01-12T18:30", lieu: "", points: [{ titre: "Budget", minutes: 15 }, { titre: " " }, { titre: "Com", minutes: "x" }] });
+  assert.ok(l && l.action === "reunion");
+  assert.deepEqual(l.points, [{ titre: "Budget", minutes: 15 }, { titre: "Com", minutes: null }]);
+});
+
+test("rétroplanning : au moins une tâche, date invalide ignorée", () => {
+  assert.equal(validerLivrable("retroplanning", { taches: [] }), null);
+  const l = validerLivrable("retroplanning", { taches: [{ titre: "Réserver la salle", echeance: "2027-01-05" }, { titre: "Affiches", echeance: "bientôt" }] });
+  assert.ok(l && l.action === "retroplanning");
+  assert.deepEqual(l.taches.map((t) => t.echeance), ["2027-01-05", null]);
+});
+
+test("sponsoring : objet et corps obligatoires ; chaque agent a des actions uniques", () => {
+  assert.equal(validerLivrable("sponsoring", { objet: "x" }), null);
+  assert.equal(validerLivrable("sponsoring", { objet: "x", corps: "y" })?.action, "sponsoring");
+  const ids = AGENTS.flatMap((a) => a.actions.map((x) => x.id));
+  assert.equal(new Set(ids).size, ids.length);
+});
