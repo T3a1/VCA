@@ -261,4 +261,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T258 | P2 Logo animé : les trois personnages montent et descendent à tour de rôle (effet de chargement) | pour: Gin_Thomas | modèle: haiku | skill: - | zone: src/components/ui | dep: -
 - [r] T259 | P1 Notifications en panneau superposé (comme la recherche) au lieu d'une page à part | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/notifications | dep: -
 - [~] T260 | P1 Notifications : panneau en haut à droite, pastille de non lues discrète sur le bouton | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/notifications | dep: T259
-- [~] T261 | P1 Menu latéral : corriger le survol qui déborde à droite et ajouter des micro-animations (barre active qui glisse, icône qui bouge, ondulation au clic) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
+- [r] T261 | P1 Menu latéral : corriger le survol qui déborde à droite et ajouter des micro-animations (barre active qui glisse, icône qui bouge, ondulation au clic) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
