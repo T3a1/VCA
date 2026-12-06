@@ -1,0 +1,118 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Badge, Button, Card, Select, ZoneTexte } from "@/components/ui";
+import { AGENTS, textePost, texteMail, type ActionAgentId, type Livrable } from "@/lib/agents";
+import { confirmerLivrable, preparerLivrable } from "./actions";
+
+type Etat = { etat: "attente" | "pret" | "enCours" | "fini"; livrable?: Livrable; erreur?: string; message?: string; href?: string };
+
+const jour = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
+
+export function Agents({ evenements }: { evenements: { id: string; titre: string; debut: string }[] }) {
+  const [evenement, setEvenement] = useState(evenements[0].id);
+  const [consignes, setConsignes] = useState<Partial<Record<ActionAgentId, string>>>({});
+  const [etats, setEtats] = useState<Partial<Record<ActionAgentId, Etat>>>({});
+  const [copie, setCopie] = useState<string | null>(null);
+  const copier = (cle: string, texte: string) => navigator.clipboard.writeText(texte).then(() => { setCopie(cle); setTimeout(() => setCopie(null), 2000); }).catch(() => {});
+  const maj = (a: ActionAgentId, e: Etat | undefined) => setEtats((p) => ({ ...p, [a]: e }));
+
+  async function preparer(a: ActionAgentId) {
+    maj(a, { etat: "attente" });
+    const r = await preparerLivrable(a, evenement, consignes[a] ?? "").catch(() => ({ error: "Connexion interrompue." }));
+    maj(a, "error" in r ? { etat: "pret", erreur: r.error } : { etat: "pret", livrable: r.livrable });
+  }
+  async function confirmer(a: ActionAgentId, l: Livrable) {
+    maj(a, { etat: "enCours", livrable: l });
+    const r = await confirmerLivrable(l, evenement).catch(() => ({ error: "Connexion interrompue." }));
+    maj(a, "error" in r ? { etat: "pret", livrable: l, erreur: r.error } : { etat: "fini", livrable: l, message: r.message, href: r.href });
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Card className="max-w-xl">
+        <Select id="evenement-agent" label="Événement concerné" value={evenement} onChange={(e) => { setEvenement(e.target.value); setEtats({}); }}>
+          {evenements.map((e) => (
+            <option key={e.id} value={e.id}>{e.titre} · {jour(e.debut)}</option>
+          ))}
+        </Select>
+      </Card>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {AGENTS.map((agent) => (
+          <Card key={agent.id} ombre className="flex flex-col gap-4">
+            <div>
+              <h2 className="text-2xl">{agent.nom}</h2>
+              <p className="text-sm text-brun/70">{agent.description}</p>
+            </div>
+            {agent.actions.map((action) => {
+              const s = etats[action.id];
+              const l = s?.livrable;
+              return (
+                <section key={action.id} aria-label={action.libelle} className="flex flex-col gap-2 border-t border-trait/20 pt-3">
+                  <h3 className="text-xl">{action.libelle}</h3>
+                  <p className="text-sm">{action.description}</p>
+                  <ZoneTexte id={`consigne-${action.id}`} label="Consignes (facultatif)" placeholder={action.aide} maxLength={800} rows={2}
+                    value={consignes[action.id] ?? ""} onChange={(e) => setConsignes((p) => ({ ...p, [action.id]: e.target.value }))} />
+                  <Button type="button" className="self-start" disabled={s?.etat === "attente" || s?.etat === "enCours"} onClick={() => preparer(action.id)}>
+                    {s?.etat === "attente" ? "L'agent prépare…" : l ? "Refaire" : "Préparer"}
+                  </Button>
+                  <div aria-live="polite">
+                    {s?.erreur && <p role="alert" className="text-terracotta">{s.erreur}</p>}
+                    {l?.action === "subvention" && (
+                      <div className="flex flex-col gap-1 break-words">
+                        <p><strong>{l.titre}</strong> {l.organisme && <Badge>{l.organisme}</Badge>}</p>
+                        <p>Montant demandé : {l.montant.toLocaleString("fr-FR")} €</p>
+                        <p className="whitespace-pre-wrap rounded-bouton bg-sable/50 p-3 text-sm">{l.dossier}</p>
+                      </div>
+                    )}
+                    {l?.action === "billetterie" && <p>Ouvrir les inscriptions avec <strong>{l.capacite} places</strong>. {l.explication}</p>}
+                    {l?.action === "post" && (
+                      <div className="flex flex-col gap-2 break-words">
+                        <p className="whitespace-pre-wrap rounded-bouton bg-sable/50 p-3">{l.legende}</p>
+                        <p className="text-sm font-semibold">{l.hashtags.join(" ")}</p>
+                        {l.visuel && <p className="text-sm"><strong>Visuel :</strong> {l.visuel}</p>}
+                        <Button type="button" variant="secondaire" className="self-start" onClick={() => copier("post", textePost(l))}>
+                          {copie === "post" ? "Copié" : "Copier la légende et les hashtags"}
+                        </Button>
+                      </div>
+                    )}
+                    {l?.action === "reunion" && (
+                      <div className="flex flex-col gap-1 break-words">
+                        <p><strong>{l.titre}</strong> · {l.debut.split("T")[0].split("-").reverse().join("/")} à {l.debut.split("T")[1].replace(":", " h ")}{l.lieu && ` · ${l.lieu}`}</p>
+                        <ol className="list-decimal pl-5 text-sm">{l.points.map((p, i) => <li key={i}>{p.titre}{p.minutes && ` (${p.minutes} min)`}</li>)}</ol>
+                      </div>
+                    )}
+                    {l?.action === "retroplanning" && (
+                      <ul className="flex flex-col gap-1 text-sm">
+                        {l.taches.map((t, i) => <li key={i} className="break-words">{t.echeance ? `${t.echeance.split("-").reverse().join("/")} : ` : ""}{t.titre}</li>)}
+                      </ul>
+                    )}
+                    {l?.action === "sponsoring" && (
+                      <div className="flex flex-col gap-2 break-words">
+                        <p><strong>Objet :</strong> {l.objet}</p>
+                        <p className="whitespace-pre-wrap rounded-bouton bg-sable/50 p-3 text-sm">{l.corps}</p>
+                        <Button type="button" variant="secondaire" className="self-start" onClick={() => copier("mail", texteMail(l))}>
+                          {copie === "mail" ? "Copié" : "Copier le mail"}
+                        </Button>
+                      </div>
+                    )}
+                    {l && l.action !== "post" && l.action !== "sponsoring" && s?.etat !== "fini" && (
+                      <div className="mt-2 flex gap-2">
+                        <Button type="button" disabled={s?.etat === "enCours"} onClick={() => confirmer(action.id, l)}>
+                          {s?.etat === "enCours" ? "Création…" : "Confirmer"}
+                        </Button>
+                        <Button type="button" variant="secondaire" disabled={s?.etat === "enCours"} onClick={() => maj(action.id, undefined)}>Annuler</Button>
+                      </div>
+                    )}
+                    {s?.etat === "fini" && <p>{s.message} <Link href={s.href ?? "/"} className="font-semibold underline">Ouvrir</Link></p>}
+                  </div>
+                </section>
+              );
+            })}
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
