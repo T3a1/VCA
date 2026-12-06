@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { Alerte, Badge, Card, EtatVide, Envoyer, Icone, Onglets, Titre } from "@/components/ui";
+import { Alerte, EtatVide, Onglets, Titre } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { CATEGORIES, type Categorie, MODULES } from "@/lib/modules";
