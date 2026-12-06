@@ -283,3 +283,4 @@
 [11:42] Gin_Thomas: T256 fait : motion (classes entree/soulevee/rebond dans globals.css, composant Compteur) | utilise: <Compteur valeur={n} />, className=soulevee | à faire par un autre: rien
 [11:43] Gin_Thomas: T257 fait : tâches en tableau glissable (/taches?vue=tableau) + glisser un document Cloud vers un dossier ; ordre du jour réunions pas fait | utilise: deplacerTache | à faire par un autre: rien
 [11:45] Gin_Thomas: T231 fait : /passation/presentation (diapos au clavier) + bouton Présenter sur le dossier | utilise: rien | à faire par un autre: rien
+[11:46] Gin_Thomas: T258 fait : Mascotte animée (prop anime, défaut true) | utilise: <Mascotte anime={false}/> pour figer | à faire par un autre: rien
