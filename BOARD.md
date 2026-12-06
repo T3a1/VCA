@@ -300,3 +300,4 @@
 [12:28] Gin_Thomas: T270 fait : assistant exécute @tâche/@annonce/@réunion après confirmation | utilise: actions proposerAction/confirmerAction (assistant/actions.ts), lib/assistant/propositions.ts | à faire par un autre: rien
 [12:29] Gin_Thomas: T271 fait : bouton créer les tâches du compte rendu (réunion) | utilise: creerTachesDuCompteRendu dans reunions/[id]/actions.ts | à faire par un autre: rien
 [12:30] Gin_Thomas: T272 fait : récap hebdo Discord+mail inclut préavis contrats, subventions dues, notes de frais en attente | utilise: /api/recap?simulation=1 (CRON_SECRET) | à faire par un autre: rien
+[12:37] Gin_Thomas: T274-T276 faits : onglet /assistant/agents, 5 agents par poste (trésorier, communication, secrétaire, organisation, partenariats), brouillon puis confirmation | utilise: lib/agents/index.ts, assistant/agents/actions.ts ; pas d'image générée (visuel = description à copier) | à faire par un autre: rien
