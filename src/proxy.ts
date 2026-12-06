@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { attente, categorie } from "@/lib/debit";
 
-const PUBLIC = ["/connexion", "/connexion/oubli", "/connexion/confirmer", "/invitation", "/opengraph-image", "/confidentialite", "/fonctionnalites"];
+const PUBLIC = ["/connexion", "/connexion/oubli", "/connexion/confirmer", "/invitation", "/opengraph-image", "/confidentialite", "/fonctionnalites", "/hors-ligne"];
 const PUBLIC_PREFIXES = ["/inscription/e/", "/agenda/e/", "/partage/", "/asso/", "/api/public/"];
 
 /** Rafraîchit la session Supabase et protège les pages privées. */

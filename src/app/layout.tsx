@@ -3,6 +3,7 @@ import { Oswald } from "next/font/google";
 import "@fontsource/open-sauce-one/400.css";
 import "@fontsource/open-sauce-one/600.css";
 import "./globals.css";
+import { EnregistrerServiceWorker } from "./hors-ligne/Enregistrer";
 
 const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald" });
 
@@ -23,7 +24,10 @@ export const viewport: Viewport = { themeColor: "#a84826" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={oswald.variable}>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        {children}
+        <EnregistrerServiceWorker />
+      </body>
     </html>
   );
 }
