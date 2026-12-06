@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Alerte, Badge, Card, EtatVide, Envoyer, Icone, Titre } from "@/components/ui";
+import { Alerte, Badge, Card, EtatVide, Envoyer, Icone, Onglets, Titre } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { CATEGORIES, type Categorie, MODULES } from "@/lib/modules";
@@ -30,6 +30,14 @@ export default async function Store({ searchParams }: { searchParams: Promise<{ 
       <Titre icone="reglage" sousTitre={`Compose l’outil de ${asso.nom} : ${actifs} module(s) installé(s) sur ${optionnels.length}.`}>
         Modules
       </Titre>
+      <Onglets
+        label="Store"
+        actif="/modules"
+        onglets={[
+          { href: "/modules", label: "Modules" },
+          { href: "/modules/extensions", label: "Extensions" },
+        ]}
+      />
       {erreur && ERREURS[erreur] && <Alerte ton="erreur">{ERREURS[erreur]}</Alerte>}
       <p className="text-sm">
         Retirer un module le masque sans supprimer ses données. Le socle (

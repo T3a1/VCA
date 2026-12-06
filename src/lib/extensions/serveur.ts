@@ -122,3 +122,16 @@ export async function lireSecret(assoId: string, id: string, nom: string): Promi
   const valeur = (data?.secrets as Record<string, string> | undefined)?.[nom];
   return valeur ?? null;
 }
+
+/** Met une extension en pause ou la réactive, sans toucher à ses réglages. */
+export async function basculerExtension(assoId: string, id: string, actif: boolean): Promise<Resultat> {
+  if (!(await bureau(assoId))) return { ok: false, erreur: "Seul le bureau peut modifier une extension." };
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("asso_extensions")
+    .update({ actif, maj_le: new Date().toISOString() })
+    .eq("asso_id", assoId)
+    .eq("extension_id", id)
+    .select("extension_id");
+  return error || !data?.length ? { ok: false, erreur: "La modification a échoué." } : { ok: true };
+}
