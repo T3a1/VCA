@@ -259,4 +259,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T256 | P1 Motion design : transitions de page, apparition en cascade des listes et cartes, retours au survol/clic, squelettes, compteurs animés, le tout coupé si prefers-reduced-motion | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [r] T257 | P1 Glisser-déposer : tâches en colonnes (à faire / en cours / fait), ordre du jour des réunions, déplacer un document du Cloud vers un dossier, avec alternative au clavier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app | dep: -
 - [r] T258 | P2 Logo animé : les trois personnages montent et descendent à tour de rôle (effet de chargement) | pour: Gin_Thomas | modèle: haiku | skill: - | zone: src/components/ui | dep: -
-- [~] T259 | P1 Notifications en panneau superposé (comme la recherche) au lieu d'une page à part | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/notifications | dep: -
+- [r] T259 | P1 Notifications en panneau superposé (comme la recherche) au lieu d'une page à part | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/notifications | dep: -
