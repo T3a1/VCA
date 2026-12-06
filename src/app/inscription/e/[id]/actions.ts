@@ -17,5 +17,15 @@ export async function sInscrire(id: string, formData: FormData) {
     console.error(`inscrire: ${error.message}`);
     retour("erreur");
   }
+  // Billet à QR code : absent tant que la migration du pointage n'est pas appliquée.
+  if (data === "ok") {
+    const { data: billet } = await createAdminClient()
+      .from("inscriptions")
+      .select("code")
+      .eq("evenement_id", id)
+      .eq("email", email.toLowerCase())
+      .maybeSingle();
+    if (billet?.code) redirect(`/inscription/e/${encodeURIComponent(id)}?etat=ok&billet=${billet.code}`);
+  }
   retour(String(data));
 }
