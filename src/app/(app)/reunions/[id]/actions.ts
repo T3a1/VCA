@@ -1,12 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { correspond } from "@/lib/assistant/mentions";
 import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { MESSAGE_QUOTA, QuotaError } from "@/lib/ai";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { peutEcrire } from "../donnees";
-import { redigerCompteRendu } from "../redaction";
+import { lireCompteRendu, redigerCompteRendu } from "../redaction";
 
 export type EtatCompteRendu = { erreur?: string; notes?: string };
 
@@ -44,4 +46,33 @@ export async function genererCompteRendu(reunionId: string, _etat: EtatCompteRen
   }
   revalidatePath(`/reunions/${reunionId}`);
   return { notes };
+}
+
+/** Crée une tâche par action du compte rendu (responsable retrouvé par son nom, doublons ignorés), en un clic. */
+export async function creerTachesDuCompteRendu(reunionId: string) {
+  await requireMember();
+  const supabase = await createClient();
+  const { data: reunion } = await supabase.from("reunions").select("asso_id, compte_rendu").eq("id", reunionId).maybeSingle();
+  const compte = lireCompteRendu(reunion?.compte_rendu);
+  if (!reunion || !compte || !(await peutEcrire(reunion.asso_id))) redirect(`/reunions/${reunionId}?erreur=1`);
+  const [{ data: membres }, { data: existantes }] = await Promise.all([
+    supabase.from("membres").select("user_id, profiles(nom)").eq("asso_id", reunion.asso_id),
+    supabase.from("taches").select("titre").eq("asso_id", reunion.asso_id),
+  ]);
+  const connus = new Set((existantes ?? []).map((t) => String(t.titre).trim().toLowerCase()));
+  const nom = (m: { profiles: unknown }) => ([m.profiles].flat()[0] as { nom?: string } | null)?.nom ?? "";
+  const lignes = compte.actions
+    .map((a) => ({
+      asso_id: reunion.asso_id,
+      titre: a.action.slice(0, 200),
+      echeance: a.echeance,
+      responsable_id: a.responsable ? ((membres ?? []).find((m) => nom(m) && correspond(nom(m), a.responsable!))?.user_id ?? null) : null,
+    }))
+    .filter((l) => !connus.has(l.titre.toLowerCase()));
+  if (lignes.length) {
+    const { error } = await supabase.from("taches").insert(lignes);
+    if (error) redirect(`/reunions/${reunionId}?erreur=1`);
+    revalidatePath("/taches");
+  }
+  redirect(`/reunions/${reunionId}?taches=${lignes.length}`);
 }

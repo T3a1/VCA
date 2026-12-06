@@ -4,6 +4,7 @@ import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { secretPartage } from "@/lib/partage";
 import { createClient } from "@/lib/supabase/server";
 import { nomSalle, urlSalle } from "@/lib/visio";
+import { creerTachesDuCompteRendu } from "./actions";
 import { ajouterPoint, retirerPoint, supprimerReunion } from "../actions";
 import { contexte, peutEcrire } from "../donnees";
 import { ONGLETS_REUNIONS } from "../onglets";
@@ -18,11 +19,11 @@ export default async function PageReunion({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ erreur?: string }>;
+  searchParams: Promise<{ erreur?: string; taches?: string }>;
 }) {
   const { membre } = await contexte();
   const { id } = await params;
-  const { erreur } = await searchParams;
+  const { erreur, taches } = await searchParams;
   const supabase = await createClient();
   const { data: reunion } = await supabase.from("reunions").select("id, asso_id, titre, debut, lieu, notes, compte_rendu").eq("id", id).maybeSingle();
   if (!reunion) notFound();
@@ -61,6 +62,7 @@ export default async function PageReunion({
       </Titre>
       <Onglets onglets={ONGLETS_REUNIONS} actif="/reunions" label="Réunions" />
       <div className="flex flex-col gap-6">
+        {taches !== undefined && <Alerte ton="info">{Number(taches) > 0 ? `${Number(taches)} tâche(s) créée(s) depuis le compte rendu.` : "Aucune nouvelle tâche : elles existent déjà ou le compte rendu n'a pas d'action."}</Alerte>}
         {erreur && <Alerte ton="erreur">Action impossible : vérifie la saisie et tes droits.</Alerte>}
         <Card ombre className="flex max-w-[110rem] flex-col gap-3">
           <h2 className="text-2xl">Visioconférence</h2>
@@ -113,6 +115,11 @@ export default async function PageReunion({
           <Card ombre className="flex max-w-2xl flex-col gap-4">
             <h2 className="text-2xl">Compte rendu</h2>
             {compte && <VueCompteRendu compte={compte} />}
+            {ecrit && compte && compte.actions.length > 0 && (
+              <form action={creerTachesDuCompteRendu.bind(null, id)}>
+                <Button type="submit" variant="secondaire">Créer les {compte.actions.length} tâche(s) de ce compte rendu</Button>
+              </form>
+            )}
             {ecrit && <Notes reunionId={id} initiales={reunion.notes?.trim() ? reunion.notes : notesDirect} existe={!!compte} />}
           </Card>
         )}
