@@ -29,7 +29,7 @@ export function Tuile({
       {detail && <span className="text-sm">{detail}</span>}
     </>
   );
-  const classes = "entree flex h-full flex-col gap-1 rounded-carte border border-brun bg-papier p-4 shadow-carte";
+  const classes = "entree flex h-full flex-col gap-1 rounded-carte border border-trait bg-papier p-4 shadow-carte";
   return href ? (
     <Link href={href} className={`${classes} soulevee hover:bg-sable`}>
       {contenu}

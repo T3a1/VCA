@@ -35,7 +35,7 @@ export function Abonnement({ espaceSlug }: { espaceSlug: string }) {
         {origine ? (
           <a
             href={webcal}
-            className="rounded-bouton border border-brun bg-moutarde px-3 py-1 font-semibold hover:bg-sable"
+            className="rounded-bouton border border-trait bg-moutarde px-3 py-1 font-semibold hover:bg-sable"
           >
             S&apos;abonner
           </a>

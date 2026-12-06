@@ -39,11 +39,11 @@ export default async function PageAffiche({
         ))}
       </nav>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={image} alt={`Affiche de ${evenement.titre}`} width={1080} height={1350} className="h-auto w-full rounded-carte border border-brun shadow-carte" />
+      <img src={image} alt={`Affiche de ${evenement.titre}`} width={1080} height={1350} className="h-auto w-full rounded-carte border border-trait shadow-carte" />
       <a
         href={`${image}&telecharger=1`}
         download
-        className="self-start rounded-bouton border border-brun bg-terracotta px-4 py-2 font-semibold text-papier"
+        className="self-start rounded-bouton border border-trait bg-terracotta px-4 py-2 font-semibold text-papier"
       >
         Télécharger l&apos;affiche
       </a>

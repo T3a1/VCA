@@ -255,7 +255,7 @@ export default async function CloudPage({
                       href={`${lienListe}&vue=${v}`}
                       scroll={false}
                       aria-current={v === vue ? "page" : undefined}
-                      className={`rounded-bouton border border-brun px-3 py-1 ${v === vue ? "bg-moutarde" : "bg-papier hover:bg-sable"}`}
+                      className={`rounded-bouton border border-trait px-3 py-1 ${v === vue ? "bg-moutarde" : "bg-papier hover:bg-sable"}`}
                     >
                       {v === "grille" ? "Grille" : "Liste"}
                     </Link>
@@ -274,7 +274,7 @@ export default async function CloudPage({
                       className={`flex h-full flex-col gap-2 ${vue === "liste" ? "p-3" : ""} ${doc.id === apercuId ? "border-2 border-terracotta" : ""}`}
                     >
                       <div className="flex items-start gap-3">
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-bouton border border-brun bg-sable">
+                        <span className="flex size-10 shrink-0 items-center justify-center rounded-bouton border border-trait bg-sable">
                           <Icone nom="document" />
                         </span>
                         <div className="min-w-0 flex-1">

@@ -69,11 +69,11 @@ export default async function VitrineAsso({ params }: Props) {
         ))}
       </ul>
       <div className="flex flex-wrap gap-3">
-        <Link href="/connexion" className="rounded-bouton border border-brun bg-terracotta px-4 py-2 font-semibold text-papier">
+        <Link href="/connexion" className="rounded-bouton border border-trait bg-terracotta px-4 py-2 font-semibold text-papier">
           Rejoindre
         </Link>
         {v.espace && (
-          <a href={urlAbonnement(v.espace)} className="rounded-bouton border border-brun bg-papier px-4 py-2 font-semibold">
+          <a href={urlAbonnement(v.espace)} className="rounded-bouton border border-trait bg-papier px-4 py-2 font-semibold">
             S&apos;abonner à l&apos;agenda (ICS)
           </a>
         )}

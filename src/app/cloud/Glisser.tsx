@@ -53,7 +53,7 @@ export function DossierCible({ assoId, dossierId, href, actif, accepte, children
           if (!erreur) routeur.refresh();
         }}
         className={`rounded-bouton border px-3 py-2 font-semibold transition duration-150 ${
-          survol ? "scale-105 border-terracotta bg-moutarde/60" : actif ? "border-brun bg-moutarde" : "border-brun bg-papier hover:bg-sable"
+          survol ? "scale-105 border-terracotta bg-moutarde/60" : actif ? "border-trait bg-moutarde" : "border-trait bg-papier hover:bg-sable"
         }`}
       >
         {children}

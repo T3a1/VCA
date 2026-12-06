@@ -41,7 +41,7 @@ export default async function Versions({ params }: { params: Promise<{ id: strin
               <Badge ton={v.genere_par_ia ? "sauge" : "sable"}>{v.genere_par_ia ? "Générée par IA" : "Éditée à la main"}</Badge>
               <span className="text-sm text-brun/70">remplacée le {new Date(v.created_at).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })}</span>
             </div>
-            <div className="rounded-bouton border border-brun/20 p-3 font-mono text-sm">
+            <div className="rounded-bouton border border-trait/20 p-3 font-mono text-sm">
               {diffLignes(v.contenu, fiche.contenu).map((l, i) => (
                 <p key={i} className={`whitespace-pre-wrap ${classes[l.type]}`}>
                   {l.type === "=" ? "  " : `${l.type} `}{l.texte || " "}

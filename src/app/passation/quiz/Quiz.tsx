@@ -67,7 +67,7 @@ export function Quiz({ poste, label }: { poste: string; label: string }) {
               return (
                 <label
                   key={j}
-                  className={`flex cursor-pointer items-start gap-2 rounded-bouton border px-3 py-2 ${bonne ? "border-sauge bg-sauge/15" : rate ? "border-terracotta bg-terracotta/10" : "border-brun/30"}`}
+                  className={`flex cursor-pointer items-start gap-2 rounded-bouton border px-3 py-2 ${bonne ? "border-sauge bg-sauge/15" : rate ? "border-terracotta bg-terracotta/10" : "border-trait/30"}`}
                 >
                   <input
                     type="radio"
@@ -86,7 +86,7 @@ export function Quiz({ poste, label }: { poste: string; label: string }) {
             })}
           </fieldset>
           {corrige && (
-            <div className="mt-3 border-t border-brun/20 pt-3 text-sm">
+            <div className="mt-3 border-t border-trait/20 pt-3 text-sm">
               {reponses[i] === q.bonne ? <Badge ton="sauge">Juste</Badge> : <Badge ton="terracotta">À revoir</Badge>}
               {q.explication && <p className="mt-2">{q.explication}</p>}
               <p className="mt-1 font-semibold">Source : {q.source}</p>

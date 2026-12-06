@@ -32,7 +32,7 @@ export function Carte({ extension: ext, etat, gere }: { extension: Extension; et
     <Card ombre={branche && etat.actif} className="flex h-full flex-col gap-3 transition-all duration-300 motion-reduce:transition-none">
       <div className="flex items-center gap-3">
         <span
-          className={`flex size-12 shrink-0 items-center justify-center rounded-carte border border-brun transition-all duration-300 motion-reduce:transition-none ${branche && etat.actif ? "bg-moutarde" : "bg-sable"}`}
+          className={`flex size-12 shrink-0 items-center justify-center rounded-carte border border-trait transition-all duration-300 motion-reduce:transition-none ${branche && etat.actif ? "bg-moutarde" : "bg-sable"}`}
         >
           <Icone nom={ext.icone} className="size-6" />
         </span>

@@ -31,7 +31,7 @@ export function Relecture({
   }
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-2 rounded-bouton border border-brun bg-papier p-3">
+    <div className="flex w-full min-w-0 flex-col gap-2 rounded-bouton border border-trait bg-papier p-3">
       <p className="font-semibold">{total > 0 ? `${total} élément(s) masqué(s)` : "Aucun élément sensible détecté"}</p>
       <div className="flex flex-wrap gap-2">
         {rapportMasques(apercu.texte).map(({ libelle, nombre }) => (

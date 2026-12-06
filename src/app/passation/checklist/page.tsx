@@ -39,7 +39,7 @@ export default async function ChecklistPassation({ searchParams }: { searchParam
   }
 
   const modele = poste && Object.hasOwn(MODELES_CHECKLIST, poste) ? MODELES_CHECKLIST[poste] : null;
-  const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-brun bg-moutarde" : "border-brun/40 hover:bg-sable"}`;
+  const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-trait bg-moutarde" : "border-trait/40 hover:bg-sable"}`;
   const choix = (
     <nav aria-label="Choisir le poste" className="flex gap-2 overflow-x-auto pb-1">
       {Object.entries(MODELES_CHECKLIST).map(([cle, mo]) => (

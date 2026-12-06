@@ -44,7 +44,7 @@ async function lire(supabase: Client, assoId: string): Promise<Prep> {
   });
 }
 
-const LIEN = "rounded-bouton border border-brun bg-papier px-4 py-2 font-semibold hover:bg-sable";
+const LIEN = "rounded-bouton border border-trait bg-papier px-4 py-2 font-semibold hover:bg-sable";
 
 export default async function PagePassation() {
   const asso = await getAssoActive();

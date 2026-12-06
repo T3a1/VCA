@@ -82,8 +82,8 @@ export default async function PageCalendrier({
   const vides = (premier.getUTCDay() + 6) % 7;
   const nbJours = new Date(Date.UTC(annee, m, 0)).getUTCDate();
   const titre = premier.toLocaleDateString("fr-FR", { timeZone: "UTC", month: "long", year: "numeric" });
-  const bouton = "rounded-bouton border border-brun bg-papier px-3 py-1 font-semibold";
-  const actif = "rounded-bouton border border-brun bg-moutarde px-3 py-1 font-semibold";
+  const bouton = "rounded-bouton border border-trait bg-papier px-3 py-1 font-semibold";
+  const actif = "rounded-bouton border border-trait bg-moutarde px-3 py-1 font-semibold";
   const lien = (changes: Record<string, string>) =>
     `/calendrier?${new URLSearchParams(
       Object.entries({ vue, mois, jour: debutSemaine, asso: filtre, ...changes }).filter(([, v]) => v),
@@ -176,24 +176,24 @@ export default async function PageCalendrier({
         ))}
       </div>
 
-      <div className="hidden grid-cols-7 border-l border-t border-brun bg-papier md:grid">
+      <div className="hidden grid-cols-7 border-l border-t border-trait bg-papier md:grid">
         {JOURS.map((j) => (
-          <div key={j} className="border-b border-r border-brun bg-sable p-2 font-titre uppercase">{j}</div>
+          <div key={j} className="border-b border-r border-trait bg-sable p-2 font-titre uppercase">{j}</div>
         ))}
         {Array.from({ length: vides }, (_, i) => (
-          <div key={`vide-${i}`} className="border-b border-r border-brun bg-fond" />
+          <div key={`vide-${i}`} className="border-b border-r border-trait bg-fond" />
         ))}
         {Array.from({ length: nbJours }, (_, i) => {
           const jour = `${mois}-${String(i + 1).padStart(2, "0")}`;
           const duJour = evenements.filter((e) => couvre(e, jour));
           return (
-            <div key={jour} className="flex min-h-24 min-w-0 flex-col gap-1 border-b border-r border-brun p-1">
+            <div key={jour} className="flex min-h-24 min-w-0 flex-col gap-1 border-b border-r border-trait p-1">
               <span className={`self-start px-1 text-sm font-semibold ${jour === aujourdhui ? "rounded-full bg-moutarde" : ""}`}>
                 {i + 1}
               </span>
               {duJour.map((e) => (
                 <Link key={e.id} href={`/evenements/${e.id}`} title={`${e.titre}${e.lieu ? ` · ${e.lieu}` : ""}`}>
-                  <Badge ton={ton(e.assos?.nom ?? "Asso")} className={`block truncate ${enConflit.has(e.id) ? "ring-2 ring-brun" : ""}`}>
+                  <Badge ton={ton(e.assos?.nom ?? "Asso")} className={`block truncate ${enConflit.has(e.id) ? "ring-2 ring-trait" : ""}`}>
                     {enConflit.has(e.id) && "⚠ "}
                     {heure(e.debut)} {e.titre}
                   </Badge>

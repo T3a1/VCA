@@ -21,7 +21,7 @@ export async function Entete() {
             name="asso"
             key={active.id}
             defaultValue={active.id}
-            className="max-w-full rounded-bouton border border-brun bg-papier px-3 py-2"
+            className="max-w-full rounded-bouton border border-trait bg-papier px-3 py-2"
           >
             {mesAssos.map((a) => (
               <option key={a.id} value={a.id}>

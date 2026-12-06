@@ -10,7 +10,7 @@ export function Graphique({ lignes }: { lignes: Ligne[] }) {
     <div className="grid grid-cols-[3.5rem_1fr_6.5rem] items-center gap-2">
       <span>{nom}</span>
       <span aria-hidden className="h-4">
-        <span className={`block h-full border border-brun ${couleur}`} style={{ width: `${(valeur / max) * 100}%` }} />
+        <span className={`block h-full border border-trait ${couleur}`} style={{ width: `${(valeur / max) * 100}%` }} />
       </span>
       <strong className="text-right">{euros(valeur)}</strong>
     </div>

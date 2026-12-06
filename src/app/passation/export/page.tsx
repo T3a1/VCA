@@ -32,7 +32,7 @@ export default async function ExportPassation() {
       {autorise && data.length === 0 && <EtatVide>Aucune passation à exporter.</EtatVide>}
       {autorise &&
         data.map((p) => (
-          <section key={p.id} className="flex flex-col gap-3 border-t border-brun pt-4">
+          <section key={p.id} className="flex flex-col gap-3 border-t border-trait pt-4">
             <h2 className="text-2xl text-terracotta">{POSTES[p.poste]?.label ?? p.poste}</h2>
             <ul>
               {(p.checklist as ItemChecklist[]).map((i) => (

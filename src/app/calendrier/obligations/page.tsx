@@ -31,7 +31,7 @@ export default async function PageObligations({ searchParams }: { searchParams: 
             <p className="text-sm">
               {asso.lignes.filter((l) => l.fait).length}/{asso.lignes.length} faites · {asso.lignes.filter((l) => !l.fait && l.reste < 0).length} en retard
             </p>
-            <ul className="flex flex-col divide-y divide-brun/30">
+            <ul className="flex flex-col divide-y divide-trait/30">
               {asso.lignes.map((l) => (
                 <li key={l.titre} className={`flex flex-wrap items-center justify-between gap-3 py-2 ${l.urgente ? "border-l-4 border-l-terracotta pl-3" : ""}`}>
                   <div className="min-w-0 flex-1">

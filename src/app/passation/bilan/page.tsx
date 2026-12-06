@@ -85,7 +85,7 @@ export default async function BilanMandat({ searchParams }: { searchParams: Prom
       <form method="get" className="flex flex-wrap items-end gap-3 print:hidden">
         <Input label="Du" type="date" name="du" defaultValue={du} required />
         <Input label="Au" type="date" name="au" defaultValue={au} required />
-        <button className="rounded-bouton border border-brun bg-moutarde px-4 py-2 font-semibold" type="submit">
+        <button className="rounded-bouton border border-trait bg-moutarde px-4 py-2 font-semibold" type="submit">
           Afficher
         </button>
       </form>

@@ -65,7 +65,7 @@ export function Parametres({
               <img
                 src={logoUrl}
                 alt={`Logo de ${nom}`}
-                className="size-20 rounded-carte border border-brun bg-papier object-contain"
+                className="size-20 rounded-carte border border-trait bg-papier object-contain"
               />
             )}
           </div>

@@ -136,10 +136,10 @@ export function Palette({ masques = [] }: { masques?: string[] }) {
       aria-label="Recherche et actions"
       // Un clic sur le fond (hors du contenu) ferme.
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="mx-auto mt-[10vh] w-[min(42rem,calc(100%-1.5rem))] rounded-carte border border-brun bg-papier p-0 text-brun shadow-carte backdrop:bg-brun/60 backdrop:backdrop-blur-sm print:hidden"
+      className="mx-auto mt-[10vh] w-[min(42rem,calc(100%-1.5rem))] rounded-carte border border-trait bg-papier p-0 text-brun shadow-carte backdrop:bg-brun/60 backdrop:backdrop-blur-sm print:hidden"
     >
       <div className="flex max-h-[75vh] flex-col">
-        <div className="flex items-center gap-3 border-b border-brun px-4">
+        <div className="flex items-center gap-3 border-b border-trait px-4">
           <Icone nom="recherche" />
           <input
             autoFocus
@@ -158,7 +158,7 @@ export function Palette({ masques = [] }: { masques?: string[] }) {
             onKeyDown={touche}
             className="min-w-0 flex-1 bg-transparent py-4 text-lg focus:outline-none"
           />
-          <button type="button" onClick={() => fenetre.current?.close()} className="rounded border border-brun px-2 text-xs font-semibold">
+          <button type="button" onClick={() => fenetre.current?.close()} className="rounded border border-trait px-2 text-xs font-semibold">
             Échap
           </button>
         </div>
@@ -193,7 +193,7 @@ export function Palette({ masques = [] }: { masques?: string[] }) {
           ))}
         </ul>
 
-        <p role="status" className="flex flex-wrap justify-between gap-2 border-t border-brun px-4 py-2 text-xs">
+        <p role="status" className="flex flex-wrap justify-between gap-2 border-t border-trait px-4 py-2 text-xs">
           <span>
             {cherche
               ? "Recherche…"

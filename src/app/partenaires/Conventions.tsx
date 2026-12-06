@@ -19,7 +19,7 @@ export function Conventions({ partenaire, conventions, ecrit }: { partenaire: st
       {[...conventions]
         .sort((a, b) => a.echeance.localeCompare(b.echeance))
         .map((c) => (
-          <div key={c.id} className="flex flex-wrap items-center gap-2 border-t border-brun/30 pt-2 text-sm">
+          <div key={c.id} className="flex flex-wrap items-center gap-2 border-t border-trait/30 pt-2 text-sm">
             <span className="font-semibold">{c.titre}</span>
             <Badge ton={c.honoree ? "sauge" : c.echeance <= limite ? "terracotta" : "moutarde"}>
               {c.honoree ? "Honorée" : c.echeance <= limite ? "À relancer" : "En cours"} · {date(c.echeance)}

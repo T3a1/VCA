@@ -22,7 +22,7 @@ export function Copier({ texte }: { texte: string }) {
         {etat === "ok" && "Résumé copié : tu peux le coller dans ton dossier."}
         {etat === "echec" && "Copie impossible : sélectionne le texte ci-dessous et copie-le à la main."}
       </p>
-      <pre className="whitespace-pre-wrap rounded-carte border border-brun bg-papier p-3 text-sm">{texte}</pre>
+      <pre className="whitespace-pre-wrap rounded-carte border border-trait bg-papier p-3 text-sm">{texte}</pre>
     </div>
   );
 }

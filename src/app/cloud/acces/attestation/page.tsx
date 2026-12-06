@@ -76,8 +76,8 @@ export default async function AttestationPage({ searchParams }: { searchParams: 
           </Card>
           <p className="mt-4 text-sm">Aucun mot de passe ne figure dans ce document.</p>
           <div className="mt-10 grid grid-cols-2 gap-8">
-            <p className="border-t border-brun pt-2">Signature du bureau sortant</p>
-            <p className="border-t border-brun pt-2">Signature du bureau entrant</p>
+            <p className="border-t border-trait pt-2">Signature du bureau sortant</p>
+            <p className="border-t border-trait pt-2">Signature du bureau entrant</p>
           </div>
           <div className="mt-6 print:hidden">
             <Imprimer />
