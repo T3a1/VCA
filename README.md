@@ -1,51 +1,49 @@
 # AssoHUB
 
-Le module de l'AssoHub qui transmet le BDE d'une année à l'autre : documents, comptes, événements et assistant sourcé pour que la nouvelle équipe ne reparte pas de zéro.
+**La mémoire de ton asso, transmise d'un bureau à l'autre.**
+Documents, comptes, événements, contacts et un assistant qui répond d'après les documents de l'asso, pour que la nouvelle équipe ne reparte pas de zéro.
 
-**Démo en ligne :** https://assohub.vercel.app
-**Présentation :** `docs/pitch/slides.md` · **Script de démo :** `docs/pitch/demo.md`
+**Démo en ligne :** https://assohub.vercel.app · **Dépôt :** https://github.com/T3a1/VCA
 
-## Le problème
+| Ordinateur | Mobile |
+|---|---|
+| ![Connexion et démo sans mot de passe](docs/img/connexion-bureau.png) | <img src="docs/img/accueil-mobile.png" alt="Accueil sur mobile" width="260"> |
 
-À chaque renouvellement complet du bureau, le savoir (contacts, comptes, fournisseurs, procédures) part avec l'équipe sortante. AssoHUB le garde, le structure et le rend interrogeable.
+## Sommaire
 
-## Fonctionnalités
+| Document | Contenu |
+|---|---|
+| [Présentation](docs/presentation.md) | Le problème, la solution, les rôles, le parcours type |
+| [Fonctionnalités](docs/fonctionnalites.md) | Tous les modules, avec captures |
+| [Agents IA](docs/agents-ia.md) | Assistant, agents par poste, confirmation avant écriture |
+| [Design et mobile](docs/design-et-mobile.md) | Charte graphique, composants, version mobile, accessibilité |
+| [Installation](docs/installation.md) | Lancer le projet, variables d'environnement, base de données, démo |
+| [Architecture](docs/ARCHITECTURE.md) · [Schéma](docs/schema.md) | Stack, modules, tables et droits |
+| [Sécurité](docs/securite/audit.md) | Audit, droits par rôle, RLS |
+| [Contribuer](docs/contribuer.md) | Branches, commits, PR, coordination de l'équipe |
+| [Pitch](docs/pitch/slides.md) · [Script de démo](docs/pitch/demo.md) | Présentation orale et démo |
 
-| Module | Rôle | Page |
-|---|---|---|
-| Passation guidée | Checklist, entretien et fiche de poste par rôle | `/passation` |
-| Cloud | Dossiers et documents avec droits par rôle, données sensibles masquées | `/cloud` |
-| Assistant | Questions en langage naturel, réponses sourcées sur les documents | `/assistant` |
-| Wiki | Procédures, contacts, partenaires, décisions | `/wiki` |
-| Calendrier et événements | Échéances, rappels J-7 / J-1, détection de conflits | `/calendrier`, `/evenements` |
-| Trésorerie, contrats, adhésions, AG | Suivi du budget, des contrats, des membres, des assemblées | `/tresorerie`, `/contrats`, `/adhesions`, `/ag` |
+## En bref
 
-Captures des écrans clés : plan et emplacements dans `docs/pitch/slides.md`.
+- **Passation guidée :** checklist, fiches de poste, entretien de sortie.
+- **Cloud et wiki :** documents avec droits par rôle, données sensibles masquées.
+- **Assistant IA :** réponses sourcées, et agents qui préparent le travail (budgets, billetterie, publications) que l'humain valide.
+- **Vie de l'asso :** événements, réunions avec visio, tâches, trésorerie, contrats, adhésions, assemblées générales.
+- **Options :** thème clair, sombre ou automatique, anglais, accessibilité.
 
-## Architecture
+## Stack
 
-- **Front et back :** Next.js (App Router) + React + Tailwind CSS, déployé sur Vercel.
-- **Données :** Supabase (Postgres, authentification, RLS, pgvector pour les embeddings). Schéma dans `docs/schema.md`, migrations dans `supabase/migrations/`.
-- **IA :** recherche vectorielle (`src/lib/ai/search.ts`) puis génération par Gemini avec citation des sources.
-- **Discord :** rappels et bot dans `src/lib/discord`.
-- **E-mail :** Resend.
-- **Droits :** rôles `admin_espace`, `bureau`, `ancien`, `membre` ; RLS sur toutes les tables.
+Next.js 16 (App Router, React 19), TypeScript, Tailwind CSS 4, Supabase (Postgres, authentification, RLS, pgvector), Gemini pour l'IA, Resend pour les e-mails, Discord pour les rappels, Vercel pour l'hébergement. Détail dans [Architecture](docs/ARCHITECTURE.md).
 
-## Installation
-
-Prérequis : Node.js 20+, un projet Supabase.
+## Démarrer
 
 ```bash
 npm install
-cp .env.example .env.local   # puis renseigner les clés (ne jamais commiter .env.local)
-npm run dev
+cp .env.example .env.local   # renseigner les clés, ne jamais commiter ce fichier
+npm run dev                  # http://localhost:3000
 ```
 
-Puis ouvrir http://localhost:3000. Appliquer `supabase/migrations/` dans l'ordre, puis le seed de démo (`npm run demo:reset`).
-
-En une commande (dépendances, tests, puis serveur) : `bash scripts/local.sh`. Avec `--check` : tests, build et types, sans serveur.
-
-Variables d'environnement : voir `.env.example` (Supabase, Gemini, Discord, Resend, `CRON_SECRET`, `SEED_PASSWORD`).
+Étapes complètes (migrations, jeu de démo, tests) : [Installation](docs/installation.md).
 
 ## Limites
 
@@ -53,6 +51,7 @@ Variables d'environnement : voir `.env.example` (Supabase, Gemini, Discord, Rese
 - La qualité des réponses de l'assistant dépend des documents importés.
 - Pas encore testé avec de vraies associations : pilote à prévoir.
 - IA sur l'offre gratuite de Gemini : débit limité.
+- L'anglais couvre le menu, les titres, les onglets et la page Options ; le reste des pages est en français.
 
 ## Équipe
 
