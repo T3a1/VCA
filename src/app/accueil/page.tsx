@@ -6,6 +6,8 @@ import { Badge, Card, EtatVide, Icone, type NomIcone, Progression, Titre } from 
 import { requireMember } from "@/lib/auth";
 import { COOKIE_MASQUE, COOKIE_VUES, lireVues, premiersPas } from "@/lib/accueil/premiers-pas";
 import { getContexte } from "@/lib/espaces";
+import { lienActif } from "@/lib/modules";
+import { modulesInstalles } from "@/lib/modules/installes";
 import { createClient } from "@/lib/supabase/server";
 import { chargerTableau } from "./donnees";
 import { PremiersPas } from "./PremiersPas";
@@ -58,7 +60,8 @@ export default async function Accueil() {
   if (membres.length === 0) redirect("/espaces/nouveau");
   const membre = await requireMember(active?.id);
   const tableau = active ? await chargerTableau(membre, active.id) : null;
-  const actions = ACTIONS[membre.role] ?? ACTIONS.membre;
+  const installes = active ? await modulesInstalles(active.id).catch(() => null) : null;
+  const actions = (ACTIONS[membre.role] ?? ACTIONS.membre).filter((a) => lienActif(a.href, membre.role, installes));
   const jar = await cookies();
   const vues = lireVues(jar.get(COOKIE_VUES)?.value);
   const pas =

@@ -22,17 +22,17 @@ export async function Cadre({ children }: { children: ReactNode }) {
   let installes: string[] | null = null;
   if (active) {
     try {
-      // Aucun module enregistré (démo, table absente) : tout reste visible.
-      const choisis = await modulesInstalles(active.id);
-      installes = choisis && choisis.length > 0 ? choisis : null;
+      // null (table absente) : tout reste visible ; une liste vide est une base vide.
+      installes = await modulesInstalles(active.id);
     } catch {
       installes = null;
     }
   }
   const groupes = navigation(active ? roleActif(membres, active) : "membre", installes);
+  const masques = groupes.flatMap((g) => g.liens.filter((l) => l.masque).flatMap((l) => [l.href, ...(l.aussi ?? [])]));
   return (
     <AppLayout groupes={groupes} entete={<Entete />}>
-      <Palette />
+      <Palette masques={masques} />
       <VisiteGuidee />
       {children}
     </AppLayout>

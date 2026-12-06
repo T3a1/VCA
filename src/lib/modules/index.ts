@@ -89,7 +89,8 @@ export function modulesVisibles(role: string, installes: Iterable<string> | null
 const EN_ENTETE = new Set(["recherche", "notifications"]);
 const EN_BAS = ["modules", "aide"];
 
-const lien = (m: Module): LienNav => ({
+const lien = (m: Module, masque = false): LienNav => ({
+  masque,
   href: m.routes[0],
   label: m.nom,
   icone: m.icone,
@@ -101,11 +102,19 @@ const lien = (m: Module): LienNav => ({
  * puis un dernier groupe sans titre : Modules et Aide. `installes` null = tout est actif.
  */
 export function navigation(role: string, installes: string[] | null): { titre: string | null; liens: LienNav[] }[] {
-  const visibles = modulesVisibles(role, installes).filter((m) => !EN_ENTETE.has(m.id));
+  // Les modules retirés restent dans la liste, marqués `masque` : le menu les replie en douceur.
+  const actifs = new Set(modulesVisibles(role, installes).map((m) => m.id));
+  const visibles = modulesVisibles(role, null).filter((m) => !EN_ENTETE.has(m.id));
   const groupes = (Object.keys(CATEGORIES) as Categorie[]).map((c) => ({
     titre: c === "socle" ? null : CATEGORIES[c],
-    liens: visibles.filter((m) => m.categorie === c && !EN_BAS.includes(m.id)).map(lien),
+    liens: visibles.filter((m) => m.categorie === c && !EN_BAS.includes(m.id)).map((m) => lien(m, !actifs.has(m.id))),
   }));
-  const bas = EN_BAS.flatMap((id) => visibles.filter((m) => m.id === id)).map(lien);
+  const bas = EN_BAS.flatMap((id) => visibles.filter((m) => m.id === id)).map((m) => lien(m, !actifs.has(m.id)));
   return [...groupes, { titre: null, liens: bas }].filter((g) => g.liens.length > 0);
+}
+
+/** Un lien reste affiché s'il n'appartient à aucun module, ou à un module proposé à ce rôle et installé. */
+export function lienActif(href: string, role: string, installes: string[] | null) {
+  const module = moduleDeRoute(href.split("?")[0]);
+  return !module || modulesVisibles(role, installes).includes(module);
 }
