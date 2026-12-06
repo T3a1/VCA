@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, Button, Card, Select, ZoneTexte } from "@/components/ui";
-import { AGENTS, textePost, texteMail, type ActionAgentId, type Livrable } from "@/lib/agents";
+import { AGENTS, textePost, texteMail, type ActionAgentId, type AgentId, type Livrable } from "@/lib/agents";
 import { confirmerLivrable, preparerLivrable } from "./actions";
 
 type Etat = { etat: "attente" | "pret" | "enCours" | "fini"; livrable?: Livrable; erreur?: string; message?: string; href?: string };
 
 const jour = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
 
-export function Agents({ evenements }: { evenements: { id: string; titre: string; debut: string }[] }) {
+export function Agents({ evenements, visibles }: { evenements: { id: string; titre: string; debut: string }[]; visibles: AgentId[] | null }) {
   const [evenement, setEvenement] = useState(evenements[0].id);
   const [consignes, setConsignes] = useState<Partial<Record<ActionAgentId, string>>>({});
   const [etats, setEtats] = useState<Partial<Record<ActionAgentId, Etat>>>({});
@@ -39,7 +39,7 @@ export function Agents({ evenements }: { evenements: { id: string; titre: string
         </Select>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
-        {AGENTS.map((agent) => (
+        {AGENTS.filter((a) => !visibles || visibles.includes(a.id)).map((agent) => (
           <Card key={agent.id} ombre className="flex flex-col gap-4">
             <div>
               <h2 className="text-2xl">{agent.nom}</h2>
