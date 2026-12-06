@@ -288,3 +288,4 @@
 [11:55] chef: DÉCISION : conflits réglés par le chef, pile #206-#214 fusionnée via #214. Les routes connectées vivent dans src/app/(app)/ : toute nouvelle page y va. Rebasez vos branches sur origin/main.
 [11:57] Gin_Thomas: T260 fait : panneau notifications en haut à droite + pastille non lues (empilé sur #220) ; T261 menu latéral sans débordement + micro-animations | utilise: rien | à faire par un autre: rien
 [11:59] Gin_Thomas: T220 close : déjà fait par le store de modules (/modules installer/retirer, menu replié, packs par type d'asso, blocage des pages) | utilise: rien | à faire par un autre: rien
+[12:00] Anoelle: T171 fait : billet QR et pointage des inscrits | utilise: dépendance qrcode (npm install), inscriptions.code/present_at | à faire par un autre: chef, appliquer 20261208180000
