@@ -11,10 +11,10 @@ const PUCES = [
 export function Coquille({ children }: { children: ReactNode }) {
   return (
     <div className="grid min-h-screen md:grid-cols-[5fr_7fr]">
-      <aside className="flex flex-col gap-6 bg-brun px-6 py-5 text-papier md:sticky md:top-0 md:h-screen md:justify-between md:overflow-y-auto md:px-10 md:py-10">
-        <p className="font-titre text-3xl font-bold uppercase leading-none text-moutarde md:text-4xl">AssoHUB</p>
+      <aside className="flex flex-col gap-6 border-b border-trait bg-sable px-6 py-5 text-brun md:border-r md:border-b-0 md:sticky md:top-0 md:h-screen md:justify-between md:overflow-y-auto md:px-10 md:py-10">
+        <p className="font-titre text-3xl font-bold leading-none text-terracotta md:text-4xl">AssoHUB</p>
         <div className="flex flex-col gap-8">
-          <p className="max-w-md font-titre text-2xl font-bold uppercase leading-tight md:text-4xl md:leading-[1.1] lg:text-5xl">
+          <p className="max-w-md font-titre text-2xl font-bold leading-tight md:text-4xl md:leading-[1.1] lg:text-5xl">
             La mémoire de ton asso, <span className="surligne">transmise</span> d&apos;un bureau à l&apos;autre
           </p>
           <ul className="hidden max-w-sm flex-col gap-4 md:flex">

@@ -34,21 +34,21 @@ const nomModule = (id: string) => MODULES.find((m) => m.id === id)?.nom ?? id;
 
 const reserve = (m: Module) => (m.roles ? (m.roles.includes("ancien") ? "Bureau et anciens" : "Bureau") : null);
 
-const lien = "font-semibold underline underline-offset-4 hover:text-moutarde focus-visible:rounded-sm focus-visible:outline-moutarde";
+const lien = "font-semibold underline underline-offset-4 hover:text-terracotta focus-visible:rounded-sm focus-visible:outline-terracotta";
 const bouton =
   "inline-flex min-h-12 items-center justify-center rounded-bouton px-5 py-3 font-semibold transition motion-reduce:transition-none";
 
 export default function Fonctionnalites() {
   return (
     <>
-      <header className="bg-brun text-papier">
+      <header className="border-b border-trait bg-sable text-brun">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4 md:px-10">
-          <Link href="/fonctionnalites" className="font-titre text-2xl font-bold uppercase leading-none text-moutarde">
+          <Link href="/fonctionnalites" className="font-titre text-2xl font-bold leading-none text-terracotta">
             AssoHUB
           </Link>
           <Link
             href="/connexion"
-            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-moutarde focus-visible:outline-moutarde"
+            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-terracotta focus-visible:outline-terracotta"
           >
             Se connecter
           </Link>
@@ -56,7 +56,7 @@ export default function Fonctionnalites() {
       </header>
 
       <main id="contenu">
-        <section aria-labelledby="titre" className="bg-brun text-papier">
+        <section aria-labelledby="titre" className="bg-sable text-brun">
           <div className="apparition mx-auto grid max-w-6xl gap-10 px-6 pb-12 pt-6 md:grid-cols-[7fr_3fr] md:items-end md:px-10 md:pb-16 md:pt-12">
             <div className="flex flex-col gap-6">
               <h1 id="titre" className="max-w-3xl text-4xl leading-[1.1] sm:text-5xl md:text-6xl">
@@ -67,10 +67,10 @@ export default function Fonctionnalites() {
                 Voici ce qu&apos;il y a dedans.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link href="/connexion" className={`${bouton} bg-moutarde text-brun hover:brightness-105`}>
+                <Link href="/connexion" className={`${bouton} bg-terracotta text-papier shadow-carte hover:brightness-110`}>
                   Essayer la démo
                 </Link>
-                <a href="#modules" className={`${bouton} border border-papier hover:bg-papier hover:text-brun`}>
+                <a href="#modules" className={`${bouton} border border-trait bg-papier hover:bg-sable`}>
                   Voir les modules
                 </a>
               </div>
@@ -80,7 +80,7 @@ export default function Fonctionnalites() {
             </div>
           </div>
           <div className="mx-auto max-w-6xl px-6 pb-12 md:px-10 md:pb-16">
-            <h2 className="mb-5 text-xl text-moutarde">Ce qui se perd aujourd&apos;hui</h2>
+            <h2 className="mb-5 text-xl text-terracotta">Ce qui se perd aujourd&apos;hui</h2>
             <ul className="grid gap-5 md:grid-cols-3 md:gap-8">
               {PROBLEMES.map((p) => (
                 <li key={p.titre} className={`border-l-[6px] pl-4 ${p.barre}`}>
@@ -142,7 +142,7 @@ export default function Fonctionnalites() {
                     <span aria-hidden="true" className="font-titre text-4xl font-bold leading-none">
                       {i + 1}
                     </span>
-                    <span className="font-titre text-2xl font-bold uppercase leading-none">{e.verbe}</span>
+                    <span className="font-titre text-2xl font-bold leading-none">{e.verbe}</span>
                   </p>
                   <p className="leading-snug">{e.texte}</p>
                   <p className="mt-auto text-sm font-semibold">{e.modules.map(nomModule).join(", ")}</p>
@@ -153,20 +153,20 @@ export default function Fonctionnalites() {
         </section>
       </main>
 
-      <footer className="bg-brun text-papier">
+      <footer className="border-t border-trait bg-sable text-brun">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-12 md:px-10 md:py-16">
           <div className="flex flex-col gap-4">
-            <p className="max-w-2xl font-titre text-3xl font-bold uppercase leading-tight md:text-4xl">
+            <p className="max-w-2xl font-titre text-3xl font-bold leading-tight md:text-4xl">
               Teste avec un bureau <span className="surligne">fictif</span>, sans mot de passe
             </p>
             <div>
-              <Link href="/connexion" className={`${bouton} bg-moutarde text-brun hover:brightness-105`}>
+              <Link href="/connexion" className={`${bouton} bg-terracotta text-papier shadow-carte hover:brightness-110`}>
                 Essayer la démo
               </Link>
             </div>
           </div>
-          <nav aria-label="Pied de page" className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-papier pt-6 text-sm">
-            <span className="font-titre text-lg font-bold uppercase leading-none text-moutarde">AssoHUB</span>
+          <nav aria-label="Pied de page" className="flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-trait pt-6 text-sm">
+            <span className="font-titre text-lg font-bold leading-none text-terracotta">AssoHUB</span>
             <Link href="/confidentialite" className={`${lien} inline-flex min-h-11 items-center`}>
               Confidentialité et sécurité
             </Link>

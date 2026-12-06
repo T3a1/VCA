@@ -91,10 +91,10 @@ export function Panneau() {
       ref={fenetre}
       aria-label="Notifications"
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="mb-auto ml-auto mr-3 mt-16 w-[min(26rem,calc(100%-1.5rem))] md:mr-6 rounded-carte border border-brun bg-papier p-0 text-brun shadow-carte backdrop:bg-brun/60 open:animate-[entree-carte_260ms_ease-out] motion-reduce:open:animate-none"
+      className="mb-auto ml-auto mr-3 mt-16 w-[min(26rem,calc(100%-1.5rem))] md:mr-6 rounded-carte border border-trait bg-papier p-0 text-brun shadow-carte backdrop:bg-brun/60 open:animate-[entree-carte_260ms_ease-out] motion-reduce:open:animate-none"
     >
       <div className="flex max-h-[75vh] flex-col">
-        <div className="flex items-center gap-3 border-b border-brun px-4 py-3">
+        <div className="flex items-center gap-3 border-b border-trait px-4 py-3">
           <Icone nom="cloche" />
           <h2 className="min-w-0 flex-1 text-xl">
             Notifications
