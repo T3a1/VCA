@@ -13,14 +13,23 @@ export const TUILES = [
 const MASQUEES_PAR_DEFAUT: IdTuile[] = ["taches", "reunions"];
 
 export type IdTuile = (typeof TUILES)[number]["id"];
-export type EtatTuiles = { ordre: IdTuile[]; masquees: IdTuile[] };
+export type Largeur = 1 | 2 | 3;
+export type EtatTuiles = { ordre: IdTuile[]; masquees: IdTuile[]; tailles: Partial<Record<IdTuile, Largeur>> };
+
+/** Largeur d'une tuile sur la grille de 3 colonnes : celle choisie, sinon large (2) ou étroite (1) selon la tuile. */
+export const largeur = (e: EtatTuiles, id: IdTuile): Largeur => e.tailles[id] ?? (TUILES.find((t) => t.id === id)?.large ? 2 : 1);
 
 const IDS = TUILES.map((t) => t.id) as IdTuile[];
 const connue = (v: string): v is IdTuile => (IDS as string[]).includes(v);
 
 /** Format : « avenir,chiffres|activite » (ordre | masquées). Tout ce qui est inconnu est ignoré ; les tuiles absentes sont ajoutées à la fin. */
 export function lireTuiles(brut: string | undefined): EtatTuiles {
-  const [o = "", m = ""] = (brut ?? "").slice(0, 200).split("|");
+  const [o = "", m = "", t = ""] = (brut ?? "").slice(0, 300).split("|");
+  const tailles: EtatTuiles["tailles"] = {};
+  for (const part of t.split(",")) {
+    const [id, n] = part.split(":");
+    if (connue(id) && (n === "1" || n === "2" || n === "3")) tailles[id] = Number(n) as Largeur;
+  }
   const ordre = [...new Set(o.split(",").filter(connue))];
   const masquees = new Set(m.split(",").filter(connue));
   // Tuile inconnue du réglage enregistré (nouvelle ou premier passage) : ajoutée à la fin, masquée si elle est optionnelle.
@@ -29,10 +38,11 @@ export function lireTuiles(brut: string | undefined): EtatTuiles {
     ordre.push(id);
     if (MASQUEES_PAR_DEFAUT.includes(id)) masquees.add(id);
   }
-  return { ordre, masquees: [...masquees] };
+  return { ordre, masquees: [...masquees], tailles };
 }
 
-export const ecrireTuiles = (e: EtatTuiles) => `${e.ordre.join(",")}|${e.masquees.join(",")}`;
+export const ecrireTuiles = (e: EtatTuiles) =>
+  `${e.ordre.join(",")}|${e.masquees.join(",")}|${Object.entries(e.tailles).map(([id, n]) => `${id}:${n}`).join(",")}`;
 
 export function deplacer(e: EtatTuiles, id: IdTuile, sens: -1 | 1): EtatTuiles {
   const i = e.ordre.indexOf(id);
@@ -57,5 +67,5 @@ export function reordonner(e: EtatTuiles, id: IdTuile, cible: IdTuile): EtatTuil
 
 /** Ajoute (ou réaffiche) une tuile, en fin d'accueil. */
 export function ajouter(e: EtatTuiles, id: IdTuile): EtatTuiles {
-  return { ordre: [...e.ordre.filter((x) => x !== id), id], masquees: e.masquees.filter((x) => x !== id) };
+  return { ...e, ordre: [...e.ordre.filter((x) => x !== id), id], masquees: e.masquees.filter((x) => x !== id) };
 }

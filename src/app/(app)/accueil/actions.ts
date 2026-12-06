@@ -20,9 +20,9 @@ export async function personnaliserAccueil(formData: FormData) {
   redirect("/accueil?perso=1");
 }
 
-/** Enregistre l'accueil tel qu'il vient d'être arrangé à la souris : l'ordre complet et les tuiles retirées. Tout ce qui est inconnu est ignoré. */
-export async function enregistrerAccueil(ordre: string[], masquees: string[]): Promise<void> {
-  const brut = `${ordre.slice(0, 20).join(",")}|${masquees.slice(0, 20).join(",")}`;
+/** Enregistre l'accueil tel qu'il vient d'être arrangé : ordre complet, tuiles retirées et largeurs. Tout ce qui est inconnu est ignoré. */
+export async function enregistrerAccueil(ordre: string[], masquees: string[], tailles: Record<string, number>): Promise<void> {
+  const brut = `${ordre.slice(0, 20).join(",")}|${masquees.slice(0, 20).join(",")}|${Object.entries(tailles).slice(0, 20).map(([id, n]) => `${id}:${n}`).join(",")}`;
   (await cookies()).set(COOKIE_TUILES, ecrireTuiles(lireTuiles(brut)), { path: "/", maxAge: 365 * 24 * 3600, sameSite: "lax" });
 }
 
