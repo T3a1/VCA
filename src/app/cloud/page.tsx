@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { Apercu } from "./Apercu";
 import { Depot } from "./Depot";
 import { Filtres } from "./Filtres";
+import { DocGlissable, DossierCible } from "./Glisser";
 import { Gerer } from "./Gerer";
 import { MenuActions } from "./MenuActions";
 import { Partager } from "./Partager";
@@ -163,15 +164,16 @@ export default async function CloudPage({
             <EtatVide>{bureau ? "Aucun dossier : crée ceux des postes ci-dessous." : "Aucun dossier accessible."}</EtatVide>
           )}
           {dossiers.map((d) => (
-            <Link
+            <DossierCible
               key={d.id}
+              assoId={assoId}
+              dossierId={d.id}
               href={`/cloud?asso=${assoId}&dossier=${d.id}&vue=${vue}`}
-              className={`rounded-bouton border border-trait px-3 py-2 font-semibold ${
-                d.id === actif?.id ? "bg-moutarde" : "bg-papier hover:bg-sable"
-              }`}
+              actif={d.id === actif?.id}
+              accepte={bureau}
             >
               {d.nom}
-            </Link>
+            </DossierCible>
           ))}
 
           {bureau && (
@@ -266,7 +268,7 @@ export default async function CloudPage({
                 const ouvrir = `${lienListe}&vue=${vue}&apercu=${doc.id}`;
                 const anciennes = versions?.filter((v) => v.document_id === doc.id) ?? [];
                 return (
-                  <li key={doc.id}>
+                  <DocGlissable key={doc.id} id={doc.id} actif={bureau}>
                     <Card
                       ombre={vue === "grille" || doc.id === apercuId}
                       className={`flex h-full flex-col gap-2 ${vue === "liste" ? "p-3" : ""} ${doc.id === apercuId ? "border-2 border-terracotta" : ""}`}
@@ -333,7 +335,7 @@ export default async function CloudPage({
                         </details>
                       )}
                     </Card>
-                  </li>
+                  </DocGlissable>
                 );
               })}
             </ul>

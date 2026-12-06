@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Alerte, Badge, Button, Card, Case, Onglets, Titre } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { publicationManquantes, webhookAsso } from "@/lib/discord";
-import { publierSurDiscord, supprimerEvenement } from "../actions";
+import { extensionsDeLAsso } from "@/lib/extensions/serveur";
+import { publierSurDiscord, publierSurTeams, supprimerEvenement } from "../actions";
 import { formaterPeriode } from "../dates";
 import { gereEvenement, lireEvenement } from "../donnees";
 import { ongletsEvenement } from "../onglets";
@@ -22,18 +23,26 @@ const retours: Record<string, { ton: "succes" | "erreur" | "info"; texte: string
   config: { ton: "info", texte: "Discord n'est pas entièrement configuré : la publication est incomplète." },
 };
 
+const retoursTeams: typeof retours = {
+  ok: { ton: "succes", texte: "Annonce publiée dans Teams." },
+  echec: { ton: "erreur", texte: "La publication Teams a échoué, vérifie le webhook dans Modules > Extensions." },
+  droits: { ton: "erreur", texte: "Tu n'as pas le droit de publier cet événement." },
+  config: { ton: "info", texte: "Teams n'est pas branché : ajoute-le dans Modules > Extensions." },
+};
+
 export default async function PageEvenement({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ discord?: string; erreur?: string; checklist?: string; benevoles?: string }>;
+  searchParams: Promise<{ teams?: string; discord?: string; erreur?: string; checklist?: string; benevoles?: string }>;
 }) {
   await requireMember();
   const evenement = await lireEvenement((await params).id);
   if (!evenement) notFound();
-  const { discord, erreur, checklist, benevoles } = await searchParams;
+  const { teams, discord, erreur, checklist, benevoles } = await searchParams;
   const gere = await gereEvenement(evenement);
+  const actifs = gere ? (await extensionsDeLAsso(evenement.asso_id).catch(() => [])).filter((e) => e.actif).map((e) => e.id) : [];
   const publie = evenement.discord_message_id && evenement.discord_event_id;
   const manquantes = gere && !publie ? publicationManquantes(await webhookAsso(evenement.asso_id)) : [];
 
@@ -72,7 +81,13 @@ export default async function PageEvenement({
           <Button type="submit">Publier sur Discord</Button>
         </form>
       )}
-      {gere && <PostsSociaux evenementId={evenement.id} />}
+      {teams && retoursTeams[teams] && <Alerte ton={retoursTeams[teams].ton}>{retoursTeams[teams].texte}</Alerte>}
+      {gere && actifs.includes("teams") && (
+        <form action={publierSurTeams.bind(null, evenement.id)}>
+          <Button type="submit" variant="secondaire">Publier dans Teams</Button>
+        </form>
+      )}
+      {gere && <PostsSociaux evenementId={evenement.id} services={actifs} />}
       {gere && <Campagne evenementId={evenement.id} />}
       {gere && <Lecons evenement={evenement} />}
       {erreur === "copie" && (

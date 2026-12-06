@@ -53,7 +53,16 @@ export default async function DossierPassation({ searchParams }: { searchParams:
   const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-trait bg-moutarde" : "border-trait/40 hover:bg-sable"}`;
   const entete = (
     <>
-      <Titre icone="fleche" actions={poste ? <Imprimer /> : undefined} sousTitre="Tout ce qu'un successeur doit savoir sur un poste, rassemblé sur une page à imprimer.">
+      <Titre icone="fleche" actions={
+          poste ? (
+            <span className="flex flex-wrap items-center gap-2">
+              <Link href={`/passation/presentation?poste=${encodeURIComponent(poste)}`} className="inline-flex min-h-10 items-center rounded-bouton border border-trait bg-terracotta px-4 py-2 font-semibold text-papier shadow-carte hover:brightness-110">
+                Présenter
+              </Link>
+              <Imprimer />
+            </span>
+          ) : undefined
+        } sousTitre="Tout ce qu'un successeur doit savoir sur un poste, rassemblé sur une page à imprimer.">
         Dossier de passation
       </Titre>
       <Onglets onglets={ONGLETS_PASSATION} actif="/passation/dossier" label="Passation" />

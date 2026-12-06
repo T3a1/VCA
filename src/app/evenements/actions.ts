@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireMember } from "@/lib/auth";
 import { analyserCreneau } from "@/lib/calendrier";
+import { lireSecret } from "@/lib/extensions/serveur";
 import { creerEvenementProgramme, envoyerMessage, publicationManquantes, webhookAsso } from "@/lib/discord";
 import { createClient } from "@/lib/supabase/server";
 import { formaterPeriode, isoVersParis, parisVersIso } from "./dates";
@@ -149,4 +150,49 @@ export async function publierSurDiscord(id: string) {
   if (echec) retour(publicationManquantes(webhook).length ? "config" : "echec");
   revalidatePath("/evenements");
   retour(commence && !evenement.discord_event_id ? "passe" : "ok");
+}
+
+/** Publie l'annonce dans le canal Teams branché (extension du store). Le webhook ne quitte jamais le serveur. */
+export async function publierSurTeams(id: string) {
+  const retour = (etat: string): never => redirect(`/evenements/${id}?teams=${etat}`);
+
+  const evenement = await lireEvenement(id);
+  if (!evenement) redirect("/evenements");
+  if (!(await gereEvenement(evenement))) retour("droits");
+
+  const webhook = await lireSecret(evenement.asso_id, "teams", "webhook");
+  if (!webhook) retour("config");
+
+  const lignes = [
+    `**${evenement.titre}**${evenement.assos?.nom ? ` — ${evenement.assos.nom}` : ""}`,
+    formaterPeriode(evenement.debut, evenement.fin),
+    evenement.lieu && `Lieu : ${evenement.lieu}`,
+    evenement.description,
+  ].filter(Boolean) as string[];
+  try {
+    const reponse = await fetch(webhook!, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "message",
+        attachments: [
+          {
+            contentType: "application/vnd.microsoft.card.adaptive",
+            content: {
+              type: "AdaptiveCard",
+              version: "1.4",
+              body: lignes.map((text) => ({ type: "TextBlock", text: text.slice(0, 1500), wrap: true })),
+            },
+          },
+        ],
+      }),
+      redirect: "error",
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!reponse.ok) throw new Error(`Teams ${reponse.status}`);
+  } catch (erreur) {
+    console.error(erreur);
+    retour("echec");
+  }
+  retour("ok");
 }

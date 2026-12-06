@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Compteur } from "./Compteur";
 import { Icone, type NomIcone } from "./Icone";
 
 /** Chiffre clé, cliquable si `href` est donné. */
@@ -24,13 +25,13 @@ export function Tuile({
         {libelle}
         {icone && <Icone nom={icone} />}
       </span>
-      <strong className={`font-titre text-4xl break-words ${alerte ? "text-terracotta" : ""}`}>{valeur}</strong>
+      <strong className={`font-titre text-4xl break-words ${alerte ? "text-terracotta" : ""}`}>{typeof valeur === "number" ? <Compteur valeur={valeur} /> : valeur}</strong>
       {detail && <span className="text-sm">{detail}</span>}
     </>
   );
-  const classes = "flex h-full flex-col gap-1 rounded-carte border border-trait bg-papier p-4 shadow-carte";
+  const classes = "entree flex h-full flex-col gap-1 rounded-carte border border-trait bg-papier p-4 shadow-carte";
   return href ? (
-    <Link href={href} className={`${classes} hover:bg-sable`}>
+    <Link href={href} className={`${classes} soulevee hover:bg-sable`}>
       {contenu}
     </Link>
   ) : (

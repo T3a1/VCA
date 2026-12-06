@@ -9,6 +9,8 @@ import { getContexte } from "@/lib/espaces";
 import { lienActif } from "@/lib/modules";
 import { modulesInstalles } from "@/lib/modules/installes";
 import { createClient } from "@/lib/supabase/server";
+import { COOKIE_TUILES, lireTuiles, TUILES } from "@/lib/accueil/tuiles";
+import { personnaliserAccueil } from "./actions";
 import { chargerTableau } from "./donnees";
 import { PremiersPas } from "./PremiersPas";
 
@@ -55,7 +57,8 @@ const ACTIVITES: Record<string, string> = { depot: "Dépôt", suppression: "Supp
 const jour = (date: string) =>
   new Date(date).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "short" });
 
-export default async function Accueil() {
+export default async function Accueil({ searchParams }: { searchParams: Promise<{ perso?: string }> }) {
+  const { perso } = await searchParams;
   const { active, membres } = await getContexte();
   if (membres.length === 0) redirect("/espaces/nouveau");
   const membre = await requireMember(active?.id);
@@ -121,6 +124,83 @@ export default async function Accueil() {
     { libelle: "Documents", valeur: tableau.documents, detail: "dans la mémoire", href: "/cloud", icone: "document", alerte: false },
   );
 
+  const etatTuiles = lireTuiles(jar.get(COOKIE_TUILES)?.value);
+  const titres = Object.fromEntries(TUILES.map((t) => [t.id, t.titre])) as Record<string, string>;
+  const tuiles = {
+    avenir: (
+    <Card ombre className="flex flex-col gap-3">
+      <h2 className="text-2xl">À venir</h2>
+      {aVenir.length === 0 && <p>Rien d’urgent pour le moment.</p>}
+      <ul className="flex flex-col">
+        {aVenir.map((x) => (
+          <li key={x.cle} className="flex flex-wrap items-center gap-2 border-b border-sable py-2 last:border-b-0">
+            <Badge ton={x.retard ? "terracotta" : x.genre === "Obligation" ? "moutarde" : "sable"}>
+              {x.retard ? "En retard" : jour(x.date)}
+            </Badge>
+            <Link href={x.href} className="min-w-0 flex-1 font-semibold break-words hover:underline">
+              {x.titre}
+            </Link>
+            <span className="text-sm">{x.lieu ? `${x.genre}, ${x.lieu}` : x.genre}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+    ),
+    activite: (
+    <Card className="flex flex-col gap-3">
+      <h2 className="text-2xl">Activité récente</h2>
+      {tableau.activite.length === 0 && <p>Aucune activité : commence par déposer un document.</p>}
+      <ul className="flex flex-col">
+        {tableau.activite.map((a) => (
+          <li key={a.id} className="flex flex-wrap items-center gap-2 border-b border-sable py-2 last:border-b-0">
+            <Badge ton={a.type === "suppression" ? "terracotta" : "sauge"}>{ACTIVITES[a.type] ?? a.type}</Badge>
+            <span className="min-w-0 flex-1 break-words">{a.objet}</span>
+            <span className="text-sm">{jour(a.date)}</span>
+          </li>
+        ))}
+      </ul>
+      {membre.role === "bureau" && (
+        <Link href="/journal" className="font-semibold underline">
+          Tout le journal
+        </Link>
+      )}
+    </Card>
+    ),
+    chiffres: (
+    <Card className="flex h-fit flex-col gap-3">
+      <h2 className="text-2xl">En chiffres</h2>
+      <ul className="flex flex-col">
+        {chiffres.map((c) => (
+          <li key={c.libelle} className="border-b border-sable last:border-b-0">
+            <Link href={c.href} className="flex min-h-11 items-center gap-3 py-2 hover:bg-sable">
+              <Icone nom={c.icone} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold">{c.libelle}</span>
+                <span className="block text-sm">{c.detail}</span>
+              </span>
+              <strong className={`font-titre text-3xl ${c.alerte ? "text-terracotta" : ""}`}>{c.valeur}</strong>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {tableau.tresorerie && (
+        <div className="flex flex-col gap-2 border-t border-trait pt-3">
+          <h3 className="text-xl">Budget</h3>
+          <Progression valeur={tableau.tresorerie.depense} max={tableau.tresorerie.prevu} label="Part du budget dépensée" />
+          <p className="text-sm">
+            {euros(tableau.tresorerie.depense)} dépensés sur {euros(tableau.tresorerie.prevu)}, solde{" "}
+            <strong className={tableau.tresorerie.solde < 0 ? "text-terracotta" : ""}>{euros(tableau.tresorerie.solde)}</strong>
+          </p>
+          <Link href="/tresorerie" className="font-semibold underline">
+            Voir la trésorerie
+          </Link>
+        </div>
+      )}
+    </Card>
+    ),
+  };
+  const visibles = etatTuiles.ordre.filter((id) => !etatTuiles.masquees.includes(id));
+
   return (
     <>
       <Titre icone="accueil" sousTitre="Où en est l’association aujourd’hui.">
@@ -145,76 +225,39 @@ export default async function Accueil() {
         ))}
       </ul>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="flex flex-col gap-6 lg:col-span-2">
-          <Card ombre className="flex flex-col gap-3">
-            <h2 className="text-2xl">À venir</h2>
-            {aVenir.length === 0 && <p>Rien d’urgent pour le moment.</p>}
-            <ul className="flex flex-col">
-              {aVenir.map((x) => (
-                <li key={x.cle} className="flex flex-wrap items-center gap-2 border-b border-sable py-2 last:border-b-0">
-                  <Badge ton={x.retard ? "terracotta" : x.genre === "Obligation" ? "moutarde" : "sable"}>
-                    {x.retard ? "En retard" : jour(x.date)}
-                  </Badge>
-                  <Link href={x.href} className="min-w-0 flex-1 font-semibold break-words hover:underline">
-                    {x.titre}
-                  </Link>
-                  <span className="text-sm">{x.lieu ? `${x.genre}, ${x.lieu}` : x.genre}</span>
-                </li>
-              ))}
+      <div className="mb-4 flex justify-end">
+        <Link href={perso ? "/accueil" : "/accueil?perso=1"} className="text-sm font-semibold underline">
+          {perso ? "Terminer" : "Personnaliser l’accueil"}
+        </Link>
+      </div>
+      {perso && (
+        <Card className="mb-6 flex max-w-xl flex-col gap-3">
+          <h2 className="text-2xl">Mon accueil</h2>
+          <form action={personnaliserAccueil} className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-2">
+              {etatTuiles.ordre.map((id, i) => {
+                const masquee = etatTuiles.masquees.includes(id);
+                return (
+                  <li key={id} className="flex items-center gap-2 rounded-bouton border border-trait px-3 py-2">
+                    <span className={`flex-1 font-semibold ${masquee ? "line-through opacity-60" : ""}`}>{titres[id]}</span>
+                    <button name="geste" value={`haut:${id}`} disabled={i === 0} aria-label={`Monter ${titres[id]}`} className="rounded-bouton border border-trait px-2 py-1 disabled:opacity-40">↑</button>
+                    <button name="geste" value={`bas:${id}`} disabled={i === etatTuiles.ordre.length - 1} aria-label={`Descendre ${titres[id]}`} className="rounded-bouton border border-trait px-2 py-1 disabled:opacity-40">↓</button>
+                    <button name="geste" value={`masquer:${id}`} className="rounded-bouton border border-trait px-2 py-1 text-sm font-semibold">{masquee ? "Afficher" : "Masquer"}</button>
+                  </li>
+                );
+              })}
             </ul>
-          </Card>
-
-          <Card className="flex flex-col gap-3">
-            <h2 className="text-2xl">Activité récente</h2>
-            {tableau.activite.length === 0 && <p>Aucune activité : commence par déposer un document.</p>}
-            <ul className="flex flex-col">
-              {tableau.activite.map((a) => (
-                <li key={a.id} className="flex flex-wrap items-center gap-2 border-b border-sable py-2 last:border-b-0">
-                  <Badge ton={a.type === "suppression" ? "terracotta" : "sauge"}>{ACTIVITES[a.type] ?? a.type}</Badge>
-                  <span className="min-w-0 flex-1 break-words">{a.objet}</span>
-                  <span className="text-sm">{jour(a.date)}</span>
-                </li>
-              ))}
-            </ul>
-            {membre.role === "bureau" && (
-              <Link href="/journal" className="font-semibold underline">
-                Tout le journal
-              </Link>
-            )}
-          </Card>
-        </div>
-
-        <Card className="flex h-fit flex-col gap-3">
-          <h2 className="text-2xl">En chiffres</h2>
-          <ul className="flex flex-col">
-            {chiffres.map((c) => (
-              <li key={c.libelle} className="border-b border-sable last:border-b-0">
-                <Link href={c.href} className="flex min-h-11 items-center gap-3 py-2 hover:bg-sable">
-                  <Icone nom={c.icone} />
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{c.libelle}</span>
-                    <span className="block text-sm">{c.detail}</span>
-                  </span>
-                  <strong className={`font-titre text-3xl ${c.alerte ? "text-terracotta" : ""}`}>{c.valeur}</strong>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          {tableau.tresorerie && (
-            <div className="flex flex-col gap-2 border-t border-trait pt-3">
-              <h3 className="text-xl">Budget</h3>
-              <Progression valeur={tableau.tresorerie.depense} max={tableau.tresorerie.prevu} label="Part du budget dépensée" />
-              <p className="text-sm">
-                {euros(tableau.tresorerie.depense)} dépensés sur {euros(tableau.tresorerie.prevu)}, solde{" "}
-                <strong className={tableau.tresorerie.solde < 0 ? "text-terracotta" : ""}>{euros(tableau.tresorerie.solde)}</strong>
-              </p>
-              <Link href="/tresorerie" className="font-semibold underline">
-                Voir la trésorerie
-              </Link>
-            </div>
-          )}
+            <button name="geste" value="reinitialiser" className="self-start text-sm font-semibold underline">Réinitialiser</button>
+          </form>
         </Card>
+      )}
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        {visibles.map((id) => (
+          <div key={id} className={`min-w-0 ${id === "chiffres" ? "lg:col-span-1" : "lg:col-span-2"}`}>
+            {tuiles[id]}
+          </div>
+        ))}
       </div>
     </>
   );

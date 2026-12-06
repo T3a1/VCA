@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Icone, type NomIcone } from "./Icone";
 import { Mascotte } from "./Mascotte";
 
@@ -28,6 +28,32 @@ export function AppLayout({
   const [ouvert, setOuvert] = useState(false);
   const chemin = usePathname() ?? "";
   const menu: GroupeNav[] = groupes ?? [{ titre: null, liens: liens ?? [] }];
+  const [replies, setReplies] = useState<string[]>([]);
+  // Rubriques repliées : mémorisées dans le navigateur ; celle de la page ouverte reste toujours dépliée.
+  useEffect(() => {
+    try {
+      setReplies(JSON.parse(localStorage.getItem("nav-replies") ?? "[]"));
+    } catch {
+      /* stockage indisponible : tout reste déplié */
+    }
+  }, []);
+  function basculer(titre: string) {
+    setReplies((r) => {
+      const suite = r.includes(titre) ? r.filter((t) => t !== titre) : [...r, titre];
+      try {
+        localStorage.setItem("nav-replies", JSON.stringify(suite));
+      } catch {
+        /* ignoré */
+      }
+      return suite;
+    });
+  }
+  // Barre basse du mobile : les accès les plus fréquents, parmi ceux que le rôle voit.
+  const tous = menu.flatMap((g) => g.liens.filter((l) => !l.masque));
+  const barre = ["/accueil", "/assistant", "/evenements", "/reunions", "/taches"]
+    .map((h) => tous.find((l) => l.href === h))
+    .filter((l): l is LienNav => !!l)
+    .slice(0, 4);
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <a
@@ -60,6 +86,7 @@ export function AppLayout({
           {menu.map((g, i) => {
             // Un groupe dont tous les liens sont retirés se replie avec eux.
             const replie = g.liens.every((l) => l.masque);
+            const plie = !!g.titre && replies.includes(g.titre) && !g.liens.some((l) => estActif(chemin, l));
             return (
             <div
               key={g.titre ?? `groupe-${i}`}
@@ -69,8 +96,21 @@ export function AppLayout({
               }`}
             >
             <div className={`flex min-h-0 flex-col overflow-hidden ${i > 0 ? "mt-2 border-t border-sable pt-2" : ""}`}>
-              {g.titre && <p className="px-3 pt-1 text-xs font-semibold uppercase tracking-wide text-brun/60">{g.titre}</p>}
-              {g.liens.map((l) => {
+              {g.titre && (
+                <button
+                  type="button"
+                  aria-expanded={!plie}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    basculer(g.titre!);
+                  }}
+                  className="flex items-center justify-between px-3 pt-1 text-xs font-semibold uppercase tracking-wide text-brun/60"
+                >
+                  {g.titre}
+                  <span aria-hidden>{plie ? "+" : "−"}</span>
+                </button>
+              )}
+              {!plie && g.liens.map((l) => {
                 const actif = estActif(chemin, l);
                 return (
                   <div
@@ -100,10 +140,38 @@ export function AppLayout({
         </nav>
         <Mascotte className="mt-auto hidden w-32 self-end pt-4 md:block" />
       </aside>
-      <main id="contenu" tabIndex={-1} className="apparition min-w-0 flex-1 p-4 focus:outline-none md:p-8">
+      <main id="contenu" tabIndex={-1} className="apparition min-w-0 flex-1 p-4 pb-24 focus:outline-none md:p-8 md:pb-8">
         {entete}
         {children}
       </main>
+      <nav
+        aria-label="Accès rapides"
+        className="fixed inset-x-0 bottom-0 z-40 flex border-t border-sable bg-brun text-papier md:hidden print:hidden"
+      >
+        {barre.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            aria-current={estActif(chemin, l) ? "page" : undefined}
+            className={`flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold ${estActif(chemin, l) ? "bg-terracotta" : ""}`}
+          >
+            {l.icone && <Icone nom={l.icone} className="size-5" />}
+            {l.label}
+          </Link>
+        ))}
+        <button
+          type="button"
+          aria-expanded={ouvert}
+          aria-controls="nav-principale"
+          onClick={() => {
+            setOuvert((o) => !o);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+          className="flex min-h-14 flex-1 flex-col items-center justify-center text-xs font-semibold"
+        >
+          Menu
+        </button>
+      </nav>
     </div>
   );
 }

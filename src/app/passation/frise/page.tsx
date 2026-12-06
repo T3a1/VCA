@@ -7,9 +7,11 @@ import {
   construireFrise,
   elementsAg,
   elementsDecisions,
+  elementsDocuments,
   elementsEvenements,
   elementsJournal,
   elementsMandats,
+  TYPES_FRISE,
   type ElementFrise,
   type TypeFrise,
 } from "@/lib/frise";
@@ -22,13 +24,14 @@ const STYLES: Record<TypeFrise, { label: string; icone: NomIcone; pastille: stri
   ag: { label: "Assemblée générale", icone: "tampon", pastille: "bg-terracotta text-papier" },
   evenement: { label: "Événement", icone: "calendrier", pastille: "bg-sauge text-papier" },
   decision: { label: "Décision", icone: "livre", pastille: "bg-sable text-brun" },
+  document: { label: "Document", icone: "document", pastille: "bg-papier text-brun" },
   journal: { label: "Journal", icone: "bouclier", pastille: "bg-papier text-brun" },
 };
 
 const jourFr = (jour: string) => new Date(`${jour}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" });
 
-export default async function Frise({ searchParams }: { searchParams: Promise<{ annee?: string }> }) {
-  const { annee: demandee } = await searchParams;
+export default async function Frise({ searchParams }: { searchParams: Promise<{ annee?: string; type?: string }> }) {
+  const { annee: demandee, type: demande } = await searchParams;
   const asso = await getAssoActive();
   const m = await requireMember(asso?.id);
   const supabase = await createClient();
@@ -37,12 +40,13 @@ export default async function Frise({ searchParams }: { searchParams: Promise<{ 
   const elements: ElementFrise[] = [];
   if (m.assoId) {
     const id = m.assoId;
-    const [mandats, ags, evenements, decisions, journal] = await Promise.all([
+    const [mandats, ags, evenements, decisions, documents, journal] = await Promise.all([
       supabase.from("mandats").select("id, poste, personne, debut, fin").eq("asso_id", id).limit(300),
       supabase.from("assemblees").select("id, tenue_le, lieu, decisions").eq("asso_id", id).limit(100),
       supabase.from("evenements").select("id, titre, debut, lieu").eq("asso_id", id).order("debut", { ascending: false }).limit(300),
       supabase.from("wiki_fiches").select("id, titre, contenu, created_at").eq("asso_id", id).eq("categorie", "decision").limit(200),
-      supabase.from("journal").select("id, action, objet, created_at").eq("asso_id", id).order("created_at", { ascending: false }).limit(100),
+      supabase.from("documents").select("id, titre, date_doc, created_at").eq("asso_id", id).order("created_at", { ascending: false }).limit(200),
+    supabase.from("journal").select("id, action, objet, created_at").eq("asso_id", id).order("created_at", { ascending: false }).limit(100),
     ]);
     const ok = <T,>(r: { data: T[] | null; error: { code?: string; message?: string } | null }): T[] => {
       if (schemaAbsent(r.error)) return [];
@@ -54,18 +58,26 @@ export default async function Frise({ searchParams }: { searchParams: Promise<{ 
       ...elementsAg(ok(ags)),
       ...elementsEvenements(ok(evenements)),
       ...elementsDecisions(ok(decisions)),
+      ...elementsDocuments(ok(documents)),
       ...elementsJournal(ok(journal)),
     );
   }
 
   const annees = anneesDisponibles(elements);
   const annee = demandee && annees.includes(demandee) ? demandee : null;
-  const groupes = construireFrise(elements, annee);
+  const type = TYPES_FRISE.find((t) => t === demande) ?? null;
+  const groupes = construireFrise(elements, annee, type ? [type] : null);
+  const lien = (a: string | null, t: string | null) => {
+    const q = new URLSearchParams();
+    if (a) q.set("annee", a);
+    if (t) q.set("type", t);
+    return `/passation/frise${q.size ? `?${q}` : ""}`;
+  };
   const pill = (actif: boolean) => `shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${actif ? "border-trait bg-moutarde" : "border-trait/40 hover:bg-sable"}`;
 
   return (
     <>
-      <Titre icone="horloge" sousTitre="Mandats, assemblées, événements, décisions et journal d'activité, année scolaire par année scolaire.">
+      <Titre icone="horloge" sousTitre="Mandats, assemblées, événements, décisions, documents et journal d'activité, année scolaire par année scolaire.">
         Frise de la mémoire
       </Titre>
       <Onglets onglets={ONGLETS_PASSATION} actif="/passation/frise" label="Passation" />
@@ -83,25 +95,34 @@ export default async function Frise({ searchParams }: { searchParams: Promise<{ 
       ) : (
         <div className="flex max-w-3xl flex-col gap-6">
           <nav aria-label="Filtrer par année scolaire" className="flex gap-2 overflow-x-auto pb-1">
-            <Link href="/passation/frise" aria-current={annee ? undefined : "true"} className={pill(!annee)}>
+            <Link href={lien(null, type)} aria-current={annee ? undefined : "true"} className={pill(!annee)}>
               Toutes les années
             </Link>
             {annees.map((a) => (
-              <Link key={a} href={`/passation/frise?annee=${a}`} aria-current={a === annee ? "true" : undefined} className={pill(a === annee)}>
+              <Link key={a} href={lien(a, type)} aria-current={a === annee ? "true" : undefined} className={pill(a === annee)}>
                 {a}
               </Link>
             ))}
           </nav>
 
-          <ul aria-label="Légende" className="flex flex-wrap gap-2">
+          <nav aria-label="Filtrer par type" className="flex flex-wrap gap-2">
+            <Link href={lien(annee, null)} aria-current={type ? undefined : "true"} className={`rounded-full border px-2.5 py-0.5 text-sm font-semibold ${type ? "border-trait/40 hover:bg-sable" : "border-trait bg-moutarde"}`}>
+              Tout
+            </Link>
             {(Object.keys(STYLES) as TypeFrise[]).map((t) => (
-              <li key={t} className={`flex items-center gap-1.5 rounded-full border border-trait px-2.5 py-0.5 text-sm font-semibold ${STYLES[t].pastille}`}>
+              <Link
+                key={t}
+                href={lien(annee, t)}
+                aria-current={t === type ? "true" : undefined}
+                className={`flex items-center gap-1.5 rounded-full border border-trait px-2.5 py-0.5 text-sm font-semibold ${STYLES[t].pastille} ${type && t !== type ? "opacity-50" : ""}`}
+              >
                 <Icone nom={STYLES[t].icone} className="size-4" />
                 {STYLES[t].label}
-              </li>
+              </Link>
             ))}
-          </ul>
+          </nav>
 
+          {groupes.length === 0 && <EtatVide>Rien dans cette sélection.</EtatVide>}
           {groupes.map((g) => (
             <section key={g.annee} aria-labelledby={`annee-${g.annee}`}>
               <h2 id={`annee-${g.annee}`} className="mb-3 text-2xl">
