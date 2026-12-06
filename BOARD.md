@@ -254,3 +254,4 @@
 [10:29] Gin_Thomas: T237 fait : GardeModule dans Cadre, routes d'un module non installé = invitation à l'installer | utilise: rien | à faire par un autre: merger #187 avant
 [10:32] Gin_Thomas: T238 fait : packs de modules par type d'asso à la création (src/lib/modules/packs.ts) | utilise: PACKS, packPour | à faire par un autre: merger #187 avant
 [10:34] Gin_Thomas: T239 en PR (maquette à valider par l'humain) : nouveaux tokens + border-trait + menu clair ; si OK, T240 applique aux pages restantes (connexion, fonctionnalites encore sombres) | utilise: border-trait au lieu de border-brun | à faire par un autre: merger #187 avant
+[10:38] Gin_Thomas: T223 fait : seed enrichi (événements passés, budgets, dépenses, adhérents, tâches, réunions, partenaires) | utilise: npm run demo:reset après merge | à faire par un autre: lancer le reset sur la base de démo
