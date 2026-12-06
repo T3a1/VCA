@@ -18,14 +18,17 @@ type Res = { data: Record<string, unknown>[] | null; error: { code?: string } | 
 /** Lecture seule ; une table absente ou illisible compte comme vide. */
 async function lire(supabase: Client, assoId: string): Promise<Prep> {
   const ilYaUnAn = new Date(Date.now() - 365 * 864e5).toISOString();
-  const [dossiers, wiki, docs, obligations, taches] = await Promise.all([
+  const [dossiers, wiki, docs, obligations, taches, acces, bureau] = await Promise.all([
     supabase.from("dossiers").select("poste").eq("asso_id", assoId).not("poste", "is", null),
     supabase.from("wiki_fiches").select("titre").eq("asso_id", assoId),
     supabase.from("documents").select("id", { count: "exact", head: true }).eq("asso_id", assoId).gte("created_at", ilYaUnAn),
     supabase.from("obligations_asso").select("echeance, fait").eq("asso_id", assoId),
     supabase.from("taches").select("responsable_id, statut").eq("asso_id", assoId),
+    supabase.from("acces").select("detenteur_id, transfere_a").eq("asso_id", assoId),
+    supabase.from("membres").select("user_id").eq("asso_id", assoId).eq("role", "bureau"),
   ]);
   const ok = (r: Res) => (r.error && schemaAbsent(r.error) ? [] : r.data ?? []);
+  const auBureau = new Set(ok(bureau).map((m) => String(m.user_id)));
   return calculerPreparation({
     postes: Object.entries(POSTES).map(([cle, v]) => ({ cle, label: v.label })),
     postesAvecDossier: ok(dossiers).map((d) => String(d.poste)),
@@ -33,6 +36,10 @@ async function lire(supabase: Client, assoId: string): Promise<Prep> {
     documentsRecents: docs.count ?? 0,
     obligations: ok(obligations).map((o) => ({ echeance: String(o.echeance), fait: !!o.fait })),
     taches: ok(taches).map((t) => ({ responsable: !!t.responsable_id, fait: t.statut === "fait" })),
+    acces: {
+      total: ok(acces).length,
+      sansRepreneur: ok(acces).filter((a) => !auBureau.has(String(a.transfere_a ?? a.detenteur_id))).length,
+    },
     aujourdhui: new Date().toISOString().slice(0, 10),
   });
 }
