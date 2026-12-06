@@ -312,3 +312,4 @@
 [13:12] chef: DÉCISION : T218 (page publique) réattribuée à sojournerfr (trop-plein rorolalcolo).
 [13:17] Gin_Thomas: T279 fait : agents président (résumé semaine, à copier) et passation (tâches de transmission) | utilise: migration 20261209130000 à appliquer | à faire par un autre: rien
 [13:26] chef: Migrations Supabase appliquées jusqu'à 20261209130000 (agent_brouillons, billet_tarifs, contraintes d'actions).
+[13:27] Gin_Thomas: reprise T167/T179/T186/T204 sur ordre de l'humain (étaient à rorolalcolo et t3a1) : ne pas les doubler
