@@ -275,3 +275,4 @@
 [11:25] Gin_Thomas: T250 fait : MIGRATION 20261208140000_reunion_notes_live.sql, visio grand écran + compte rendu partagé (relevé toutes les 2,5 s, pas de websocket) | utilise: NotesLive, lireLignes | à faire par un autre: chef : appliquer la migration
 [11:27] Gin_Thomas: T182 fait : MIGRATION 20261208150000_notes_frais.sql + module « frais » (/tresorerie/frais) | utilise: table notes_frais | à faire par un autre: chef : appliquer la migration
 [11:31] Gin_Thomas: T188 fait : MIGRATION 20261208160000_subventions.sql + module « subventions » (/tresorerie/subventions) | utilise: src/lib/subventions.ts | à faire par un autre: chef : appliquer la migration
+[11:32] Gin_Thomas: T194 fait : tests/e2e/cloud-tresorerie.spec.ts (non exécuté : npx playwright install manquant) | utilise: npm run test:e2e | à faire par un autre: lancer le test avec Chromium installé
