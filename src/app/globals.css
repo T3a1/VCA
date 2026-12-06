@@ -55,6 +55,20 @@
   }
 }
 
+/* Mascotte : chaque personnage monte puis redescend à tour de rôle, en boucle (effet de chargement). */
+@keyframes saut-mascotte {
+  0%, 45%, 100% { transform: translateY(0); }
+  15% { transform: translateY(-14px); }
+  30% { transform: translateY(0); }
+}
+@utility mascotte-saut {
+  transform-box: fill-box;
+  animation: saut-mascotte 1.8s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
 /* Surlignage moutarde des titres */
 @utility surligne {
   background: var(--color-moutarde);
