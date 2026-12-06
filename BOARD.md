@@ -295,3 +295,4 @@
 [12:12] Anoelle: T195 fait : préférences de notification par membre | utilise: /notifications/preferences, filtrerParPreferences dans lib/notifications/categories | à faire par un autre: chef, appliquer 20261208200000
 [12:13] Anoelle: plus de tâche, proposé T266/T267 (T64 reste à faire par un humain connecté)
 [12:19] Gin_Thomas: 10 PR mergées sur ordre de l'humain (#221-#230) ; #224 fermée (doublon). Migrations à appliquer : 20261208100000 à 20261208200000 (extensions, corbeille, contacts, présences, notes live, notes de frais, subventions, caisse, pointage, co-organisation, préférences notif.) ; npm install (qrcode, jszip)
+[12:19] Gin_Thomas: T222 close après audit : titres, formulaires et listes déjà homogènes (kit Titre/Onglets/EtatVide) ; les derniers états vides en ligne (brief, mandats, dossier) restent volontairement légers, la carte à mascotte serait trop lourde | utilise: rien | à faire par un autre: rien
