@@ -6,7 +6,7 @@ import { embedDocuments } from "../../src/lib/ai/embeddings.ts";
 import { parseDocument } from "../../src/lib/cloud/parsers.ts";
 import { MODELES } from "./modeles.mts";
 import { MODULES } from "../../src/lib/modules/index.ts";
-import { echeance, obligationsPour, type TypeAsso } from "../../src/app/calendrier/obligations/referentiel.ts";
+import { echeance, obligationsPour, type TypeAsso } from "../../src/app/(app)/calendrier/obligations/referentiel.ts";
 
 const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SERVICE_ROLE_KEY: key, SEED_PASSWORD, GEMINI_API_KEY } = process.env;
 if (!url || !key || !SEED_PASSWORD) {

@@ -3,7 +3,7 @@ import { versCsv, type Cellule } from "@/lib/csv";
 import { getAssoActive, getContexte } from "@/lib/espaces";
 import { schemaAbsent } from "@/lib/supabase/absent";
 import { createClient } from "@/lib/supabase/server";
-import { GET as bilanTresorerie } from "@/app/tresorerie/export/route";
+import { GET as bilanTresorerie } from "@/app/(app)/tresorerie/export/route";
 
 export const dynamic = "force-dynamic";
 

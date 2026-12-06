@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { proces, quorum, type Assemblee } from "../app/ag/textes.ts";
+import { proces, quorum, type Assemblee } from "../app/(app)/ag/textes.ts";
 
 const a: Assemblee = { id: "1", tenue_le: "2027-06-01", lieu: "B12", ordre_du_jour: "Bilan", inscrits: 41, quorum_pct: 25, presents: 10, decisions: null, faits: [] };
 

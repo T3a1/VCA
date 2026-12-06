@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge, Card, Mascotte, Titre } from "@/components/ui";
-import { formaterPeriode } from "@/app/evenements/dates";
+import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { urlAbonnement } from "@/lib/ics";
 import { schemaAbsent } from "@/lib/supabase/absent";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -69,11 +69,11 @@ export default async function VitrineAsso({ params }: Props) {
         ))}
       </ul>
       <div className="flex flex-wrap gap-3">
-        <Link href="/connexion" className="rounded-bouton border border-brun bg-terracotta px-4 py-2 font-semibold text-papier">
+        <Link href="/connexion" className="rounded-bouton border border-trait bg-terracotta px-4 py-2 font-semibold text-papier">
           Rejoindre
         </Link>
         {v.espace && (
-          <a href={urlAbonnement(v.espace)} className="rounded-bouton border border-brun bg-papier px-4 py-2 font-semibold">
+          <a href={urlAbonnement(v.espace)} className="rounded-bouton border border-trait bg-papier px-4 py-2 font-semibold">
             S&apos;abonner à l&apos;agenda (ICS)
           </a>
         )}

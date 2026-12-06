@@ -2,20 +2,22 @@
 
 /* Tokens de la direction artistique, voir docs/DA.md */
 @theme {
-  --color-fond: #f4eadd;
-  --color-papier: #fcf4ed;
-  --color-brun: #3b2a20;
-  --color-terracotta: #a84826;
-  --color-moutarde: #edb052;
-  --color-sauge: #646b41;
-  --color-sable: #e2c0a0;
+  --color-fond: #faf6f0;
+  --color-papier: #ffffff;
+  --color-brun: #2e2520;
+  --color-terracotta: #b04a26;
+  --color-moutarde: #f3c673;
+  --color-sauge: #5b6b3f;
+  --color-sable: #f2e8dc;
+  /* Trait des cartes, champs et boutons : doux mais au-dessus de 3:1 sur fond blanc */
+  --color-trait: #94826f;
 
   --font-titre: var(--font-oswald), sans-serif;
   --font-texte: "Open Sauce One", sans-serif;
 
-  --radius-carte: 1rem;
-  --radius-bouton: 0.75rem;
-  --shadow-carte: 3px 3px 0 var(--color-brun);
+  --radius-carte: 1.25rem;
+  --radius-bouton: 0.875rem;
+  --shadow-carte: 0 1px 2px rgb(46 37 32 / 0.06), 0 10px 28px -14px rgb(46 37 32 / 0.28);
 }
 
 @layer base {
@@ -36,8 +38,8 @@
   h2,
   h3 {
     font-family: var(--font-titre);
-    font-weight: 700;
-    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 }
 
@@ -65,6 +67,55 @@
   transform-box: fill-box;
   transform-origin: 50% 100%;
   animation: saut-mascotte 1.8s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+
+/* Entrée des cartes : fondu, montée et léger zoom, en cascade entre frères (les 8 premiers). */
+@keyframes entree-carte {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+@utility entree {
+  animation: entree-carte 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  &:nth-child(2) { animation-delay: 45ms; }
+  &:nth-child(3) { animation-delay: 90ms; }
+  &:nth-child(4) { animation-delay: 135ms; }
+  &:nth-child(5) { animation-delay: 180ms; }
+  &:nth-child(6) { animation-delay: 225ms; }
+  &:nth-child(7) { animation-delay: 270ms; }
+  &:nth-child(n + 8) { animation-delay: 315ms; }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Carte cliquable : se soulève au survol, s'enfonce au clic. */
+@utility soulevee {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-carte);
+  }
+  &:active {
+    transform: translateY(0) scale(0.99);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover, &:active {
+      transform: none;
+    }
+  }
+}
+
+/* Pastille qui bondit à l'apparition (badges, confirmations). */
+@keyframes rebond {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@utility rebond {
+  animation: rebond 320ms ease-out both;
   @media (prefers-reduced-motion: reduce) {
     animation: none;
   }

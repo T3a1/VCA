@@ -1,4 +1,4 @@
-import { echeance, obligationsPour, type TypeAsso } from "@/app/calendrier/obligations/referentiel";
+import { echeance, obligationsPour, type TypeAsso } from "@/app/(app)/calendrier/obligations/referentiel";
 
 export const MOIS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
 

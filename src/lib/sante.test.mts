@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { score } from "../app/sante/score.ts";
+import { score } from "../app/(app)/sante/score.ts";
 
 const vide = { passations: 0, etapes: 0, etapesFaites: 0, fiches: 0, accesTotal: 0, accesTransferes: 0, retards: 0, documents: 0, wiki: 0 };
 

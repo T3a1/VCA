@@ -15,7 +15,7 @@ const PROBLEMES = [
 
 /** Ton de chaque catégorie : une barre colorée, et une phrase qui dit à quoi elle sert. */
 const RUBRIQUES: Record<Categorie, { barre: string; resume: string }> = {
-  socle: { barre: "border-brun", resume: "Toujours actif, pour tout le monde." },
+  socle: { barre: "border-trait", resume: "Toujours actif, pour tout le monde." },
   memoire: { barre: "border-terracotta", resume: "Ce qui reste quand le bureau change." },
   organisation: { barre: "border-moutarde", resume: "Faire tourner l'année de l'asso." },
   gestion: { barre: "border-sauge", resume: "Les chiffres et les papiers, en règle." },
@@ -27,7 +27,7 @@ const ETAPES = [
   { barre: "border-terracotta", verbe: "Découvrir", texte: "Importe tes documents. Les données sensibles sont masquées, puis chaque fichier est classé par poste.", modules: ["cloud", "wiki"] },
   { barre: "border-moutarde", verbe: "Comprendre", texte: "Pose une question en français : la réponse arrive avec le document d'où elle vient.", modules: ["assistant", "recherche"] },
   { barre: "border-sauge", verbe: "Agir", texte: "Prépare l'événement, suis le budget, répartis les tâches. Les conflits de salle sont signalés avant l'envoi.", modules: ["evenements", "tresorerie", "taches"] },
-  { barre: "border-brun", verbe: "Transmettre", texte: "Chaque poste a sa fiche, ses accès et ses contacts. Le nouveau bureau reprend poste par poste.", modules: ["passation", "journal"] },
+  { barre: "border-trait", verbe: "Transmettre", texte: "Chaque poste a sa fiche, ses accès et ses contacts. Le nouveau bureau reprend poste par poste.", modules: ["passation", "journal"] },
 ] as const;
 
 const nomModule = (id: string) => MODULES.find((m) => m.id === id)?.nom ?? id;
@@ -112,7 +112,7 @@ export default function Fonctionnalites() {
                 <ul className="grid gap-x-8 sm:grid-cols-2">
                   {MODULES.filter((m) => m.categorie === c).map((m) => (
                     <li key={m.id} className="flex gap-3 border-t border-sable py-4">
-                      <span aria-hidden="true" className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-bouton bg-papier ring-1 ring-brun">
+                      <span aria-hidden="true" className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-bouton bg-papier ring-1 ring-trait">
                         <Icone nom={m.icone} className="size-5" />
                       </span>
                       <div className="min-w-0">
@@ -130,7 +130,7 @@ export default function Fonctionnalites() {
           </div>
         </section>
 
-        <section aria-labelledby="parcours-titre" className="border-y border-brun bg-papier">
+        <section aria-labelledby="parcours-titre" className="border-y border-trait bg-papier">
           <div className="mx-auto max-w-6xl px-6 py-12 md:px-10 md:py-16">
             <h2 id="parcours-titre" className="text-3xl md:text-4xl">
               De la découverte à la <span className="surligne">passation</span>

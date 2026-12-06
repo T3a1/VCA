@@ -1,5 +1,5 @@
 import { Alerte, Badge, Button, Card, EtatVide, Input, Titre } from "@/components/ui";
-import { formaterPeriode } from "../../../evenements/dates";
+import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { lireInscriptionPublique } from "../../public";
 import { sInscrire } from "./actions";
 

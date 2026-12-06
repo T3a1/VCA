@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { Alerte, Button, Card, Case, EtatVide, Input, Onglets, Titre } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { gereEvenement, lireEvenement } from "../../../evenements/donnees";
-import { ongletsEvenement } from "../../../evenements/onglets";
+import { gereEvenement, lireEvenement } from "@/app/(app)/evenements/donnees";
+import { ongletsEvenement } from "@/app/(app)/evenements/onglets";
 import { regler, retirer } from "./actions";
 
 export default async function PageGestion({
@@ -64,7 +64,7 @@ export default async function PageGestion({
                 </h2>
                 <a className="font-semibold text-terracotta underline" href={`/inscription/gestion/${evenement.id}/export`}>Exporter en CSV</a>
               </div>
-              <ul className="flex flex-col divide-y divide-brun/30">
+              <ul className="flex flex-col divide-y divide-trait/30">
                 {liste.data!.map((i) => (
                   <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                     <span className="min-w-0 break-all"><strong>{i.nom}</strong> · {i.email}</span>

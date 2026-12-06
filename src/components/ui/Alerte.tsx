@@ -14,7 +14,7 @@ export function Alerte({ ton = "info", children, className = "" }: { ton?: Ton; 
   return (
     <div
       role={ton === "erreur" ? "alert" : "status"}
-      className={`flex items-start gap-3 rounded-bouton border border-brun px-3 py-2 font-semibold ${classe} ${className}`}
+      className={`flex items-start gap-3 rounded-bouton border border-trait px-3 py-2 font-semibold ${classe} ${className}`}
     >
       <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full border border-current text-sm">
         {icone}
