@@ -3,9 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { parisVersIso } from "@/app/(app)/evenements/dates";
 import { askClaude, askMemory, MESSAGE_QUOTA, QuotaError, type EchangePrecedent, type MemoryAnswer } from "@/lib/ai";
-import { correspond } from "@/lib/assistant/mentions";
+import { candidats, doublonDe } from "@/lib/taches-liens";
 import { consigne, parserProposition, TYPES, validerProposition, type Proposition, type TypeAction } from "@/lib/assistant/propositions";
 import { createClient } from "@/lib/supabase/server";
+import { noter } from "./agents/journal";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 
@@ -58,10 +59,24 @@ export async function proposerAction(type: string, texte: string): Promise<{ pro
     });
     let proposition = parserProposition(t, brut);
     if (!proposition) return { error: "Je n'ai pas bien compris : reformule avec plus de détails (date, lieu…)." };
-    if (proposition.type === "tache" && proposition.responsableNom && membre.assoId) {
-      const { data } = await (await createClient()).from("membres").select("user_id, profiles(nom)").eq("asso_id", membre.assoId);
-      const cible = (data ?? []).find((m) => correspond([m.profiles].flat()[0]?.nom ?? "", proposition!.type === "tache" ? proposition!.responsableNom ?? "" : ""));
-      proposition = { ...proposition, responsableId: cible?.user_id ?? null, responsableNom: cible ? [cible.profiles].flat()[0]?.nom ?? null : proposition.responsableNom };
+    if (proposition.type === "tache" && membre.assoId) {
+      const supabase = await createClient();
+      const [{ data: membres }, { data: existantes }] = await Promise.all([
+        supabase.from("membres").select("user_id, profiles(nom)").eq("asso_id", membre.assoId),
+        supabase.from("taches").select("titre").eq("asso_id", membre.assoId).neq("statut", "fait"),
+      ]);
+      const liste = (membres ?? []).flatMap((m) => {
+        const nom = ([m.profiles].flat()[0] as { nom?: string } | null)?.nom?.trim();
+        return nom ? [{ id: m.user_id as string, nom }] : [];
+      });
+      const trouves = proposition.responsableNom ? candidats(proposition.responsableNom, liste) : [];
+      proposition = {
+        ...proposition,
+        responsableId: trouves.length === 1 ? trouves[0].id : null,
+        responsableNom: trouves.length === 1 ? trouves[0].nom : proposition.responsableNom,
+        candidats: trouves.length > 1 ? trouves : undefined,
+        doublon: doublonDe(proposition.titre, (existantes ?? []).map((t) => String(t.titre))),
+      };
     }
     return { proposition };
   } catch (e) {
@@ -81,18 +96,23 @@ export async function confirmerAction(brut: Proposition): Promise<{ ok: true; hr
     const { error } = await supabase.from("taches").insert({ asso_id: membre.assoId, titre: proposition.titre, responsable_id: proposition.responsableId, echeance: proposition.echeance });
     if (error) return { error: "La tâche n'a pas pu être créée." };
     revalidatePath("/taches");
-    return { ok: true, href: "/taches?vue=toutes", message: `Tâche « ${proposition.titre} » créée.` };
+    return trace(membre.assoId, proposition, "/taches?vue=toutes", `Tâche « ${proposition.titre} » créée.`);
   }
   if (proposition.type === "annonce") {
     const { error } = await supabase.from("annonces").insert({ espace_id: asso.espace_id, titre: proposition.titre, message: proposition.message });
     if (error) return { error: "L'annonce n'a pas pu être publiée." };
     revalidatePath("/annonces");
-    return { ok: true, href: "/annonces", message: `Annonce « ${proposition.titre} » publiée.` };
+    return trace(membre.assoId, proposition, "/annonces", `Annonce « ${proposition.titre} » publiée.`);
   }
   const debut = parisVersIso(proposition.debut);
   if (!debut) return { error: "Date de réunion invalide." };
   const { data, error } = await supabase.from("reunions").insert({ asso_id: membre.assoId, titre: proposition.titre, debut, lieu: proposition.lieu, created_by: membre.userId }).select("id").single();
   if (error) return { error: "La réunion n'a pas pu être créée." };
   revalidatePath("/reunions");
-  return { ok: true, href: `/reunions/${data.id}`, message: `Réunion « ${proposition.titre} » créée.` };
+  return trace(membre.assoId, proposition, `/reunions/${data.id}`, `Réunion « ${proposition.titre} » créée.`);
+}
+
+async function trace(assoId: string, proposition: Proposition, href: string, message: string) {
+  await noter({ assoId, source: "assistant", action: proposition.type, contenu: proposition }, { statut: "confirme", resultat: message, href });
+  return { ok: true as const, href, message };
 }

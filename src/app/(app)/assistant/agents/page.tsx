@@ -6,7 +6,7 @@ import { historiqueDispo } from "../dispo";
 import { ongletsAssistant } from "../onglets";
 import { agentsPourPostes, postesDe } from "@/lib/agents";
 import Link from "next/link";
-import { Agents } from "./Agents";
+import { Agents, type LigneJournal } from "./Agents";
 
 export default async function PageAgents({ searchParams }: { searchParams: Promise<{ tous?: string }> }) {
   const { tous } = await searchParams;
@@ -28,6 +28,16 @@ export default async function PageAgents({ searchParams }: { searchParams: Promi
   const postes = postesDe((mandats ?? []) as { poste: string; personne: string; debut: string; fin: string | null }[], profil?.nom ?? "", new Date().toISOString().slice(0, 10));
   const siens = agentsPourPostes(postes);
   const visibles = tous === "1" || !siens ? null : siens;
+  // Brouillons et historique du membre ; table absente (migration pas appliquée) : liste vide.
+  const { data: lignes } = permis
+    ? await (await createClient())
+        .from("agent_brouillons")
+        .select("id, evenement_id, source, action, statut, contenu, resultat, href, created_at")
+        .eq("asso_id", asso.id)
+        .neq("statut", "annule")
+        .order("created_at", { ascending: false })
+        .limit(40)
+    : { data: [] };
   return (
     <>
       <Titre icone="message" sousTitre="Un agent par poste prépare le travail ; tu relis, puis tu confirmes.">
@@ -48,7 +58,7 @@ export default async function PageAgents({ searchParams }: { searchParams: Promi
               </Link>
             </p>
           )}
-          <Agents visibles={visibles} evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} />
+          <Agents visibles={visibles} evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} lignes={(lignes ?? []) as LigneJournal[]} />
         </>
       )}
     </>

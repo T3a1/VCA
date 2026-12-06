@@ -2,7 +2,16 @@
 export type TypeAction = "tache" | "annonce" | "reunion";
 
 export type Proposition =
-  | { type: "tache"; titre: string; echeance: string | null; responsableId: string | null; responsableNom: string | null }
+  | {
+      type: "tache";
+      titre: string;
+      echeance: string | null;
+      responsableId: string | null;
+      responsableNom: string | null;
+      /** Rempli par le serveur pour la carte de confirmation : membres possibles si le nom cité est ambigu, tâche existante proche. */
+      candidats?: { id: string; nom: string }[];
+      doublon?: string | null;
+    }
   | { type: "annonce"; titre: string; message: string }
   | { type: "reunion"; titre: string; debut: string; lieu: string | null };
 

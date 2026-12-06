@@ -14,7 +14,7 @@ function extraireJson(brut: string): Record<string, unknown> | null {
 }
 
 export type AgentId = "tresorier" | "communication" | "secretaire" | "organisation" | "partenariats";
-export type ActionAgentId = "subvention" | "billetterie" | "post" | "reunion" | "retroplanning" | "sponsoring";
+export type ActionAgentId = "subvention" | "billetterie" | "tarifs" | "post" | "reunion" | "retroplanning" | "sponsoring";
 
 export type ActionAgent = { id: ActionAgentId; libelle: string; description: string; aide: string };
 export type Agent = { id: AgentId; nom: string; poste: string; description: string; actions: ActionAgent[] };
@@ -27,6 +27,7 @@ export const AGENTS: Agent[] = [
     description: "Prépare les dossiers d'argent d'un événement.",
     actions: [
       { id: "subvention", libelle: "Demande de subvention", description: "Rédige le dossier et crée la demande en brouillon.", aide: "Organisme, montant visé, objectif…" },
+      { id: "tarifs", libelle: "Tarifs de billetterie", description: "Propose des tarifs (étudiant, extérieur…) avec leurs places.", aide: "Prix visés, public, coût de l'événement…" },
       { id: "billetterie", libelle: "Billetterie", description: "Propose une capacité et ouvre les inscriptions.", aide: "Public attendu, salle, nombre de places…" },
     ],
   },
@@ -65,6 +66,7 @@ export const agentDe = (action: ActionAgentId) => AGENTS.find((a) => a.actions.s
 export type Livrable =
   | { action: "subvention"; titre: string; organisme: string; montant: number; dossier: string }
   | { action: "billetterie"; capacite: number; explication: string }
+  | { action: "tarifs"; tarifs: { nom: string; prix: number; places: number | null }[]; explication: string }
   | { action: "post"; legende: string; hashtags: string[]; visuel: string }
   | { action: "reunion"; titre: string; debut: string; lieu: string; points: { titre: string; minutes: number | null }[] }
   | { action: "retroplanning"; taches: { titre: string; echeance: string | null }[] }
@@ -73,6 +75,7 @@ export type Livrable =
 const FORMES: Record<ActionAgentId, string> = {
   subvention: '{"titre": string, "organisme": string, "montant": nombre en euros, "dossier": string}',
   billetterie: '{"capacite": entier, "explication": string}',
+  tarifs: '{"tarifs": [{"nom": string, "prix": nombre en euros, "places": entier ou 0}], "explication": string}',
   post: '{"legende": string, "hashtags": [string], "visuel": string}',
   reunion: '{"titre": string, "debut": "AAAA-MM-JJTHH:mm", "lieu": string, "points": [{"titre": string, "minutes": entier ou 0}]}',
   retroplanning: '{"taches": [{"titre": string, "echeance": "AAAA-MM-JJ"}]}',
@@ -81,6 +84,7 @@ const FORMES: Record<ActionAgentId, string> = {
 const ROLES: Record<ActionAgentId, string> = {
   subvention:
     "Tu es le trésorier d'une association étudiante. Rédige le dossier de demande de subvention (contexte, objectifs, public, budget, intérêt pour les étudiants) en 1500 caractères maximum, en français, ton sobre et précis.",
+  tarifs: "Tu es le trésorier d'une association étudiante. Propose 2 à 4 tarifs de billetterie (par ex. étudiant, extérieur, prévente) avec un prix en euros et un nombre de places (0 = sans plafond), en restant cohérent avec les infos données. Explique le raisonnement en deux phrases. Ne propose aucun prix si aucune donnée ne le justifie : base-toi sur les consignes du bureau.",
   billetterie: "Tu es le trésorier d'une association étudiante. Propose une capacité réaliste pour la billetterie et justifie-la en une phrase.",
   reunion: "Tu es le secrétaire d'une association étudiante. Propose une réunion de préparation avant l'événement (date et heure réalistes, avant l'événement) avec 3 à 6 points d'ordre du jour chronométrés.",
   retroplanning: "Tu es le responsable événements d'une association étudiante. Découpe la préparation en 6 à 12 tâches concrètes, chacune avec une échéance entre aujourd'hui et le jour de l'événement.",
@@ -107,6 +111,18 @@ export function validerLivrable(action: string, o: Record<string, unknown>): Liv
   if (action === "billetterie") {
     const capacite = Math.round(Number(o.capacite));
     return Number.isFinite(capacite) && capacite > 0 && capacite < 100000 ? { action, capacite, explication: chaine(o.explication, 400) } : null;
+  }
+  if (action === "tarifs") {
+    const tarifs = (Array.isArray(o.tarifs) ? o.tarifs : []).flatMap((t) => {
+      const r = t as Record<string, unknown>;
+      const nom = chaine(r?.nom, 80);
+      const prix = Number(r?.prix);
+      const places = Math.round(Number(r?.places));
+      return nom && Number.isFinite(prix) && prix >= 0 && prix < 10000
+        ? [{ nom, prix: Math.round(prix * 100) / 100, places: Number.isFinite(places) && places > 0 && places < 100000 ? places : null }]
+        : [];
+    });
+    return tarifs.length ? { action, tarifs: tarifs.slice(0, 6), explication: chaine(o.explication, 500) } : null;
   }
   if (action === "post") {
     const legende = chaine(o.legende, 2200);
@@ -190,3 +206,16 @@ export function agentsPourPostes(postes: string[]): AgentId[] | null {
   const ids = (Object.keys(POSTES) as AgentId[]).filter((id) => textes.some((t) => POSTES[id].test(t)));
   return ids.length ? ids : null;
 }
+
+/** Libellé d'une action dans l'historique (agents et cartes @ de l'assistant). */
+export const LIBELLE_ACTION: Record<string, string> = {
+  subvention: "Demande de subvention",
+  billetterie: "Billetterie",
+  post: "Post Instagram",
+  reunion: "Réunion",
+  retroplanning: "Rétroplanning",
+  sponsoring: "Mail de sponsoring",
+  tarifs: "Tarifs de billetterie",
+  tache: "Tâche",
+  annonce: "Annonce",
+};

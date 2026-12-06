@@ -11,7 +11,7 @@ export async function lireInscriptionPublique(id: string) {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("inscription_reglages")
-    .select("ouvertes, capacite, evenements(titre, description, lieu, debut, fin, assos(nom))")
+    .select("ouvertes, capacite, evenements(titre, description, lieu, debut, fin, assos!evenements_asso_id_fkey(nom))")
     .eq("evenement_id", id)
     .maybeSingle();
   if (error) console.error(`inscriptions: ${error.message}`);
@@ -26,6 +26,13 @@ export async function lireInscriptionPublique(id: string) {
   };
   if (Date.parse(evenement.fin) <= Date.now()) return null;
   const { count } = await admin.from("inscriptions").select("id", { count: "exact", head: true }).eq("evenement_id", id);
+  // Tarifs : table absente (migration pas appliquée) = pas de tarifs, inscription comme avant.
+  const { data: t, error: errT } = await admin.from("billet_tarifs").select("id, nom, prix, places").eq("evenement_id", id).order("created_at");
+  const { data: pris } = t?.length ? await admin.from("inscriptions").select("tarif_id").eq("evenement_id", id) : { data: [] };
+  const tarifs = (errT ? [] : t ?? []).map((x) => {
+    const n = (pris ?? []).filter((i) => i.tarif_id === x.id).length;
+    return { id: x.id as string, nom: x.nom as string, prix: Number(x.prix), restantes: x.places === null ? null : Math.max(0, (x.places as number) - n) };
+  });
   const restantes = data.capacite === null ? null : Math.max(0, data.capacite - (count ?? 0));
-  return { evenement, restantes };
+  return { evenement, restantes, tarifs };
 }

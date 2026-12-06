@@ -53,8 +53,8 @@ export async function reserver(_etat: EtatReservation, f: FormData): Promise<Eta
   if (!lieu) return echec("Lieu introuvable.");
 
   const [reservations, evenements] = await Promise.all([
-    supabase.from("reservations").select("motif, debut, fin, assos(nom)").eq("lieu_id", lieu.id).lt("debut", fin).gt("fin", debut),
-    supabase.from("evenements").select("titre, debut, fin, lieu, asso_id, assos(nom)").eq("espace_id", membre.espaceId).lt("debut", fin).gt("fin", debut),
+    supabase.from("reservations").select("motif, debut, fin, assos!evenements_asso_id_fkey(nom)").eq("lieu_id", lieu.id).lt("debut", fin).gt("fin", debut),
+    supabase.from("evenements").select("titre, debut, fin, lieu, asso_id, assos!evenements_asso_id_fkey(nom)").eq("espace_id", membre.espaceId).lt("debut", fin).gt("fin", debut),
   ]);
   if (reservations.error || evenements.error) return echec("La vérification des conflits a échoué, réessaie.");
   const nom = (assos: unknown) => ([assos].flat()[0] as { nom?: string } | null)?.nom ?? "une asso";

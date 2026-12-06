@@ -7,9 +7,10 @@ import { agentDe, consigneAgent, parserLivrable, validerLivrable, type ActionAge
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
+import { cloturer, noter } from "./journal";
 
 const UUID = /^[0-9a-f-]{36}$/i;
-const ACTIONS: ActionAgentId[] = ["subvention", "billetterie", "post", "reunion", "retroplanning", "sponsoring"];
+const ACTIONS: ActionAgentId[] = ["subvention", "billetterie", "tarifs", "post", "reunion", "retroplanning", "sponsoring"];
 
 async function bureau() {
   const asso = await getAssoActive();
@@ -19,7 +20,7 @@ async function bureau() {
 }
 
 /** Étape 1 : l'agent lit l'événement et prépare un brouillon. Rien n'est écrit. */
-export async function preparerLivrable(action: string, evenementId: string, consigne: string): Promise<{ livrable: Livrable } | { error: string }> {
+export async function preparerLivrable(action: string, evenementId: string, consigne: string): Promise<{ livrable: Livrable; id: string | null } | { error: string }> {
   if (!(ACTIONS as string[]).includes(action) || !UUID.test(evenementId)) return { error: "Choisis une action et un événement." };
   const { asso, permis } = await bureau();
   if (!asso || !permis) return { error: "Les agents sont réservés au bureau." };
@@ -42,7 +43,8 @@ export async function preparerLivrable(action: string, evenementId: string, cons
   try {
     const brut = await askClaude({ system: consigneAgent(action as ActionAgentId), maxTokens: 1500, messages: [{ role: "user", content: fiche }] });
     const livrable = parserLivrable(action as ActionAgentId, brut);
-    return livrable ? { livrable } : { error: "L'agent n'a pas produit un brouillon exploitable, reformule ta consigne." };
+    if (livrable) return { livrable, id: await noter({ assoId: asso.id, evenementId, source: "agent", action, contenu: livrable }) };
+    return { error: "L'agent n'a pas produit un brouillon exploitable, reformule ta consigne." };
   } catch (err) {
     console.error("agent", err);
     return { error: err instanceof QuotaError ? MESSAGE_QUOTA : "L'agent est indisponible, réessaie dans un instant." };
@@ -50,7 +52,7 @@ export async function preparerLivrable(action: string, evenementId: string, cons
 }
 
 /** Étape 2 : après confirmation, le brouillon est revalidé puis écrit avec les droits du membre (RLS). */
-export async function confirmerLivrable(brut: Livrable, evenementId: string): Promise<{ ok: true; href: string; message: string } | { error: string }> {
+export async function confirmerLivrable(brut: Livrable, evenementId: string, brouillonId?: string): Promise<{ ok: true; href: string; message: string } | { error: string }> {
   const livrable = validerLivrable(String(brut?.action), brut as unknown as Record<string, unknown>);
   if (!livrable || !UUID.test(evenementId)) return { error: "Brouillon invalide." };
   const { asso, membre, permis } = await bureau();
@@ -66,13 +68,19 @@ export async function confirmerLivrable(brut: Livrable, evenementId: string): Pr
       .single();
     if (error) return { error: "La demande n'a pas pu être créée (module Subventions activé ? droits du bureau ?)." };
     revalidatePath("/tresorerie/subventions");
-    return { ok: true, href: `/tresorerie/subventions/${data.id}`, message: "Demande créée en brouillon dans Subventions." };
+    return fini(brouillonId, `/tresorerie/subventions/${data.id}`, "Demande créée en brouillon dans Subventions.");
+  }
+  if (livrable.action === "tarifs") {
+    const { error } = await supabase.from("billet_tarifs").insert(livrable.tarifs.map((t) => ({ evenement_id: evenementId, nom: t.nom, prix: t.prix, places: t.places })));
+    if (error) return { error: "Les tarifs n'ont pas pu être créés (migration des tarifs appliquée ? droits du bureau ?)." };
+    revalidatePath(`/inscription/gestion/${evenementId}`);
+    return { ok: true, href: `/inscription/gestion/${evenementId}`, message: `${livrable.tarifs.length} tarif(s) ajouté(s) à la billetterie.` };
   }
   if (livrable.action === "billetterie") {
     const { error } = await supabase.from("inscription_reglages").upsert({ evenement_id: evenementId, ouvertes: true, capacite: livrable.capacite });
     if (error) return { error: "La billetterie n'a pas pu être ouverte (droits du bureau ?)." };
     revalidatePath(`/inscription/gestion/${evenementId}`);
-    return { ok: true, href: `/inscription/gestion/${evenementId}`, message: `Inscriptions ouvertes, ${livrable.capacite} places.` };
+    return fini(brouillonId, `/inscription/gestion/${evenementId}`, `Inscriptions ouvertes, ${livrable.capacite} places.`);
   }
   if (livrable.action === "reunion") {
     const debut = parisVersIso(livrable.debut);
@@ -81,13 +89,24 @@ export async function confirmerLivrable(brut: Livrable, evenementId: string): Pr
     if (error) return { error: "La réunion n'a pas pu être créée (droits du bureau ?)." };
     if (livrable.points.length) await supabase.from("reunion_points").insert(livrable.points.map((p) => ({ reunion_id: data.id, titre: p.titre, minutes: p.minutes })));
     revalidatePath("/reunions");
-    return { ok: true, href: `/reunions/${data.id}`, message: `Réunion créée avec ${livrable.points.length} point(s).` };
+    return fini(brouillonId, `/reunions/${data.id}`, `Réunion créée avec ${livrable.points.length} point(s).`);
   }
   if (livrable.action === "retroplanning") {
     const { error } = await supabase.from("taches").insert(livrable.taches.map((t) => ({ asso_id: asso.id, titre: t.titre, echeance: t.echeance })));
     if (error) return { error: "Les tâches n'ont pas pu être créées (droits du bureau ?)." };
     revalidatePath("/taches");
-    return { ok: true, href: "/taches", message: `${livrable.taches.length} tâche(s) créée(s).` };
+    return fini(brouillonId, "/taches", `${livrable.taches.length} tâche(s) créée(s).`);
   }
   return { error: "Ce brouillon se copie, il n'a rien à enregistrer." };
+}
+
+async function fini(id: string | undefined, href: string, message: string) {
+  await cloturer(id, "confirme", { resultat: message, href });
+  return { ok: true as const, href, message };
+}
+
+export async function annulerBrouillon(id: string) {
+  await requireMember((await getAssoActive())?.id);
+  await cloturer(id, "annule");
+  revalidatePath("/assistant/agents");
 }

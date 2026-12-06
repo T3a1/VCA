@@ -2,6 +2,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 async function seConnecter(page: Page, email: string) {
+  await page.addInitScript(() => localStorage.setItem("passation-visite-vue", "1"));
   await page.goto("/connexion");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Mot de passe").fill(process.env.SEED_PASSWORD!);

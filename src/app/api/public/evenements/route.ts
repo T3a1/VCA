@@ -43,7 +43,7 @@ export async function GET(request: Request) {
     const depuis = new Date(Date.now() - MARGE_MS).toISOString();
     const { data, error } = await admin
       .from("evenement_publics")
-      .select("evenements!inner(id, titre, description, lieu, debut, fin, espace_id, assos(nom))")
+      .select("evenements!inner(id, titre, description, lieu, debut, fin, espace_id, assos!evenements_asso_id_fkey(nom))")
       .eq("evenements.espace_id", espace.id)
       .gte("evenements.fin", depuis)
       .order("debut", { referencedTable: "evenements", ascending: true })
