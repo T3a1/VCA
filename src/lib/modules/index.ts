@@ -55,6 +55,7 @@ export const MODULES: Module[] = [
   { id: "materiel", nom: "Matériel", description: "Inventaire et prêts.", icone: "boite", categorie: "organisation", routes: ["/materiel"] },
 
   // Gestion
+  { id: "frais", nom: "Notes de frais", description: "Déposer un justificatif, le bureau valide et rembourse.", icone: "euro", categorie: "gestion", routes: ["/tresorerie/frais"] },
   { id: "tresorerie", nom: "Trésorerie", description: "Budgets, dépenses, justificatifs et bilan.", icone: "euro", categorie: "gestion", routes: ["/tresorerie"], roles: ["bureau", "ancien"] },
   { id: "adhesions", nom: "Adhésions", description: "Adhérents et cotisations.", icone: "carte", categorie: "gestion", routes: ["/adhesions"] },
   { id: "modeles", nom: "Modèles", description: "Convocations, PV, attestations : documents types à remplir.", icone: "livre", categorie: "gestion", routes: ["/modeles"], roles: ["admin_espace", "bureau"] },
