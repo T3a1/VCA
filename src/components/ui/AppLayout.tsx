@@ -104,7 +104,7 @@ export function AppLayout({
                     e.stopPropagation();
                     basculer(g.titre!);
                   }}
-                  className="flex items-center justify-between px-3 pt-1 text-xs font-semibold uppercase tracking-wide text-brun/60"
+                  className="flex w-full items-center justify-between gap-2 px-3 pt-1 text-left text-xs font-semibold uppercase tracking-wide whitespace-nowrap text-brun/60"
                 >
                   {g.titre}
                   <span aria-hidden>{plie ? "+" : "−"}</span>

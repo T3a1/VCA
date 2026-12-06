@@ -7,7 +7,7 @@ import type { NomIcone } from "@/components/ui/Icone";
 
 export const CATEGORIES = {
   socle: "Socle",
-  memoire: "Mémoire et transmission",
+  memoire: "Mémoire",
   organisation: "Organisation",
   gestion: "Gestion",
   reseau: "Réseau",
