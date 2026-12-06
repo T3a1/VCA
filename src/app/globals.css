@@ -45,6 +45,14 @@ html[data-anim="reduit"] *::after {
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
 }
+html[data-interligne="large"] body { line-height: 1.9; }
+html[data-interligne="large"] p, html[data-interligne="large"] li { line-height: 1.9; }
+html[data-police="lisible"] body, html[data-police="lisible"] button, html[data-police="lisible"] input, html[data-police="lisible"] textarea, html[data-police="lisible"] select {
+  font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif;
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+}
+html[data-liens="soulignes"] main a { text-decoration: underline; text-underline-offset: 3px; }
 html[data-contraste="fort"] { --color-trait: #4a3d31; --color-terracotta: #8f3a1c; }
 html[data-theme="sombre"][data-contraste="fort"] { --color-trait: #cdbba6; --color-terracotta: #f0966f; }
 

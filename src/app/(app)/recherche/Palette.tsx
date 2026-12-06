@@ -44,6 +44,12 @@ export function Palette({ masques = [] }: { masques?: string[] }) {
     };
     const clavier = (e: KeyboardEvent) => {
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "k") return;
+      // Raccourcis désactivés dans Options : le bouton Rechercher reste utilisable.
+      try {
+        if (JSON.parse(localStorage.getItem("options") ?? "{}").raccourcis === false) return;
+      } catch {
+        /* stockage illisible : raccourcis actifs */
+      }
       e.preventDefault();
       if (fenetre.current?.open) fenetre.current.close();
       else ouvrir();
