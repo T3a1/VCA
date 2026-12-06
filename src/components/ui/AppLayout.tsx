@@ -6,6 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Icone, type NomIcone } from "./Icone";
 import { traduire, type Lang } from "@/i18n";
 import { BoutonLangue } from "./BoutonLangue";
+import { BoutonTheme } from "./BoutonTheme";
 import { Mascotte } from "./Mascotte";
 
 /** `aussi` : autres préfixes de pages qui rendent ce lien actif (sous-pages d'un module). */
@@ -145,6 +146,7 @@ export function AppLayout({
           })}
         </nav>
         <div className="mt-4 hidden flex-wrap gap-2 md:flex">
+          <BoutonTheme lang={lang} />
           <BoutonLangue lang={lang} />
         </div>
         <Mascotte className="mt-auto hidden w-32 self-end pt-4 md:block" />
