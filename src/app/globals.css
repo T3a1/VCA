@@ -36,6 +36,10 @@ html[data-theme="sombre"] {
 
 /* Mobile : champs à 16 px (pas de zoom automatique sur iOS), tableaux défilables, cibles tactiles confortables. */
 @media (max-width: 767px) {
+  html { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+  body { padding-top: env(safe-area-inset-top); touch-action: manipulation; }
+  a, button, summary, label { touch-action: manipulation; }
+  button:active, a:active { opacity: 0.85; }
   input, select, textarea { font-size: 16px; }
   table { display: block; max-width: 100%; overflow-x: auto; }
   main h2 { font-size: 1.35rem; }

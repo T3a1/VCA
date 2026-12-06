@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Passation", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#a84826" };
+export const viewport: Viewport = { themeColor: "#a84826", viewportFit: "cover" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
