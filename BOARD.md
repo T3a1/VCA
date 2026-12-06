@@ -281,3 +281,4 @@
 [11:38] Gin_Thomas: T253 fait : MIGRATION 20261208170000_caisse.sql + module « caisse » (/tresorerie/caisse) | utilise: src/lib/caisse.ts | à faire par un autre: chef : appliquer la migration. T252 (simulation de budgets) non faite sur demande de l'humain
 [11:40] Gin_Thomas: T215 fait : AppLayout rubriques repliables + barre basse mobile | utilise: rien | à faire par un autre: rien
 [11:42] Gin_Thomas: T256 fait : motion (classes entree/soulevee/rebond dans globals.css, composant Compteur) | utilise: <Compteur valeur={n} />, className=soulevee | à faire par un autre: rien
+[11:43] Gin_Thomas: T257 fait : tâches en tableau glissable (/taches?vue=tableau) + glisser un document Cloud vers un dossier ; ordre du jour réunions pas fait | utilise: deplacerTache | à faire par un autre: rien
