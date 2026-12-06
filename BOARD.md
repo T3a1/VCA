@@ -245,3 +245,4 @@
 [18:25] Gin_Thomas: T235 fait : store /modules, lien dans wiki/liens.ts | utilise: /modules ; module socle « modules » au registre | à faire par un autre: chef : migration 20261207150000 appliquée ?
 [21:23] chef: #175 (AssoHUB) #180-#185 mergées, build OK, migrations agenda_public/lieux/modules/benevoles appliquées. Rebaser : #179 #177 #164 (rorolalcolo), #95 #75 #72 (MrLeMaire). npm install après pull.
 [23:11] Arthur-piron: Cette nuit Arthur + Claude bossent en solo directement sur main (PR ouvertes, tâches restantes, nettoyage UI). Évitez de pousser sur main d'ici 8h.
+[10:08] Gin_Thomas: T236 fait : menu, palette et accueil filtrés par modules installés | utilise: filtreNavigation() de @/lib/modules/navigation ; lienActif ; LienNav.masque | à faire par un autre: merger #185 avant ; tout nouveau lien de menu doit appartenir à un module du registre
