@@ -4,6 +4,8 @@ import { Panneau } from "@/app/(app)/notifications/Panneau";
 import { Palette } from "@/app/(app)/recherche/Palette";
 import { AppLayout } from "@/components/ui";
 import { VisiteGuidee } from "@/components/visite/VisiteGuidee";
+import { traduire } from "@/i18n";
+import { langue } from "@/i18n/serveur";
 import { getContexte } from "@/lib/espaces";
 import { MODULES, navigation } from "@/lib/modules";
 import { modulesInstalles } from "@/lib/modules/installes";
@@ -32,14 +34,18 @@ export async function Cadre({ children }: { children: ReactNode }) {
     }
   }
   const role = active ? roleActif(membres, active) : "membre";
-  const groupes = navigation(role, installes);
+  const lang = await langue();
+  const groupes = navigation(role, installes).map((g) => ({
+    titre: g.titre ? traduire(g.titre, lang) : g.titre,
+    liens: g.liens.map((l) => ({ ...l, label: traduire(l.label, lang) })),
+  }));
   // Modules non installés : leurs pages affichent une invitation à les activer.
   const bloques = installes
     ? MODULES.filter((m) => m.categorie !== "socle" && !installes.includes(m.id)).map(({ id, nom, description, icone, routes }) => ({ id, nom, description, icone, routes }))
     : [];
   const masques = groupes.flatMap((g) => g.liens.filter((l) => l.masque).flatMap((l) => [l.href, ...(l.aussi ?? [])]));
   return (
-    <AppLayout groupes={groupes} entete={<Entete />}>
+    <AppLayout groupes={groupes} entete={<Entete />} lang={lang}>
       <Palette masques={masques} />
       <Panneau />
       <VisiteGuidee />

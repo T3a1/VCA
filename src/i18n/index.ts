@@ -1,0 +1,34 @@
+/** Interface en anglais : dictionnaire français -> anglais, sans bibliothèque. Un texte absent reste en français. */
+export type Lang = "fr" | "en";
+export const COOKIE_LANGUE = "lang";
+
+const EN: Record<string, string> = {
+  // Menu et modules
+  Accueil: "Home", Recherche: "Search", Notifications: "Notifications", Espace: "Space", Cloud: "Cloud", Annonces: "Announcements",
+  Aide: "Help", Modules: "Modules", Assistant: "Assistant", Wiki: "Wiki", Passation: "Handover", Journal: "Activity log",
+  "Événements": "Events", Calendrier: "Calendar", "Réunions": "Meetings", "Tâches": "Tasks", "Matériel": "Equipment",
+  "Notes de frais": "Expense claims", Subventions: "Grants", Caisse: "Cash box", "Trésorerie": "Treasury", "Adhésions": "Memberships",
+  "Modèles": "Templates", Contrats: "Contracts", Impact: "Impact", "Contacts clés": "Key contacts", Partenaires: "Partners",
+  Entraide: "Peer help", Demandes: "Requests", "Accès à transmettre": "Access to hand over", AG: "General assembly", Agenda: "Agenda",
+  Agents: "Agents", Anciens: "Alumni", "Année": "Year", Annuaire: "Directory", Bilan: "Review", Brief: "Brief", Checklist: "Checklist",
+  "Clôture": "Closing", "Cohérence": "Consistency", Corbeille: "Trash", "Décisions": "Decisions", "Démarrer une asso": "Start an association",
+  "Départ": "Departure", "Détail": "Details", Discuter: "Chat", Documents: "Documents", Dossier: "Folder", "Échéances": "Deadlines",
+  Export: "Export", "Fédération": "Federation", Fiches: "Pages", Frise: "Timeline", Inscriptions: "Registrations", Lieux: "Venues",
+  Mandats: "Terms of office", Manques: "Gaps", "Mes conversations": "My conversations", "Mes tâches": "My tasks", Obligations: "Obligations",
+  "Page publique": "Public page", Postes: "Roles", "Questions sans réponse": "Unanswered questions", Quiz: "Quiz", "Santé": "Health",
+  Sondages: "Polls", Tableau: "Board", "Tableau de bord": "Dashboard", "Toutes les tâches": "All tasks", "Vue d'ensemble": "Overview",
+  Statistiques: "Statistics", Organisation: "Organization", "Réseau": "Network", "Mémoire": "Memory", Gestion: "Management", "Vie de l'asso": "Association life",
+  // Cadre et réglages
+  "Aller au contenu": "Skip to content", Menu: "Menu", Fermer: "Close", "Navigation principale": "Main navigation",
+  "Accès rapides": "Quick access", "Mode sombre": "Dark mode", "Mode clair": "Light mode", Langue: "Language",
+  // États vides et pages
+  "Rien en attente.": "Nothing pending.", "Aucun budget pour le moment.": "No budget yet.",
+  "Les agents sont réservés au bureau.": "Agents are reserved for the board.",
+  "Pas encore d'activité à compter.": "No activity to count yet.",
+  "Statistiques d'usage": "Usage statistics", "Chiffres clés": "Key figures",
+};
+
+/** Traduit un texte français ; renvoie le texte tel quel si la langue est le français ou si la traduction manque. */
+export const traduire = (texte: string, lang: Lang): string => (lang === "en" ? (EN[texte] ?? texte) : texte);
+
+export const langueValide = (v: string | undefined | null): Lang => (v === "en" ? "en" : "fr");
