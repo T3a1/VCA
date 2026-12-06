@@ -10,6 +10,7 @@ import { ONGLETS_REUNIONS } from "../onglets";
 import { lireCompteRendu } from "../redaction";
 import { VueCompteRendu } from "./CompteRendu";
 import { Notes } from "./Notes";
+import { lireLignes } from "./notes-live";
 import { Visio } from "./Visio";
 
 export default async function PageReunion({
@@ -40,6 +41,14 @@ export default async function PageReunion({
   const nom = profil?.nom?.trim() || "Membre";
   const urls = { avecCamera: urlSalle(salle, { nom, camera: true }), sansCamera: urlSalle(salle, { nom }) };
   const compte = lireCompteRendu(reunion.compte_rendu);
+  // Sans notes saisies à la main, le compte rendu part de ce que les membres ont écrit en direct.
+  const { lignes: direct } = await lireLignes(id);
+  const TITRES = { note: "Notes", decision: "Décisions", action: "Actions" } as const;
+  const notesDirect = (["note", "decision", "action"] as const)
+    .map((g) => ({ g, l: direct.filter((x) => x.genre === g) }))
+    .filter(({ l }) => l.length > 0)
+    .map(({ g, l }) => `${TITRES[g]} :\n${l.map((x) => `- ${x.contenu} (${x.auteur})`).join("\n")}`)
+    .join("\n\n");
   const duree = points?.reduce((total, p) => total + (p.minutes ?? 0), 0) ?? 0;
 
   return (
@@ -51,11 +60,11 @@ export default async function PageReunion({
         {reunion.titre}
       </Titre>
       <Onglets onglets={ONGLETS_REUNIONS} actif="/reunions" label="Réunions" />
-      <div className="flex max-w-2xl flex-col gap-6">
+      <div className="flex flex-col gap-6">
         {erreur && <Alerte ton="erreur">Action impossible : vérifie la saisie et tes droits.</Alerte>}
-        <Card ombre className="flex flex-col gap-3">
+        <Card ombre className="flex max-w-[110rem] flex-col gap-3">
           <h2 className="text-2xl">Visioconférence</h2>
-          <Visio reunionId={reunion.id} urls={urls} />
+          <Visio reunionId={reunion.id} urls={urls} bureau={ecrit} />
           {presents.length > 0 && (
             <div className="mt-3">
               <h3 className="mb-1 text-lg">Ont rejoint la visio ({presents.length})</h3>
@@ -70,7 +79,7 @@ export default async function PageReunion({
             </div>
           )}
         </Card>
-        <Card ombre className="flex flex-col gap-3">
+        <Card ombre className="flex max-w-2xl flex-col gap-3">
           <h2 className="text-2xl">Ordre du jour</h2>
           {error && <Alerte ton="erreur">Ordre du jour momentanément indisponible.</Alerte>}
           {points?.length === 0 && <p className="text-brun/70">Aucun point pour le moment.</p>}
@@ -101,10 +110,10 @@ export default async function PageReunion({
           )}
         </Card>
         {(ecrit || compte) && (
-          <Card ombre className="flex flex-col gap-4">
+          <Card ombre className="flex max-w-2xl flex-col gap-4">
             <h2 className="text-2xl">Compte rendu</h2>
             {compte && <VueCompteRendu compte={compte} />}
-            {ecrit && <Notes reunionId={id} initiales={reunion.notes ?? ""} existe={!!compte} />}
+            {ecrit && <Notes reunionId={id} initiales={reunion.notes?.trim() ? reunion.notes : notesDirect} existe={!!compte} />}
           </Card>
         )}
         {ecrit && (

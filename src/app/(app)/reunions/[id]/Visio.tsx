@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button, Case } from "@/components/ui";
+import { NotesLive } from "./NotesLive";
 import { signalerPresence } from "./presence";
 
 /** Visio Jitsi de la réunion. Les deux URL sont calculées côté serveur (le secret ne quitte jamais le serveur). */
-export function Visio({ reunionId, urls }: { reunionId: string; urls: { avecCamera: string; sansCamera: string } }) {
+export function Visio({ reunionId, urls, bureau }: { reunionId: string; urls: { avecCamera: string; sansCamera: string }; bureau: boolean }) {
   const [ouverte, setOuverte] = useState(false);
   const [camera, setCamera] = useState(false);
   const cadre = useRef<HTMLIFrameElement>(null);
@@ -18,14 +19,15 @@ export function Visio({ reunionId, urls }: { reunionId: string; urls: { avecCame
   return (
     <div className="flex flex-col gap-3">
       {ouverte ? (
-        <>
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_24rem]">
+          <div className="flex min-w-0 flex-col gap-3">
           <iframe
             ref={cadre}
             src={url}
             title="Visioconférence de la réunion"
             allow="camera; microphone; display-capture; autoplay; fullscreen"
             allowFullScreen
-            className="h-[70vh] w-full rounded-carte border border-brun bg-brun"
+            className="h-[78vh] min-h-96 w-full rounded-carte border border-trait bg-brun"
           />
           <div className="flex flex-wrap items-center gap-3">
             <Button type="button" variant="secondaire" aria-expanded onClick={() => setOuverte(false)}>
@@ -35,7 +37,9 @@ export function Visio({ reunionId, urls }: { reunionId: string; urls: { avecCame
               Ouvrir dans un nouvel onglet
             </a>
           </div>
-        </>
+          </div>
+          <NotesLive reunionId={reunionId} bureau={bureau} />
+        </div>
       ) : (
         <>
           <p className="text-brun/70">
