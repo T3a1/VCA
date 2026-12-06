@@ -169,6 +169,44 @@ export const textePost = (l: Extract<Livrable, { action: "post" }>) => `${l.lege
 /** Texte prêt à coller dans un mail. */
 export const texteMail = (l: Extract<Livrable, { action: "sponsoring" }>) => `Objet : ${l.objet}\n\n${l.corps}`;
 
+const sansAccent = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+
+/** Mots du poste qui désignent chaque agent ; la direction (président…) les voit tous. */
+const POSTES: Record<AgentId, RegExp> = {
+  tresorier: /tresor/,
+  communication: /\bcom\b|communication|reseaux|social|instagram/,
+  secretaire: /secretaire/,
+  organisation: /evenement|organisation|logistique|animation|soiree/,
+  partenariats: /partenar|sponsor/,
+};
+const DIRECTION = /president|direction|\bchef\b/;
+
+export type MandatAgent = { poste: string; personne: string; debut: string; fin: string | null };
+
+/** Le mandat désigne-t-il ce membre ? Noms identiques, ou tous les mots de l'un contenus dans l'autre (« Hugo » / « Hugo Martin »). */
+export function memeNom(personne: string, nom: string): boolean {
+  const a = sansAccent(personne);
+  const b = sansAccent(nom);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const ta = a.split(/\s+/);
+  const tb = b.split(/\s+/);
+  return ta.every((t) => tb.includes(t)) || tb.every((t) => ta.includes(t));
+}
+
+/** Postes occupés aujourd'hui par ce membre (mandats en cours à son nom). */
+export const postesDe = (mandats: MandatAgent[], nom: string, aujourdhui: string): string[] =>
+  mandats.filter((m) => m.debut <= aujourdhui && (!m.fin || m.fin >= aujourdhui) && memeNom(m.personne, nom)).map((m) => m.poste);
+
+/** Agents visibles pour ces postes ; null = tous (direction, ou aucun mandat trouvé : on ne bloque pas le bureau). */
+export function agentsPourPostes(postes: string[]): AgentId[] | null {
+  if (postes.length === 0) return null;
+  const textes = postes.map(sansAccent);
+  if (textes.some((t) => DIRECTION.test(t))) return null;
+  const ids = (Object.keys(POSTES) as AgentId[]).filter((id) => textes.some((t) => POSTES[id].test(t)));
+  return ids.length ? ids : null;
+}
+
 /** Libellé d'une action dans l'historique (agents et cartes @ de l'assistant). */
 export const LIBELLE_ACTION: Record<string, string> = {
   subvention: "Demande de subvention",
@@ -177,6 +215,7 @@ export const LIBELLE_ACTION: Record<string, string> = {
   reunion: "Réunion",
   retroplanning: "Rétroplanning",
   sponsoring: "Mail de sponsoring",
+  tarifs: "Tarifs de billetterie",
   tache: "Tâche",
   annonce: "Annonce",
 };

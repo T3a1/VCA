@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, Button, Card, Select, ZoneTexte } from "@/components/ui";
-import { AGENTS, LIBELLE_ACTION, textePost, texteMail, validerLivrable, type ActionAgentId, type Livrable } from "@/lib/agents";
+import { AGENTS, LIBELLE_ACTION, textePost, texteMail, validerLivrable, type ActionAgentId, type AgentId, type Livrable } from "@/lib/agents";
 import { annulerBrouillon, confirmerLivrable, preparerLivrable } from "./actions";
 
 type Etat = { etat: "attente" | "pret" | "enCours" | "fini"; id?: string | null; livrable?: Livrable; erreur?: string; message?: string; href?: string };
@@ -23,7 +23,7 @@ function etatsPour(lignes: LigneJournal[], evenement: string): Partial<Record<Ac
 
 const jour = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
 
-export function Agents({ evenements, lignes }: { evenements: { id: string; titre: string; debut: string }[]; lignes: LigneJournal[] }) {
+export function Agents({ evenements, lignes, visibles }: { evenements: { id: string; titre: string; debut: string }[]; lignes: LigneJournal[]; visibles: AgentId[] | null }) {
   const [evenement, setEvenement] = useState(evenements[0].id);
   const [consignes, setConsignes] = useState<Partial<Record<ActionAgentId, string>>>({});
   const [etats, setEtats] = useState<Partial<Record<ActionAgentId, Etat>>>(() => etatsPour(lignes, evenements[0].id));
@@ -53,7 +53,7 @@ export function Agents({ evenements, lignes }: { evenements: { id: string; titre
         </Select>
       </Card>
       <div className="grid gap-4 lg:grid-cols-2">
-        {AGENTS.map((agent) => (
+        {AGENTS.filter((a) => !visibles || visibles.includes(a.id)).map((agent) => (
           <Card key={agent.id} ombre className="flex flex-col gap-4">
             <div>
               <h2 className="text-2xl">{agent.nom}</h2>

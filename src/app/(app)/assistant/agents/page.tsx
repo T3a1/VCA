@@ -4,9 +4,12 @@ import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { historiqueDispo } from "../dispo";
 import { ongletsAssistant } from "../onglets";
+import { agentsPourPostes, postesDe } from "@/lib/agents";
+import Link from "next/link";
 import { Agents, type LigneJournal } from "./Agents";
 
-export default async function PageAgents() {
+export default async function PageAgents({ searchParams }: { searchParams: Promise<{ tous?: string }> }) {
+  const { tous } = await searchParams;
   const asso = await getAssoActive();
   const m = await requireMember(asso?.id);
   const permis = !!asso && (m.role === "bureau" || m.role === "admin_espace");
@@ -14,6 +17,17 @@ export default async function PageAgents() {
   const { data } = permis
     ? await (await createClient()).from("evenements").select("id, titre, debut").eq("asso_id", asso.id).gte("debut", depuis).order("debut").limit(30)
     : { data: [] };
+  // Agents du ou des postes occupés par le membre (mandats en cours à son nom) ; direction ou aucun mandat trouvé : tous.
+  const supabase = await createClient();
+  const [{ data: profil }, { data: mandats }] = permis
+    ? await Promise.all([
+        supabase.from("profiles").select("nom").eq("id", m.userId).maybeSingle(),
+        supabase.from("mandats").select("poste, personne, debut, fin").eq("asso_id", asso.id),
+      ])
+    : [{ data: null }, { data: [] }];
+  const postes = postesDe((mandats ?? []) as { poste: string; personne: string; debut: string; fin: string | null }[], profil?.nom ?? "", new Date().toISOString().slice(0, 10));
+  const siens = agentsPourPostes(postes);
+  const visibles = tous === "1" || !siens ? null : siens;
   // Brouillons et historique du membre ; table absente (migration pas appliquée) : liste vide.
   const { data: lignes } = permis
     ? await (await createClient())
@@ -35,7 +49,17 @@ export default async function PageAgents() {
       ) : !data?.length ? (
         <EtatVide>Crée d&apos;abord un événement : les agents travaillent à partir de lui.</EtatVide>
       ) : (
-        <Agents evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} lignes={(lignes ?? []) as LigneJournal[]} />
+        <>
+          {siens && (
+            <p className="text-sm">
+              {visibles ? `Agents de ton poste (${postes.join(", ")}). ` : "Tous les agents du bureau. "}
+              <Link href={visibles ? "/assistant/agents?tous=1" : "/assistant/agents"} className="font-semibold underline">
+                {visibles ? "Afficher tous les agents" : "Revenir à mon poste"}
+              </Link>
+            </p>
+          )}
+          <Agents visibles={visibles} evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} lignes={(lignes ?? []) as LigneJournal[]} />
+        </>
       )}
     </>
   );

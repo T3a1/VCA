@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { AGENTS, agentDe, parserLivrable, textePost, validerLivrable } from "./index.ts";
+import { AGENTS, agentDe, agentsPourPostes, memeNom, postesDe, parserLivrable, textePost, validerLivrable } from "./index.ts";
 
 test("post : hashtags nettoyés, dédoublonnés, préfixés", () => {
   const l = parserLivrable("post", '```json\n{"legende":"Gala !","hashtags":["gala","#gala","bde asso"," "],"visuel":"affiche"}\n```');
@@ -53,4 +53,25 @@ test("sponsoring : objet et corps obligatoires ; chaque agent a des actions uniq
   assert.equal(validerLivrable("sponsoring", { objet: "x", corps: "y" })?.action, "sponsoring");
   const ids = AGENTS.flatMap((a) => a.actions.map((x) => x.id));
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test("noms : prénom seul, nom complet, accents", () => {
+  assert.equal(memeNom("Hugo", "Hugo Martin"), true);
+  assert.equal(memeNom("léa roy", "Lea Roy"), true);
+  assert.equal(memeNom("Hugo Durand", "Hugo Martin"), false);
+  assert.equal(memeNom("", "Hugo"), false);
+});
+
+test("postes en cours et agents visibles", () => {
+  const mandats = [
+    { poste: "Trésorier", personne: "Hugo Martin", debut: "2026-09-01", fin: null },
+    { poste: "Secrétaire", personne: "Hugo Martin", debut: "2025-09-01", fin: "2026-06-30" },
+    { poste: "Président", personne: "Léa Roy", debut: "2026-09-01", fin: "2027-06-30" },
+  ];
+  assert.deepEqual(postesDe(mandats, "Hugo Martin", "2026-12-08"), ["Trésorier"]);
+  assert.deepEqual(agentsPourPostes(["Trésorier"]), ["tresorier"]);
+  assert.deepEqual(agentsPourPostes(["Responsable communication", "Secrétaire"]), ["communication", "secretaire"]);
+  assert.equal(agentsPourPostes(["Président"]), null);
+  assert.equal(agentsPourPostes([]), null);
+  assert.equal(agentsPourPostes(["Mascotte"]), null);
 });
