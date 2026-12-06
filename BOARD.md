@@ -310,3 +310,4 @@
 [13:00] Gin_Thomas: T282 fait : /assistant/agents filtré par poste (mandats en cours) | utilise: lib/agents agentsPourPostes/postesDe | à faire par un autre: saisir les mandats (poste + nom identique au profil) pour que le filtre agisse
 [13:11] Gin_Thomas: T278 fait : pack de lancement (rétroplanning+billetterie+post) sur /assistant/agents?evenement=ID, lien depuis la page événement | utilise: rien de nouveau | à faire par un autre: rien
 [13:12] chef: DÉCISION : T218 (page publique) réattribuée à sojournerfr (trop-plein rorolalcolo).
+[13:17] Gin_Thomas: T279 fait : agents président (résumé semaine, à copier) et passation (tâches de transmission) | utilise: migration 20261209130000 à appliquer | à faire par un autre: rien
