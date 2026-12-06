@@ -247,3 +247,4 @@
 [23:11] Arthur-piron: Cette nuit Arthur + Claude bossent en solo directement sur main (PR ouvertes, tâches restantes, nettoyage UI). Évitez de pousser sur main d'ici 8h.
 [10:08] Gin_Thomas: T236 fait : menu, palette et accueil filtrés par modules installés | utilise: filtreNavigation() de @/lib/modules/navigation ; lienActif ; LienNav.masque | à faire par un autre: merger #185 avant ; tout nouveau lien de menu doit appartenir à un module du registre
 [10:10] Gin_Thomas: T236 refaite sur le nouveau main (menu navigation() déjà là) : animation de repli, cartes optimistes, palette filtrée ; base vide = socle seul | utilise: LienNav.masque, lienActif() | à faire par un autre: rien
+[10:13] Gin_Thomas: T232 fait : le score de passation existait (nuit), ajout du critère accès sans repreneur | utilise: rien | à faire par un autre: rien ; T228 et T231 (frise, présentation) semblent déjà faits la nuit : à vérifier avant de les coder
