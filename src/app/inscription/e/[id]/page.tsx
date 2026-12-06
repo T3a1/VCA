@@ -1,6 +1,8 @@
 import { Alerte, Badge, Button, Card, EtatVide, Input, Titre } from "@/components/ui";
 import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { lireInscriptionPublique } from "../../public";
+import { headers } from "next/headers";
+import { CODE, lienPointage, qrCode } from "../../billet";
 import { sInscrire } from "./actions";
 
 const MESSAGES: Record<string, { ton: "succes" | "erreur" | "info"; texte: string }> = {
@@ -18,11 +20,16 @@ export default async function PageInscription({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ etat?: string }>;
+  searchParams: Promise<{ etat?: string; billet?: string }>;
 }) {
   const { id } = await params;
-  const { etat } = await searchParams;
+  const { etat, billet } = await searchParams;
   const infos = await lireInscriptionPublique(id);
+  let qr: string | null = null;
+  if (etat === "ok" && billet && CODE.test(billet)) {
+    const h = await headers();
+    qr = await qrCode(lienPointage(`${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`, id, billet)).catch(() => null);
+  }
 
   return (
     <main className="mx-auto flex min-h-screen max-w-xl flex-col gap-5 px-5 py-10">
@@ -50,6 +57,14 @@ export default async function PageInscription({
           </div>
           {infos.evenement.description && <p className="whitespace-pre-line">{infos.evenement.description}</p>}
           {etat && MESSAGES[etat] && <Alerte ton={MESSAGES[etat].ton}>{MESSAGES[etat].texte}</Alerte>}
+          {qr && (
+            <Card ombre className="flex flex-col items-center gap-2">
+              <h2 className="text-2xl">Ton billet</h2>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={qr} alt="QR code de ton billet" width={240} height={240} />
+              <p className="text-center text-sm">Garde cette page ou fais une capture d’écran : le bureau scannera ce code à l’entrée.</p>
+            </Card>
+          )}
           {etat !== "ok" && infos.restantes !== 0 && (
             <Card ombre>
               <form action={sInscrire.bind(null, id)} className="flex flex-col gap-4">

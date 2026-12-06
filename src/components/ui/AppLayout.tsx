@@ -124,10 +124,12 @@ export function AppLayout({
                       <Link
                         href={l.href}
                         aria-current={actif ? "page" : undefined}
-                        className={`mb-1 flex items-center gap-2 rounded-bouton px-3 py-2 font-semibold transition hover:translate-x-1 hover:bg-sable ${actif ? "bg-moutarde/60" : ""}`}
+                        className={`group relative mb-1 flex items-center gap-2 rounded-bouton px-3 py-2 font-semibold transition duration-200 hover:bg-sable motion-safe:active:scale-[0.97] ${
+                          actif ? "bg-moutarde/60 before:absolute before:inset-y-2 before:left-0 before:w-1 before:origin-center before:rounded-full before:bg-terracotta motion-safe:before:animate-[barre-active_320ms_cubic-bezier(0.22,1,0.36,1)]" : ""
+                        }`}
                       >
-                        {l.icone && <Icone nom={l.icone} className="size-4" />}
-                        {l.label}
+                        {l.icone && <Icone nom={l.icone} className="size-4 transition-transform duration-200 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-125" />}
+                        <span className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5">{l.label}</span>
                       </Link>
                     </div>
                   </div>
