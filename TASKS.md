@@ -280,6 +280,6 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T277 | P1 Brouillons des agents et cartes @action enregistrés en base avec historique (survivent au rechargement) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: -
 - [ ] T278 | P1 Chaînage : un événement créé déclenche rétroplanning, billetterie et post, validés d'un coup | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: T277
 - [ ] T279 | P1 Agents président (résumé de la semaine) et passation (dossier du poste qui change) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: T277
-- [ ] T280 | P2 Choix du responsable affiché si plusieurs membres correspondent, et détection des doublons de tâches reformulées | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/reunions | dep: -
+- [~] T280 | P2 Choix du responsable affiché si plusieurs membres correspondent, et détection des doublons de tâches reformulées | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/reunions | dep: -
 - [ ] T281 | P2 Prix et paliers de billetterie, agent trésorier propose les tarifs | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
 - [ ] T282 | P2 Agents filtrés par poste réel (mandats) au lieu de tout le bureau | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/assistant | dep: -
