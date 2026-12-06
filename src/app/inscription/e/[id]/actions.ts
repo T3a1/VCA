@@ -12,7 +12,11 @@ export async function sInscrire(id: string, formData: FormData) {
   const email = champ("email").slice(0, 200);
   if (!nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) retour("saisie");
 
-  const { data, error } = await createAdminClient().rpc("inscrire", { p_evenement: id, p_nom: nom, p_email: email });
+  const tarif = champ("tarif");
+  const { data, error } = await createAdminClient().rpc(
+    "inscrire",
+    /^[0-9a-f-]{36}$/i.test(tarif) ? { p_evenement: id, p_nom: nom, p_email: email, p_tarif: tarif } : { p_evenement: id, p_nom: nom, p_email: email },
+  );
   if (error) {
     console.error(`inscrire: ${error.message}`);
     retour("erreur");

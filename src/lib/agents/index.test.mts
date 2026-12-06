@@ -21,6 +21,13 @@ test("billetterie : capacité entière positive", () => {
   assert.equal((validerLivrable("billetterie", { capacite: 149.6, explication: "e" }) as { capacite: number }).capacite, 150);
 });
 
+test("tarifs : au moins un tarif valide, prix borné", () => {
+  assert.equal(validerLivrable("tarifs", { tarifs: [] }), null);
+  const l = validerLivrable("tarifs", { tarifs: [{ nom: "Étudiant", prix: "5", places: 100 }, { nom: "", prix: 3 }, { nom: "Hors prix", prix: -1 }, { nom: "Ext", prix: 8.456, places: 0 }], explication: "e" });
+  assert.ok(l && l.action === "tarifs");
+  assert.deepEqual(l.tarifs, [{ nom: "Étudiant", prix: 5, places: 100 }, { nom: "Ext", prix: 8.46, places: null }]);
+});
+
 test("chaque action appartient à un agent", () => {
   assert.equal(agentDe("post")?.id, "communication");
   assert.equal(agentDe("billetterie")?.id, "tresorier");

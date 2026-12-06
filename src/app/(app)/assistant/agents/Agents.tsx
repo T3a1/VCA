@@ -80,6 +80,12 @@ export function Agents({ evenements, lignes }: { evenements: { id: string; titre
                         <p className="whitespace-pre-wrap rounded-bouton bg-sable/50 p-3 text-sm">{l.dossier}</p>
                       </div>
                     )}
+                    {l?.action === "tarifs" && (
+                      <div className="flex flex-col gap-1">
+                        <ul className="text-sm">{l.tarifs.map((t, i) => <li key={i}><strong>{t.nom}</strong> · {t.prix === 0 ? "Gratuit" : `${t.prix.toLocaleString("fr-FR")} €`}{t.places ? ` · ${t.places} places` : ""}</li>)}</ul>
+                        {l.explication && <p className="text-sm">{l.explication}</p>}
+                      </div>
+                    )}
                     {l?.action === "billetterie" && <p>Ouvrir les inscriptions avec <strong>{l.capacite} places</strong>. {l.explication}</p>}
                     {l?.action === "post" && (
                       <div className="flex flex-col gap-2 break-words">
