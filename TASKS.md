@@ -171,7 +171,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [ ] T168 | P2 Documentation d'architecture et schéma à jour | pour: t3a1 | modèle: haiku | skill: - | zone: docs/architecture | dep: -
 - [x] T169 | P2 Extraction automatique des échéances trouvées dans les documents, à valider | pour: MrLeMaire | modèle: sonnet | skill: - | zone: src/lib/ai/echeances | dep: -
 - [x] T170 | P2 Corbeille avec restauration pendant 30 jours | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud/corbeille | dep: -
-- [r] T171 | P2 QR code de pointage à l'entrée et statistiques de présence | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
+- [x] T171 | P2 QR code de pointage à l'entrée et statistiques de présence | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/inscription | dep: -
 - [x] T172 | P2 Modèles d'asso (BDE, sport, solidaire) : dossiers et checklists préremplis | pour: sojournerfr | modèle: sonnet | skill: - | zone: supabase/seed | dep: -
 - [x] T173 | P2 Page « Fonctionnalités » détaillée avec captures | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public)/fonctionnalites | dep: -
 - [ ] T174 | P2 Double authentification optionnelle pour le bureau | pour: t3a1 | modèle: sonnet | skill: - | zone: src/lib/auth/mfa | dep: -
