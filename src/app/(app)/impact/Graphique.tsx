@@ -11,13 +11,13 @@ export function Graphique({ indicateur, mois }: { indicateur: Indicateur; mois: 
   return (
     <div>
       <svg viewBox={`0 0 ${mois.length * largeur} ${H + 18}`} role="img" aria-label={resume} className="h-40 w-full">
-        <line x1="0" x2={mois.length * largeur} y1={H} y2={H} stroke="#3B2A20" strokeWidth="1" />
+        <line x1="0" x2={mois.length * largeur} y1={H} y2={H} stroke="currentColor" strokeWidth="1" />
         {serie.map((v, i) => {
           const h = (v / max) * (H - 6);
           return (
             <g key={mois[i].cle}>
-              <rect x={i * largeur + 4} y={H - h} width={largeur - 8} height={h} fill={i === serie.length - 1 ? "#a84826" : "#646b41"} stroke="#3B2A20" strokeWidth="0.5" />
-              <text x={i * largeur + largeur / 2} y={H + 11} textAnchor="middle" fontSize="6" fill="#3B2A20">
+              <rect x={i * largeur + 4} y={H - h} width={largeur - 8} height={h} className={i === serie.length - 1 ? "fill-terracotta" : "fill-sauge"} stroke="currentColor" strokeWidth="0.5" />
+              <text x={i * largeur + largeur / 2} y={H + 11} textAnchor="middle" fontSize="6" fill="currentColor">
                 {mois[i].label.replace(".", "")}
               </text>
             </g>
