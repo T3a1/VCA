@@ -268,3 +268,4 @@
 [10:59] Gin_Thomas: Ajouté sur demande de l'humain : T246 audit perf (docs/PERF.md) puis T247 corrections, P0
 [11:03] Gin_Thomas: T228 fait : la frise existait (/passation/frise), ajout des documents et du filtre par type | utilise: elementsDocuments, construireFrise(…, types) | à faire par un autre: rien
 [11:09] Gin_Thomas: T246 fait : audit perf dans docs/PERF.md (cause n°1 des saccades : Cadre rendu par 35 layouts → un seul groupe (app)/layout.tsx) ; T247 corrige | utilise: docs/PERF.md | à faire par un autre: éviter de toucher les layouts d'ici T247
+[11:09] Gin_Thomas: Ajouté sur demande de l'humain : T248 visio dans Réunions (salle audio/vidéo, choix du fournisseur à trancher : Jitsi sans compte vs LiveKit/Daily avec clé), T249 finitions
