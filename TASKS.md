@@ -262,4 +262,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T259 | P1 Notifications en panneau superposé (comme la recherche) au lieu d'une page à part | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/notifications | dep: -
 - [r] T260 | P1 Notifications : panneau en haut à droite, pastille de non lues discrète sur le bouton | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/notifications | dep: T259
 - [r] T261 | P1 Menu latéral : corriger le survol qui déborde à droite et ajouter des micro-animations (barre active qui glisse, icône qui bouge, ondulation au clic) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
-- [~] T262 | P1 Accueil : la tuile « En chiffres » s'aligne en haut à droite sans vide au-dessus | pour: Gin_Thomas | modèle: haiku | skill: - | zone: src/app/(app)/accueil | dep: -
+- [r] T262 | P1 Accueil : la tuile « En chiffres » s'aligne en haut à droite sans vide au-dessus | pour: Gin_Thomas | modèle: haiku | skill: - | zone: src/app/(app)/accueil | dep: -
