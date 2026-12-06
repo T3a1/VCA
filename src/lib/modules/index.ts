@@ -63,6 +63,7 @@ export const MODULES: Module[] = [
   { id: "impact", nom: "Impact", description: "Chiffres d’impact sur 12 mois et résumé pour les subventions.", icone: "coeur", categorie: "gestion", routes: ["/impact"], roles: ["admin_espace", "bureau"] },
 
   // Réseau
+  { id: "contacts", nom: "Contacts clés", description: "Annuaire validé par le bureau, appel et mail en un clic.", icone: "personnes", categorie: "reseau", routes: ["/contacts"] },
   { id: "partenaires", nom: "Partenaires", description: "Contacts, conventions et suivi.", icone: "poignee", categorie: "reseau", routes: ["/partenaires"] },
   { id: "entraide", nom: "Entraide", description: "Compétences et matériel partagés entre assos.", icone: "coeur", categorie: "reseau", routes: ["/entraide"] },
   { id: "demandes", nom: "Demandes", description: "Salles et subventions auprès de l’espace.", icone: "message", categorie: "reseau", routes: ["/demandes"] },
