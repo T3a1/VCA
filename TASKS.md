@@ -215,7 +215,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T212 | P0 Kit UI : en-tête de page, tuile chiffre, onglets, barre de progression, avatar, icônes SVG | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [ ] T213 | P0 Juice : survol et clic des boutons et cartes, apparition en cascade, modale animée, compteurs, prefers-reduced-motion | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [x] T214 | P0 Accueil tableau de bord : chiffres réels, prochaines échéances, activité récente, actions rapides par rôle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/accueil | dep: -
-- [~] T215 | P0 Navigation : icônes, rubriques repliables, page active, sélecteur d'asso, barre basse mobile (après T209) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: T212
+- [r] T215 | P0 Navigation : icônes, rubriques repliables, page active, sélecteur d'asso, barre basse mobile (après T209) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: T212
 - [ ] T216 | P0 Célébrations : mascotte qui réagit et confettis après dépôt, passation, tâche cochée | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/components/ui | dep: T213
 - [x] T217 | P0 Cloud refait : grille ou liste, zone de dépôt plein écran, aperçu latéral, menu d'actions par document | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/cloud | dep: -
 - [ ] T218 | P1 Page publique d'accueil : promesse, captures, démo en un clic par rôle | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/(public) | dep: -
