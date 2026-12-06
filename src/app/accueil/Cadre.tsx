@@ -4,9 +4,10 @@ import { Palette } from "@/app/recherche/Palette";
 import { AppLayout } from "@/components/ui";
 import { VisiteGuidee } from "@/components/visite/VisiteGuidee";
 import { getContexte } from "@/lib/espaces";
-import { navigation } from "@/lib/modules";
+import { MODULES, navigation } from "@/lib/modules";
 import { modulesInstalles } from "@/lib/modules/installes";
 import { Entete } from "./Entete";
+import { GardeModule } from "./GardeModule";
 
 /** Rôle effectif dans l'asso active : admin d'espace s'il l'est pour son espace, sinon son rôle dans l'asso. */
 function roleActif(
@@ -29,14 +30,21 @@ export async function Cadre({ children }: { children: ReactNode }) {
       installes = null;
     }
   }
-  const groupes = navigation(active ? roleActif(membres, active) : "membre", installes);
+  const role = active ? roleActif(membres, active) : "membre";
+  const groupes = navigation(role, installes);
+  // Modules non installés : leurs pages affichent une invitation à les activer.
+  const bloques = installes
+    ? MODULES.filter((m) => m.categorie !== "socle" && !installes.includes(m.id)).map(({ id, nom, description, icone, routes }) => ({ id, nom, description, icone, routes }))
+    : [];
   const masques = groupes.flatMap((g) => g.liens.filter((l) => l.masque).flatMap((l) => [l.href, ...(l.aussi ?? [])]));
   return (
     <AppLayout groupes={groupes} entete={<Entete />}>
       <Palette masques={masques} />
       <VisiteGuidee />
       {groupes.some((g) => g.liens.some((l) => l.href === "/assistant")) && <Bulle />}
-      {children}
+      <GardeModule bloques={bloques} gere={role === "bureau" || role === "admin_espace"}>
+        {children}
+      </GardeModule>
     </AppLayout>
   );
 }
