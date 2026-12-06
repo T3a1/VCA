@@ -198,7 +198,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T195 | P2 Préférences de notification par membre | pour: Anoelle | modèle: sonnet | skill: - | zone: src/app/notifications | dep: -
 - [x] T196 | P2 Calendrier universitaire (partiels, vacances) pris en compte dans les suggestions | pour: sojournerfr | modèle: sonnet | skill: - | zone: src/lib/calendrier | dep: -
 - [ ] T197 | P2 Icônes et illustrations de mascottes pour les nouveaux modules | pour: rorolalcolo | modèle: sonnet | skill: - | zone: public | dep: -
-- [ ] T198 | P2 Application installable avec page hors ligne | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/hors-ligne | dep: -
+- [~] T198 | P2 Application installable avec page hors ligne | pour: t3a1 | modèle: sonnet | skill: - | zone: src/app/hors-ligne | dep: -
 - [x] T199 | P2 OCR des images et PDF scannés via Gemini, avec masquage appliqué | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/cloud/ocr | dep: -
 - [x] T200 | P2 Questions fréquentes des nouveaux élus et fiches pratiques loi 1901 | pour: sojournerfr | modèle: haiku | skill: - | zone: docs/guide | dep: -
 - [x] T201 | P2 Impression propre des fiches, guides et bilans | pour: rorolalcolo | modèle: sonnet | skill: - | zone: src/app/globals.css | dep: -
