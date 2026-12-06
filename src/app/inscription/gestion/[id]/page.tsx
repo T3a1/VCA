@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { Alerte, Button, Card, Case, EtatVide, Input, Onglets, Titre } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { gereEvenement, lireEvenement } from "../../../evenements/donnees";
-import { ongletsEvenement } from "../../../evenements/onglets";
+import { gereEvenement, lireEvenement } from "@/app/(app)/evenements/donnees";
+import { ongletsEvenement } from "@/app/(app)/evenements/onglets";
 import { regler, retirer } from "./actions";
 
 export default async function PageGestion({

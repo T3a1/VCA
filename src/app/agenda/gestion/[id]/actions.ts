@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { gereEvenement, lireEvenement } from "@/app/evenements/donnees";
+import { gereEvenement, lireEvenement } from "@/app/(app)/evenements/donnees";
 
 export async function publier(id: string, public_: boolean) {
   await requireMember();

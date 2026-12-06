@@ -1,4 +1,4 @@
-import { chargerObligations } from "@/app/calendrier/obligations/donnees";
+import { chargerObligations } from "@/app/(app)/calendrier/obligations/donnees";
 import type { CurrentMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { schemaAbsent } from "@/lib/supabase/absent";

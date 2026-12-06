@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { createClient, getUtilisateur } from "@/lib/supabase/server";
+import { getContexte } from "@/lib/espaces";
+import { getUtilisateur } from "@/lib/supabase/server";
 
 export type Role = "admin_espace" | "bureau" | "ancien" | "membre";
 
@@ -18,24 +19,19 @@ export type CurrentMember = {
  * Sans : sa première appartenance à une asso, sinon son rôle d'admin d'espace.
  */
 export const getCurrentMember = cache(async (assoId?: string): Promise<CurrentMember | null> => {
-  const supabase = await createClient();
   const user = await getUtilisateur();
   if (!user) return null;
 
-  const { data, error } = await supabase
-    .from("membres")
-    .select("asso_id, espace_id, role, poste")
-    .eq("user_id", user.id)
-    .order("created_at");
-  if (error) throw new Error(`membres: ${error.message}`);
+  // Les appartenances sont déjà lues (une fois par requête) pour le contexte : pas de seconde lecture de `membres`.
+  const { membres: data, assos } = await getContexte();
 
   let membre = assoId
     ? data.find((m) => m.asso_id === assoId)
     : (data.find((m) => m.asso_id) ?? data[0]);
 
   if (!membre && assoId) {
-    const { data: asso } = await supabase.from("assos").select("espace_id").eq("id", assoId).maybeSingle();
-    membre = data.find((m) => m.role === "admin_espace" && m.espace_id === asso?.espace_id);
+    const espaceId = assos.find((a) => a.id === assoId)?.espace_id;
+    membre = data.find((m) => m.role === "admin_espace" && m.espace_id === espaceId);
   }
   if (!membre) return null;
 

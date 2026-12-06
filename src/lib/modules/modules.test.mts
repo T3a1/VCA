@@ -5,7 +5,7 @@ import { MODULES, moduleDeRoute, modulesVisibles } from "./index.ts";
 
 test("registre : identifiants uniques et pages existantes", () => {
   assert.equal(new Set(MODULES.map((m) => m.id)).size, MODULES.length);
-  for (const route of MODULES.flatMap((m) => m.routes)) assert.ok(existsSync(`src/app${route}`), route);
+  for (const route of MODULES.flatMap((m) => m.routes)) assert.ok(existsSync(`src/app/(app)${route}`) || existsSync(`src/app${route}`), route);
 });
 
 test("socle toujours actif, rôles et choix respectés", () => {

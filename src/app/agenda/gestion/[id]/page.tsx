@@ -3,8 +3,8 @@ import { redirect } from "next/navigation";
 import { Alerte, Button, Card, Onglets, Titre } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { gereEvenement, lireEvenement } from "@/app/evenements/donnees";
-import { ongletsEvenement } from "@/app/evenements/onglets";
+import { gereEvenement, lireEvenement } from "@/app/(app)/evenements/donnees";
+import { ongletsEvenement } from "@/app/(app)/evenements/onglets";
 import { publier } from "./actions";
 
 export default async function PageGestionPublique({

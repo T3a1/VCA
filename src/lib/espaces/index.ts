@@ -28,7 +28,7 @@ export const getContexte = cache(async () => {
   const [espaces, assos, membres] = await Promise.all([
     supabase.from("espaces").select("id, nom, slug, description").order("nom"),
     supabase.from("assos").select("id, espace_id, nom, slug, type, description").order("nom"),
-    supabase.from("membres").select("asso_id, espace_id, role, poste").eq("user_id", user.id),
+    supabase.from("membres").select("asso_id, espace_id, role, poste").eq("user_id", user.id).order("created_at"),
   ]);
   const erreur = espaces.error ?? assos.error ?? membres.error;
   if (erreur) throw new Error(`contexte: ${erreur.message}`);

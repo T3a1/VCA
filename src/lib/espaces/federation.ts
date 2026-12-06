@@ -1,6 +1,6 @@
 // Vue agrégée d'un espace : une ligne comparative par asso. Calcul pur, sans accès base.
-import { calculerLignes, type SuiviObligation } from "@/app/calendrier/obligations/calcul";
-import type { TypeAsso } from "@/app/calendrier/obligations/referentiel";
+import { calculerLignes, type SuiviObligation } from "@/app/(app)/calendrier/obligations/calcul";
+import type { TypeAsso } from "@/app/(app)/calendrier/obligations/referentiel";
 import { calculerPreparation } from "@/lib/passation/preparation";
 
 export type EntreesAsso = {
