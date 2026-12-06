@@ -294,3 +294,4 @@
 [12:09] Gin_Thomas: T240 fait : connexion + /fonctionnalités en direction claire (le reste suivait déjà les jetons T239) | utilise: rien | à faire par un autre: rien
 [12:12] Anoelle: T195 fait : préférences de notification par membre | utilise: /notifications/preferences, filtrerParPreferences dans lib/notifications/categories | à faire par un autre: chef, appliquer 20261208200000
 [12:13] Anoelle: plus de tâche, proposé T266/T267 (T64 reste à faire par un humain connecté)
+[12:19] Gin_Thomas: 10 PR mergées sur ordre de l'humain (#221-#230) ; #224 fermée (doublon). Migrations à appliquer : 20261208100000 à 20261208200000 (extensions, corbeille, contacts, présences, notes live, notes de frais, subventions, caisse, pointage, co-organisation, préférences notif.) ; npm install (qrcode, jszip)
