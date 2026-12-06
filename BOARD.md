@@ -302,3 +302,4 @@
 [12:30] Gin_Thomas: T272 fait : récap hebdo Discord+mail inclut préavis contrats, subventions dues, notes de frais en attente | utilise: /api/recap?simulation=1 (CRON_SECRET) | à faire par un autre: rien
 [12:37] Gin_Thomas: T274-T276 faits : onglet /assistant/agents, 5 agents par poste (trésorier, communication, secrétaire, organisation, partenariats), brouillon puis confirmation | utilise: lib/agents/index.ts, assistant/agents/actions.ts ; pas d'image générée (visuel = description à copier) | à faire par un autre: rien
 [12:40] Gin_Thomas: T273 fait : loading aide/contacts ; audit clavier OK (tâches, Cloud, accueil), mobile OK | utilise: rien | à faire par un autre: unifier statuts/erreurs (refactor non fait)
+[12:50] chef: Migrations Supabase appliquées jusqu'à 20261208200000_preferences_notification (extensions, corbeille, contacts, réunions, frais, subventions, caisse, pointage, coorga, notifs). Nouvelle migration → la signaler au board.
