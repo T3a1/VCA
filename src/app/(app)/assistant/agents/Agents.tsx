@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, Button, Card, Select, ZoneTexte } from "@/components/ui";
-import { AGENTS, LIBELLE_ACTION, textePost, texteMail, validerLivrable, type ActionAgentId, type AgentId, type Livrable } from "@/lib/agents";
+import { AGENTS, LIBELLE_ACTION, textePost, texteMail, texteResume, validerLivrable, type ActionAgentId, type AgentId, type Livrable } from "@/lib/agents";
 import { annulerBrouillon, confirmerLivrable, preparerLivrable } from "./actions";
 
 type Etat = { etat: "attente" | "pret" | "enCours" | "fini"; id?: string | null; livrable?: Livrable; erreur?: string; message?: string; href?: string };
@@ -13,7 +13,9 @@ export type LigneJournal = { id: string; evenement_id: string | null; source: "a
 function etatsPour(lignes: LigneJournal[], evenement: string): Partial<Record<ActionAgentId, Etat>> {
   const sortie: Partial<Record<ActionAgentId, Etat>> = {};
   for (const l of lignes) {
-    if (l.source !== "agent" || l.evenement_id !== evenement || sortie[l.action as ActionAgentId]) continue;
+    // Actions liées à un événement : celles de l'événement choisi ; les autres (asso, poste) : sans événement.
+    const lie = AGENTS.flatMap((a) => a.actions).find((x) => x.id === l.action)?.portee ?? "evenement";
+    if (l.source !== "agent" || (lie === "evenement" ? l.evenement_id !== evenement : l.evenement_id !== null) || sortie[l.action as ActionAgentId]) continue;
     const livrable = validerLivrable(l.action, l.contenu);
     if (!livrable) continue;
     sortie[l.action as ActionAgentId] = l.statut === "brouillon" ? { etat: "pret", livrable, id: l.id } : { etat: "fini", livrable, id: l.id, message: l.resultat ?? "Fait.", href: l.href ?? undefined };
@@ -25,8 +27,9 @@ const PACK: ActionAgentId[] = ["retroplanning", "billetterie", "post"];
 
 const jour = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
 
-export function Agents({ evenements, lignes, visibles, initial }: { evenements: { id: string; titre: string; debut: string }[]; lignes: LigneJournal[]; visibles: AgentId[] | null; initial?: string }) {
-  const depart = evenements.some((e) => e.id === initial) ? (initial as string) : evenements[0].id;
+export function Agents({ evenements, lignes, visibles, initial, postes }: { evenements: { id: string; titre: string; debut: string }[]; lignes: LigneJournal[]; visibles: AgentId[] | null; initial?: string; postes: string[] }) {
+  const depart = evenements.some((e) => e.id === initial) ? (initial as string) : (evenements[0]?.id ?? "");
+  const [cibles, setCibles] = useState<Partial<Record<ActionAgentId, string>>>({});
   const [evenement, setEvenement] = useState(depart);
   const [consignes, setConsignes] = useState<Partial<Record<ActionAgentId, string>>>({});
   const [etats, setEtats] = useState<Partial<Record<ActionAgentId, Etat>>>(() => etatsPour(lignes, depart));
@@ -36,7 +39,7 @@ export function Agents({ evenements, lignes, visibles, initial }: { evenements: 
 
   async function preparer(a: ActionAgentId) {
     maj(a, { etat: "attente" });
-    const r = await preparerLivrable(a, evenement, consignes[a] ?? "").catch(() => ({ error: "Connexion interrompue." }));
+    const r = await preparerLivrable(a, evenement, consignes[a] ?? "", cibles[a] ?? "").catch(() => ({ error: "Connexion interrompue." }));
     maj(a, "error" in r ? { etat: "pret", erreur: r.error } : { etat: "pret", livrable: r.livrable, id: r.id });
   }
   async function confirmer(a: ActionAgentId, l: Livrable) {
@@ -76,7 +79,7 @@ export function Agents({ evenements, lignes, visibles, initial }: { evenements: 
         </ul>
       </Card>
       <Card className="max-w-xl">
-        <Select id="evenement-agent" label="Événement concerné" value={evenement} onChange={(e) => { setEvenement(e.target.value); setEtats(etatsPour(lignes, e.target.value)); }}>
+        <Select id="evenement-agent" label="Événement concerné (pour les agents d'événement)" value={evenement} onChange={(e) => { setEvenement(e.target.value); setEtats(etatsPour(lignes, e.target.value)); }}>
           {evenements.map((e) => (
             <option key={e.id} value={e.id}>{e.titre} · {jour(e.debut)}</option>
           ))}
@@ -96,6 +99,12 @@ export function Agents({ evenements, lignes, visibles, initial }: { evenements: 
                 <section key={action.id} aria-label={action.libelle} className="flex flex-col gap-2 border-t border-trait/20 pt-3">
                   <h3 className="text-xl">{action.libelle}</h3>
                   <p className="text-sm">{action.description}</p>
+                  {action.portee === "poste" && (
+                    <Select id={`poste-${action.id}`} label="Poste concerné" value={cibles[action.id] ?? ""} onChange={(e) => setCibles((p) => ({ ...p, [action.id]: e.target.value }))}>
+                      <option value="">Choisir un poste…</option>
+                      {postes.map((p) => <option key={p} value={p}>{p}</option>)}
+                    </Select>
+                  )}
                   <ZoneTexte id={`consigne-${action.id}`} label="Consignes (facultatif)" placeholder={action.aide} maxLength={800} rows={2}
                     value={consignes[action.id] ?? ""} onChange={(e) => setConsignes((p) => ({ ...p, [action.id]: e.target.value }))} />
                   <Button type="button" className="self-start" disabled={s?.etat === "attente" || s?.etat === "enCours"} onClick={() => preparer(action.id)}>
@@ -108,6 +117,25 @@ export function Agents({ evenements, lignes, visibles, initial }: { evenements: 
                         <p><strong>{l.titre}</strong> {l.organisme && <Badge>{l.organisme}</Badge>}</p>
                         <p>Montant demandé : {l.montant.toLocaleString("fr-FR")} €</p>
                         <p className="whitespace-pre-wrap rounded-bouton bg-sable/50 p-3 text-sm">{l.dossier}</p>
+                      </div>
+                    )}
+                    {l?.action === "resume" && (
+                      <div className="flex flex-col gap-2 break-words">
+                        <p className="font-semibold">{l.titre}</p>
+                        <p className="whitespace-pre-wrap rounded-bouton bg-sable/50 p-3 text-sm">{l.bilan}</p>
+                        {l.vigilance.length > 0 && <div><p className="font-semibold">Points de vigilance</p><ul className="list-disc pl-5 text-sm">{l.vigilance.map((v, i) => <li key={i}>{v}</li>)}</ul></div>}
+                        {l.priorites.length > 0 && <div><p className="font-semibold">Priorités</p><ul className="list-disc pl-5 text-sm">{l.priorites.map((v, i) => <li key={i}>{v}</li>)}</ul></div>}
+                        <Button type="button" variant="secondaire" className="self-start" onClick={() => copier("resume", texteResume(l))}>
+                          {copie === "resume" ? "Copié" : "Copier le résumé"}
+                        </Button>
+                      </div>
+                    )}
+                    {l?.action === "passation" && (
+                      <div className="flex flex-col gap-2 break-words">
+                        <p className="font-semibold">{l.poste}</p>
+                        <p className="whitespace-pre-wrap rounded-bouton bg-sable/50 p-3 text-sm">{l.resume}</p>
+                        <ul className="list-disc pl-5 text-sm">{l.taches.map((t, i) => <li key={i}>{t.echeance ? `${t.echeance.split("-").reverse().join("/")} : ` : ""}{t.titre}</li>)}</ul>
+                        {l.contacts.length > 0 && <p className="text-sm"><strong>À transmettre :</strong> {l.contacts.join(" · ")}</p>}
                       </div>
                     )}
                     {l?.action === "tarifs" && (
@@ -147,7 +175,7 @@ export function Agents({ evenements, lignes, visibles, initial }: { evenements: 
                         </Button>
                       </div>
                     )}
-                    {l && l.action !== "post" && l.action !== "sponsoring" && s?.etat !== "fini" && (
+                    {l && l.action !== "post" && l.action !== "sponsoring" && l.action !== "resume" && s?.etat !== "fini" && (
                       <div className="mt-2 flex gap-2">
                         <Button type="button" disabled={s?.etat === "enCours"} onClick={() => confirmer(action.id, l)}>
                           {s?.etat === "enCours" ? "Création…" : "Confirmer"}

@@ -70,8 +70,26 @@ test("postes en cours et agents visibles", () => {
   ];
   assert.deepEqual(postesDe(mandats, "Hugo Martin", "2026-12-08"), ["Trésorier"]);
   assert.deepEqual(agentsPourPostes(["Trésorier"]), ["tresorier"]);
-  assert.deepEqual(agentsPourPostes(["Responsable communication", "Secrétaire"]), ["communication", "secretaire"]);
+  assert.deepEqual(agentsPourPostes(["Responsable communication", "Secrétaire"]), ["communication", "secretaire", "passation"]);
   assert.equal(agentsPourPostes(["Président"]), null);
   assert.equal(agentsPourPostes([]), null);
   assert.equal(agentsPourPostes(["Mascotte"]), null);
+});
+
+test("résumé et passation : champs obligatoires, listes bornées", () => {
+  assert.equal(validerLivrable("resume", { titre: "x" }), null);
+  const r = validerLivrable("resume", { bilan: "Bonne semaine", vigilance: ["a", " ", 3], priorites: ["b"] });
+  assert.ok(r && r.action === "resume");
+  assert.equal(r.titre, "Résumé de la semaine");
+  assert.deepEqual(r.vigilance, ["a"]);
+  assert.equal(validerLivrable("passation", { poste: "Trésorier" }), null);
+  const p = validerLivrable("passation", { poste: "Trésorier", resume: "r", taches: [{ titre: "Transférer la banque", echeance: "2027-01-10" }, { titre: "" }], contacts: ["Banque"] });
+  assert.ok(p && p.action === "passation");
+  assert.deepEqual(p.taches, [{ titre: "Transférer la banque", echeance: "2027-01-10" }]);
+});
+
+test("direction voit tous les agents ; chaque action est portée par un agent", () => {
+  assert.equal(agentsPourPostes(["Vice-président"]), null);
+  assert.equal(agentDe("resume")?.id, "president");
+  assert.equal(agentDe("passation")?.id, "passation");
 });

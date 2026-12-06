@@ -13,10 +13,11 @@ function extraireJson(brut: string): Record<string, unknown> | null {
   }
 }
 
-export type AgentId = "tresorier" | "communication" | "secretaire" | "organisation" | "partenariats";
-export type ActionAgentId = "subvention" | "billetterie" | "tarifs" | "post" | "reunion" | "retroplanning" | "sponsoring";
+export type AgentId = "tresorier" | "communication" | "secretaire" | "organisation" | "partenariats" | "president" | "passation";
+export type ActionAgentId = "resume" | "passation" | "subvention" | "billetterie" | "tarifs" | "post" | "reunion" | "retroplanning" | "sponsoring";
 
-export type ActionAgent = { id: ActionAgentId; libelle: string; description: string; aide: string };
+/** `portee` : « evenement » (défaut) travaille sur un événement choisi ; « asso » sur toute l'asso ; « poste » sur un poste choisi dans la liste des mandats. */
+export type ActionAgent = { id: ActionAgentId; libelle: string; description: string; aide: string; portee?: "evenement" | "asso" | "poste" };
 export type Agent = { id: AgentId; nom: string; poste: string; description: string; actions: ActionAgent[] };
 
 export const AGENTS: Agent[] = [
@@ -53,6 +54,20 @@ export const AGENTS: Agent[] = [
     actions: [{ id: "retroplanning", libelle: "Rétroplanning", description: "Crée les tâches à faire, datées avant l'événement.", aide: "Contraintes, équipe disponible…" }],
   },
   {
+    id: "president",
+    nom: "Agent président",
+    poste: "Président",
+    description: "Garde une vue d'ensemble de l'asso.",
+    actions: [{ id: "resume", libelle: "Résumé de la semaine", description: "Bilan, points de vigilance et priorités à partir des données de l'asso.", aide: "Sujet à mettre en avant, ton…", portee: "asso" }],
+  },
+  {
+    id: "passation",
+    nom: "Agent passation",
+    poste: "Passation",
+    description: "Prépare la transmission d'un poste qui change.",
+    actions: [{ id: "passation", libelle: "Dossier de passation", description: "Résumé du poste, choses à finir et tâches de transmission.", aide: "Ce que le successeur doit absolument savoir…", portee: "poste" }],
+  },
+  {
     id: "partenariats",
     nom: "Agent partenariats",
     poste: "Responsable partenariats",
@@ -70,7 +85,9 @@ export type Livrable =
   | { action: "post"; legende: string; hashtags: string[]; visuel: string }
   | { action: "reunion"; titre: string; debut: string; lieu: string; points: { titre: string; minutes: number | null }[] }
   | { action: "retroplanning"; taches: { titre: string; echeance: string | null }[] }
-  | { action: "sponsoring"; objet: string; corps: string };
+  | { action: "sponsoring"; objet: string; corps: string }
+  | { action: "resume"; titre: string; bilan: string; vigilance: string[]; priorites: string[] }
+  | { action: "passation"; poste: string; resume: string; taches: { titre: string; echeance: string | null }[]; contacts: string[] };
 
 const FORMES: Record<ActionAgentId, string> = {
   subvention: '{"titre": string, "organisme": string, "montant": nombre en euros, "dossier": string}',
@@ -80,6 +97,8 @@ const FORMES: Record<ActionAgentId, string> = {
   reunion: '{"titre": string, "debut": "AAAA-MM-JJTHH:mm", "lieu": string, "points": [{"titre": string, "minutes": entier ou 0}]}',
   retroplanning: '{"taches": [{"titre": string, "echeance": "AAAA-MM-JJ"}]}',
   sponsoring: '{"objet": string, "corps": string}',
+  resume: '{"titre": string, "bilan": string, "vigilance": [string], "priorites": [string]}',
+  passation: '{"poste": string, "resume": string, "taches": [{"titre": string, "echeance": "AAAA-MM-JJ" ou ""}], "contacts": [string]}',
 };
 const ROLES: Record<ActionAgentId, string> = {
   subvention:
@@ -88,6 +107,8 @@ const ROLES: Record<ActionAgentId, string> = {
   billetterie: "Tu es le trésorier d'une association étudiante. Propose une capacité réaliste pour la billetterie et justifie-la en une phrase.",
   reunion: "Tu es le secrétaire d'une association étudiante. Propose une réunion de préparation avant l'événement (date et heure réalistes, avant l'événement) avec 3 à 6 points d'ordre du jour chronométrés.",
   retroplanning: "Tu es le responsable événements d'une association étudiante. Découpe la préparation en 6 à 12 tâches concrètes, chacune avec une échéance entre aujourd'hui et le jour de l'événement.",
+  resume: "Tu es le président d'une association étudiante. À partir des données fournies, rédige le résumé de la semaine : un bilan de 4 phrases maximum, 2 à 5 points de vigilance (retards, échéances, notes de frais en attente) et 3 priorités pour la semaine à venir. Appuie-toi uniquement sur les données.",
+  passation: "Tu prépares la passation d'un poste dans une association étudiante. À partir des données fournies, rédige un résumé du poste (5 phrases maximum : rôle, état actuel, dossiers en cours), 4 à 8 tâches de transmission concrètes (avec échéance dans le mois qui suit si pertinent), et la liste des contacts ou accès à transmettre (uniquement ceux évoqués dans les données ou les consignes).",
   sponsoring: "Tu es le responsable partenariats d'une association étudiante. Rédige un mail de demande de partenariat (objet + corps, 1200 caractères maximum, poli, concret, avec des contreparties plausibles à confirmer). Signe du nom de l'association.",
   post: "Tu es le responsable communication d'une association étudiante. Écris une légende Instagram engageante (émojis modérés, appel à l'action, infos pratiques), 5 à 10 hashtags, et décris en une phrase le visuel à créer.",
 };
@@ -123,6 +144,24 @@ export function validerLivrable(action: string, o: Record<string, unknown>): Liv
         : [];
     });
     return tarifs.length ? { action, tarifs: tarifs.slice(0, 6), explication: chaine(o.explication, 500) } : null;
+  }
+  if (action === "resume") {
+    const titre = chaine(o.titre, 200) || "Résumé de la semaine";
+    const bilan = chaine(o.bilan, 1500);
+    const liste = (v: unknown, n: number) => (Array.isArray(v) ? v : []).flatMap((x) => (typeof x === "string" && x.trim() ? [x.trim().slice(0, 300)] : [])).slice(0, n);
+    return bilan ? { action, titre, bilan, vigilance: liste(o.vigilance, 6), priorites: liste(o.priorites, 6) } : null;
+  }
+  if (action === "passation") {
+    const poste = chaine(o.poste, 100);
+    const resume = chaine(o.resume, 1500);
+    const taches = (Array.isArray(o.taches) ? o.taches : []).flatMap((t) => {
+      const r = t as Record<string, unknown>;
+      const titre = chaine(r?.titre, 200);
+      const e = chaine(r?.echeance, 10);
+      return titre ? [{ titre, echeance: /^\d{4}-\d{2}-\d{2}$/.test(e) ? e : null }] : [];
+    });
+    const contacts = (Array.isArray(o.contacts) ? o.contacts : []).flatMap((x) => (typeof x === "string" && x.trim() ? [x.trim().slice(0, 200)] : [])).slice(0, 10);
+    return poste && resume ? { action, poste, resume, taches: taches.slice(0, 10), contacts } : null;
   }
   if (action === "post") {
     const legende = chaine(o.legende, 2200);
@@ -178,6 +217,8 @@ const POSTES: Record<AgentId, RegExp> = {
   secretaire: /secretaire/,
   organisation: /evenement|organisation|logistique|animation|soiree/,
   partenariats: /partenar|sponsor/,
+  president: /president/,
+  passation: /president|secretaire/,
 };
 const DIRECTION = /president|direction|\bchef\b/;
 
@@ -207,6 +248,10 @@ export function agentsPourPostes(postes: string[]): AgentId[] | null {
   return ids.length ? ids : null;
 }
 
+/** Texte du résumé, prêt à coller dans une annonce ou un mail. */
+export const texteResume = (l: Extract<Livrable, { action: "resume" }>) =>
+  `${l.titre}\n\n${l.bilan}${l.vigilance.length ? `\n\nPoints de vigilance :\n${l.vigilance.map((v) => `- ${v}`).join("\n")}` : ""}${l.priorites.length ? `\n\nPriorités :\n${l.priorites.map((v) => `- ${v}`).join("\n")}` : ""}`;
+
 /** Libellé d'une action dans l'historique (agents et cartes @ de l'assistant). */
 export const LIBELLE_ACTION: Record<string, string> = {
   subvention: "Demande de subvention",
@@ -216,6 +261,8 @@ export const LIBELLE_ACTION: Record<string, string> = {
   retroplanning: "Rétroplanning",
   sponsoring: "Mail de sponsoring",
   tarifs: "Tarifs de billetterie",
+  resume: "Résumé de la semaine",
+  passation: "Dossier de passation",
   tache: "Tâche",
   annonce: "Annonce",
 };
