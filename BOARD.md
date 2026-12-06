@@ -292,3 +292,4 @@
 [12:02] Gin_Thomas: T264 fait : accueil personnalisable à la souris (GrilleAccueil, enregistrerAccueil), tuiles taches/reunions ajoutées | utilise: TUILES dans src/lib/accueil/tuiles.ts pour ajouter une tuile | à faire par un autre: rien
 [12:03] Anoelle: T183 fait : co-organisation d'un événement | utilise: gereEvenement({id, asso_id}) et membreEvenement, SQL gere_evenement() | à faire par un autre: chef, appliquer 20261208190000 après 180000
 [12:09] Gin_Thomas: T240 fait : connexion + /fonctionnalités en direction claire (le reste suivait déjà les jetons T239) | utilise: rien | à faire par un autre: rien
+[12:12] Anoelle: T195 fait : préférences de notification par membre | utilise: /notifications/preferences, filtrerParPreferences dans lib/notifications/categories | à faire par un autre: chef, appliquer 20261208200000
