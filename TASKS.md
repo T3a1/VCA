@@ -232,7 +232,7 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [r] T229 | P1 Assistant partout : bulle sur chaque page avec questions suggérées selon l'écran | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/bulle | dep: -
 - [r] T230 | P1 Contacts clés : annuaire extrait de la mémoire, validé par le bureau, appel et mail en un clic | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/contacts | dep: -
 - [ ] T231 | P2 Guide de passation en mode présentation plein écran, au clavier | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/presentation | dep: -
-- [r] T232 | P0 Score de passation : jauge de ce qui manque (accès sans repreneur, obligations, fiches vides) avec correction en un clic | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/score | dep: T212
+- [x] T232 | P0 Score de passation : jauge de ce qui manque (accès sans repreneur, obligations, fiches vides) avec correction en un clic | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/passation/score | dep: T212
 - [x] T233 | P0 Modules (1/5) : registre des modules (id, nom, icône, routes, rôles, description) et classement du socle | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/lib/modules | dep: -
 - [x] T234 | P0 Modules (2/5) : table des modules installés par asso avec RLS ; nouvelle asso = socle seul (base vide), assos existantes gardent tout | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: supabase/migrations | dep: T233
 - [x] T235 | P0 Modules (3/5) : store /modules façon Odoo, cartes par catégorie, installer et retirer (bureau) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/modules | dep: T234
