@@ -39,6 +39,7 @@ export const MODULES: Module[] = [
   { id: "cloud", nom: "Cloud", description: "Documents classés par poste, masqués à l'import.", icone: "dossier", categorie: "socle", routes: ["/cloud"] },
   { id: "annonces", nom: "Annonces", description: "Les messages de l’espace à toutes les assos.", icone: "megaphone", categorie: "socle", routes: ["/annonces"] },
   { id: "aide", nom: "Aide", description: "Prendre en main l'application.", icone: "livre", categorie: "socle", routes: ["/aide"] },
+  { id: "options", nom: "Options", description: "Affichage, langue et accessibilité.", icone: "reglage", categorie: "socle", routes: ["/options"] },
   { id: "modules", nom: "Modules", description: "Le store : installer ou retirer des modules.", icone: "reglage", categorie: "socle", routes: ["/modules"] },
 
   // Mémoire et transmission
@@ -91,7 +92,7 @@ export function modulesVisibles(role: string, installes: Iterable<string> | null
 
 /** Modules qui sortent du menu : Recherche et Notifications vivent dans l'en-tête, Modules et Aide en bas. */
 const EN_ENTETE = new Set(["recherche", "notifications"]);
-const EN_BAS = ["modules", "aide"];
+const EN_BAS = ["modules", "options", "aide"];
 
 const lien = (m: Module, masque = false): LienNav => ({
   masque,

@@ -4,6 +4,7 @@ import "@fontsource/open-sauce-one/400.css";
 import "@fontsource/open-sauce-one/600.css";
 import "./globals.css";
 import { langue } from "@/i18n/serveur";
+import { SCRIPT_OPTIONS } from "@/lib/options";
 import { EnregistrerServiceWorker } from "./hors-ligne/Enregistrer";
 
 const oswald = Oswald({ subsets: ["latin"], variable: "--font-oswald" });
@@ -26,8 +27,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang={await langue()} className={oswald.variable} suppressHydrationWarning>
       <head>
-        {/* Applique le thème choisi avant le premier affichage (évite un flash clair). */}
-        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("theme")==="sombre")document.documentElement.dataset.theme="sombre"}catch(e){}' }} />
+        {/* Applique les options (thème, texte, animations, contraste) avant le premier affichage. */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_OPTIONS }} />
       </head>
       <body className="min-h-screen antialiased">
         {children}
