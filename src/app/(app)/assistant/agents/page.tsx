@@ -8,8 +8,8 @@ import { agentsPourPostes, postesDe } from "@/lib/agents";
 import Link from "next/link";
 import { Agents, type LigneJournal } from "./Agents";
 
-export default async function PageAgents({ searchParams }: { searchParams: Promise<{ tous?: string }> }) {
-  const { tous } = await searchParams;
+export default async function PageAgents({ searchParams }: { searchParams: Promise<{ tous?: string; evenement?: string }> }) {
+  const { tous, evenement } = await searchParams;
   const asso = await getAssoActive();
   const m = await requireMember(asso?.id);
   const permis = !!asso && (m.role === "bureau" || m.role === "admin_espace");
@@ -58,7 +58,7 @@ export default async function PageAgents({ searchParams }: { searchParams: Promi
               </Link>
             </p>
           )}
-          <Agents visibles={visibles} evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} lignes={(lignes ?? []) as LigneJournal[]} />
+          <Agents visibles={visibles} initial={evenement} evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} lignes={(lignes ?? []) as LigneJournal[]} />
         </>
       )}
     </>
