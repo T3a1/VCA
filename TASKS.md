@@ -288,3 +288,4 @@ Format : - [ ] ID | titre | pour: pseudo ou - | modèle: haiku/sonnet/opus | ski
 - [x] T285 | P2 Options : notifications, raccourcis clavier, accessibilité (dyslexie, interligne, liens soulignés), accueil (réinitialiser), compte et données (export, suppression) | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/app/(app)/options | dep: T284
 - [x] T287 | P1 Version mobile : menu en feuille plein écran (plus de menu en double), barre basse, en-tête compact, titres et cartes adaptés | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src/components/ui | dep: -
 - [x] T288 | P2 Documentation : README sommaire + docs détaillées avec captures et charte | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: docs | dep: -
+- [ ] T289 | P2 Finitions : bouton chat mobile, choix d'asso direct, visite guidée une fois, anglais accueil, options en base | pour: Gin_Thomas | modèle: sonnet | skill: - | zone: src | dep: -
