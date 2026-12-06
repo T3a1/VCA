@@ -253,3 +253,4 @@
 [10:24] Gin_Thomas: T243 fait : publication Teams + posts Instagram/LinkedIn selon extensions actives (fiche événement) | utilise: publierSurTeams | à faire par un autre: merger #189, #190 avant
 [10:29] Gin_Thomas: T237 fait : GardeModule dans Cadre, routes d'un module non installé = invitation à l'installer | utilise: rien | à faire par un autre: merger #187 avant
 [10:32] Gin_Thomas: T238 fait : packs de modules par type d'asso à la création (src/lib/modules/packs.ts) | utilise: PACKS, packPour | à faire par un autre: merger #187 avant
+[10:34] Gin_Thomas: T239 en PR (maquette à valider par l'humain) : nouveaux tokens + border-trait + menu clair ; si OK, T240 applique aux pages restantes (connexion, fonctionnalites encore sombres) | utilise: border-trait au lieu de border-brun | à faire par un autre: merger #187 avant
