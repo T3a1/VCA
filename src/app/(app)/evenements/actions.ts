@@ -8,7 +8,7 @@ import { lireSecret } from "@/lib/extensions/serveur";
 import { creerEvenementProgramme, envoyerMessage, publicationManquantes, webhookAsso } from "@/lib/discord";
 import { createClient } from "@/lib/supabase/server";
 import { formaterPeriode, isoVersParis, parisVersIso } from "./dates";
-import { gereEvenement, lireEvenement } from "./donnees";
+import { gereEvenement, lireEvenement, membreEvenement } from "./donnees";
 import { copierPreparation } from "./duplication";
 
 export type EtatCreation = {
@@ -36,8 +36,9 @@ export async function enregistrerEvenement(_etat: EtatCreation, formData: FormDa
   const source = !id && champ("source") ? await lireEvenement(champ("source")) : null;
   if (!id && champ("source") && !source) return echec("droits");
   const assoId = existant?.asso_id ?? source?.asso_id ?? champ("asso_id");
-  const membre = await requireMember(assoId);
-  if (!(await gereEvenement({ asso_id: assoId }))) return echec("droits");
+  // Un co-organisateur modifie l'événement depuis sa propre asso.
+  const membre = (existant && (await membreEvenement(existant))) || (await requireMember(assoId));
+  if (!(await gereEvenement({ id: existant?.id, asso_id: assoId }))) return echec("droits");
 
   const titre = champ("titre");
   const debut = parisVersIso(champ("debut"));

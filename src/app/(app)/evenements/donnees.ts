@@ -54,8 +54,27 @@ export async function membreActif() {
   return requireMember((await getAssoActive())?.id);
 }
 
-/** Droit de gestion jugé sur l'asso de l'événement, quelle que soit l'asso active. */
-export async function gereEvenement(e: { asso_id: string }): Promise<boolean> {
-  const membre = await getCurrentMember(e.asso_id);
-  return !!membre && peutGerer(membre);
+/** Asso porteuse puis co-organisatrices (table absente avant la migration : porteuse seule). */
+export async function assosDeLEvenement(e: { id?: string; asso_id: string }): Promise<string[]> {
+  if (!e.id) return [e.asso_id];
+  const { data } = await (await createClient()).from("evenement_coorganisateurs").select("asso_id").eq("evenement_id", e.id);
+  return [e.asso_id, ...(data ?? []).map((c) => c.asso_id as string)];
+}
+
+/** Membre connecté dans l'une des assos de l'événement, la porteuse d'abord. */
+export async function membreEvenement(e: { id?: string; asso_id: string }): Promise<CurrentMember | null> {
+  for (const asso of await assosDeLEvenement(e)) {
+    const membre = await getCurrentMember(asso);
+    if (membre) return membre;
+  }
+  return null;
+}
+
+/** Droit de gestion : bureau de l'asso porteuse ou d'une co-organisatrice, quelle que soit l'asso active. */
+export async function gereEvenement(e: { id?: string; asso_id: string }): Promise<boolean> {
+  for (const asso of await assosDeLEvenement(e)) {
+    const membre = await getCurrentMember(asso);
+    if (membre && peutGerer(membre)) return true;
+  }
+  return false;
 }

@@ -1,7 +1,7 @@
 import { Alerte, Badge, Button, Card, Input } from "@/components/ui";
-import { getCurrentMember } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { formaterPeriode, isoVersParis } from "../../dates";
+import { membreEvenement } from "../../donnees";
 import { ajouterCreneau, desinscrire, retirerCreneau, sInscrire } from "./actions";
 
 type Props = { evenement: { id: string; asso_id: string; debut: string; fin: string }; gere: boolean; etat?: string };
@@ -15,7 +15,7 @@ type Creneau = {
 };
 
 export async function Benevoles({ evenement, gere, etat }: Props) {
-  const membre = await getCurrentMember(evenement.asso_id);
+  const membre = await membreEvenement(evenement);
   if (!membre) return null; // organisation interne à l'asso
   const supabase = await createClient();
   const { data, error } = await supabase

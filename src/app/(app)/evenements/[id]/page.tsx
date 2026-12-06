@@ -13,6 +13,7 @@ import { PostsSociaux } from "./PostsSociaux";
 import { LiensAgenda } from "../../calendrier/ical/LiensAgenda";
 import { Checklist } from "./checklist/Checklist";
 import { Benevoles } from "./benevoles/Benevoles";
+import { Coorganisation } from "./coorga/Coorganisation";
 import { Lecons } from "./Lecons";
 
 const retours: Record<string, { ton: "succes" | "erreur" | "info"; texte: string }> = {
@@ -35,12 +36,12 @@ export default async function PageEvenement({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ teams?: string; discord?: string; erreur?: string; checklist?: string; benevoles?: string }>;
+  searchParams: Promise<{ teams?: string; discord?: string; erreur?: string; checklist?: string; benevoles?: string; coorga?: string }>;
 }) {
   await requireMember();
   const evenement = await lireEvenement((await params).id);
   if (!evenement) notFound();
-  const { teams, discord, erreur, checklist, benevoles } = await searchParams;
+  const { teams, discord, erreur, checklist, benevoles, coorga } = await searchParams;
   const gere = await gereEvenement(evenement);
   const actifs = gere ? (await extensionsDeLAsso(evenement.asso_id).catch(() => [])).filter((e) => e.actif).map((e) => e.id) : [];
   const publie = evenement.discord_message_id && evenement.discord_event_id;
@@ -69,6 +70,7 @@ export default async function PageEvenement({
       <Link href={`/evenements/affiche/${evenement.id}`} className="font-semibold text-terracotta underline">
         Affiche de l&apos;événement
       </Link>
+      <Coorganisation evenement={evenement} echec={coorga === "echec"} />
       <Checklist evenementId={evenement.id} assoId={evenement.asso_id} gere={gere} echec={checklist === "echec"} />
       <Benevoles evenement={evenement} gere={gere} etat={benevoles} />
       {discord && retours[discord] && <Alerte ton={retours[discord].ton}>{retours[discord].texte}</Alerte>}
