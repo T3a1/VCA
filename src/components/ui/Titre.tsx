@@ -17,7 +17,7 @@ export function Titre({
     <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
       <div className="flex min-w-0 items-center gap-3">
         {icone && (
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-carte border border-brun bg-moutarde shadow-carte">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-carte border border-trait bg-moutarde shadow-carte">
             <Icone nom={icone} className="size-6" />
           </span>
         )}

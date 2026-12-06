@@ -38,7 +38,7 @@ export default async function Decisions() {
           Aucune décision trouvée : ajoute des comptes rendus d'assemblée générale dans le cloud pour alimenter la frise.
         </EtatVide>
       )}
-      <div className="flex max-w-3xl flex-col gap-8 border-l-2 border-brun pl-6">
+      <div className="flex max-w-3xl flex-col gap-8 border-l-2 border-trait pl-6">
         {annees.map((annee) => (
           <section key={annee}>
             <h2 className="mb-3 text-3xl">{annee}</h2>

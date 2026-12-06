@@ -15,7 +15,7 @@ export function Preparation({ prep, finMandat }: { prep: Prep; finMandat?: numbe
         aria-valuemax={100}
         aria-valuenow={prep.score}
         aria-valuetext={`${prep.score} %`}
-        className="h-4 overflow-hidden rounded-full border border-brun bg-papier"
+        className="h-4 overflow-hidden rounded-full border border-trait bg-papier"
       >
         <span className="block h-full bg-sauge transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${prep.score}%` }} />
       </div>

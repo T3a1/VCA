@@ -12,7 +12,7 @@ export default function PageIntrouvable() {
       <p>Cette page n&apos;existe pas ou a changé d&apos;adresse.</p>
       <Link
         href="/"
-        className="rounded-bouton border border-brun bg-terracotta px-5 py-3 font-semibold text-papier shadow-carte hover:brightness-110"
+        className="rounded-bouton border border-trait bg-terracotta px-5 py-3 font-semibold text-papier shadow-carte hover:brightness-110"
       >
         Retour à l&apos;accueil
       </Link>

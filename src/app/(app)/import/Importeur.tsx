@@ -55,7 +55,7 @@ export function Importeur({ type, retour }: { type: TypeImport; retour: string }
           <p>
             {apercu.valides} ligne(s) valide(s), {apercu.lignes.length - apercu.valides} invalide(s) (ignorées à l’import).
           </p>
-          <div className="overflow-x-auto rounded-bouton border border-brun">
+          <div className="overflow-x-auto rounded-bouton border border-trait">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">Aperçu des lignes du fichier</caption>
               <thead className="bg-papier">
@@ -67,7 +67,7 @@ export function Importeur({ type, retour }: { type: TypeImport; retour: string }
               </thead>
               <tbody>
                 {apercu.lignes.map((l) => (
-                  <tr key={l.numero} className="border-t border-brun">
+                  <tr key={l.numero} className="border-t border-trait">
                     <td className="px-3 py-2">{l.numero}</td>
                     <td className="break-all px-3 py-2">{l.cellules.join(" · ")}</td>
                     <td className={`px-3 py-2 font-semibold ${l.erreur ? "text-terracotta" : ""}`}>{l.erreur ?? "Valide"}</td>

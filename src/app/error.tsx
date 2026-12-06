@@ -18,7 +18,7 @@ export default function Erreur({ error, reset }: { error: Error & { digest?: str
       )}
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button onClick={reset}>Réessayer</Button>
-        <Link href="/" className="rounded-bouton border border-brun bg-papier px-4 py-2 font-semibold hover:bg-sable">
+        <Link href="/" className="rounded-bouton border border-trait bg-papier px-4 py-2 font-semibold hover:bg-sable">
           Retour à l&apos;accueil
         </Link>
       </div>

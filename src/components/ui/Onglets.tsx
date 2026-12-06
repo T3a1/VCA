@@ -11,14 +11,14 @@ export function Onglets({
   label: string;
 }) {
   return (
-    <nav aria-label={label} className="mb-4 flex gap-2 overflow-x-auto border-b border-brun pb-2">
+    <nav aria-label={label} className="mb-4 flex gap-2 overflow-x-auto border-b border-trait pb-2">
       {onglets.map((o) => (
         <Link
           key={o.href}
           href={o.href}
           aria-current={o.href === actif ? "page" : undefined}
           className={`shrink-0 rounded-bouton border px-3 py-1.5 font-semibold ${
-            o.href === actif ? "border-brun bg-moutarde" : "border-transparent hover:bg-sable"
+            o.href === actif ? "border-trait bg-moutarde" : "border-transparent hover:bg-sable"
           }`}
         >
           {o.label}

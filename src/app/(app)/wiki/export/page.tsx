@@ -20,7 +20,7 @@ export default async function ExportWiki() {
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
         <p>Le PDF passe par la boîte d'impression de ton navigateur ; le Markdown se télécharge.</p>
         <div className="flex gap-2">
-          <a href="/wiki/export/markdown" download className="inline-flex items-center rounded-bouton border border-brun bg-papier px-4 py-2 font-semibold hover:bg-sable">
+          <a href="/wiki/export/markdown" download className="inline-flex items-center rounded-bouton border border-trait bg-papier px-4 py-2 font-semibold hover:bg-sable">
             Télécharger en Markdown
           </a>
           <Imprimer />
@@ -43,7 +43,7 @@ export default async function ExportWiki() {
         const liste = fiches.filter((f) => f.categorie === cle);
         if (!liste.length) return null;
         return (
-          <section key={cle} className="flex flex-col gap-4 border-t border-brun pt-4">
+          <section key={cle} className="flex flex-col gap-4 border-t border-trait pt-4">
             <h2 className="text-3xl text-terracotta">{label}</h2>
             {liste.map((f) => (
               <article key={f.id} className="break-inside-avoid">

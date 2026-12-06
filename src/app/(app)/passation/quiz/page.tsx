@@ -39,7 +39,7 @@ export default async function PageQuiz({ searchParams }: { searchParams: Promise
               key={p.cle}
               href={`/passation/quiz?poste=${p.cle}`}
               aria-current={p.cle === choisi?.cle ? "page" : undefined}
-              className={`rounded-bouton border px-3 py-1.5 font-semibold ${p.cle === choisi?.cle ? "border-brun bg-moutarde" : "border-brun/40 hover:bg-sable"}`}
+              className={`rounded-bouton border px-3 py-1.5 font-semibold ${p.cle === choisi?.cle ? "border-trait bg-moutarde" : "border-trait/40 hover:bg-sable"}`}
             >
               {p.label}
             </Link>

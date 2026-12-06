@@ -38,7 +38,7 @@ export default async function PagePublique({ params }: Props) {
       </Card>
       {Date.parse(e.fin) <= Date.now() && <p className="font-semibold">Cet événement est terminé.</p>}
       {e.inscriptions && (
-        <Link href={`/inscription/e/${id}`} className="self-start rounded-bouton border border-brun bg-terracotta px-4 py-2 font-semibold text-papier">
+        <Link href={`/inscription/e/${id}`} className="self-start rounded-bouton border border-trait bg-terracotta px-4 py-2 font-semibold text-papier">
           S&apos;inscrire
         </Link>
       )}

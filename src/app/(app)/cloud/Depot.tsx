@@ -158,7 +158,7 @@ export function Depot({
         </div>
       )}
 
-      <label className="flex cursor-pointer flex-col items-center gap-1 rounded-bouton border-2 border-dashed border-brun p-4 text-center focus-within:outline-2 focus-within:outline-terracotta hover:bg-sable">
+      <label className="flex cursor-pointer flex-col items-center gap-1 rounded-bouton border-2 border-dashed border-trait p-4 text-center focus-within:outline-2 focus-within:outline-terracotta hover:bg-sable">
         <span className="font-semibold">Glisse des fichiers n’importe où, ou clique pour les choisir</span>
         <span className="text-sm">PDF, DOCX, MD, TXT, mails .eml, Discord · 4 Mo par fichier · ou un ZIP de ton drive ou de Slack (50 Mo)</span>
         <input

@@ -148,7 +148,7 @@ export default async function Dashboard({ params }: { params: Promise<{ espace: 
                   {nd} doc(s) · {evts} événement(s) · {recent} sur 30 j
                 </span>
               </div>
-              <div className="mt-1 h-3 rounded-full border-2 border-brun bg-papier">
+              <div className="mt-1 h-3 rounded-full border-2 border-trait bg-papier">
                 <div className="h-full rounded-full bg-terracotta" style={{ width: `${(recent / maxActivite) * 100}%` }} />
               </div>
             </li>

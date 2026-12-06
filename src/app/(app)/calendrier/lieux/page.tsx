@@ -38,7 +38,7 @@ export default async function PageLieux({ searchParams }: { searchParams: Promis
             <h2 className="break-words text-2xl">{l.nom}</h2>
             {l.capacite && <p className="text-sm">{l.capacite} places</p>}
             {siennes.length === 0 && <p>Libre, aucune réservation à venir.</p>}
-            <ul className="flex flex-col divide-y divide-brun/30">
+            <ul className="flex flex-col divide-y divide-trait/30">
               {siennes.map((r) => (
                 <li key={r.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <div className="min-w-0">

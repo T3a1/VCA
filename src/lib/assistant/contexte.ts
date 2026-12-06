@@ -6,7 +6,7 @@ import type { ContexteAsso } from "./suggestions";
 
 /** Lit le contenu réel de l'asso pour adapter les questions suggérées ; tout échec donne un contexte vide. */
 export async function chargerContexte(membre: CurrentMember): Promise<ContexteAsso> {
-  const vide: ContexteAsso = { role: membre.role, obligationsEnRetard: [], postesAnciens: [], dernierEvenement: null, evenementAVenir: false };
+  const vide: ContexteAsso = { role: membre.role, poste: membre.poste, obligationsEnRetard: [], postesAnciens: [], dernierEvenement: null, evenementAVenir: false };
   if (!membre.assoId) return vide;
   const supabase = await createClient();
   const maintenant = new Date().toISOString();

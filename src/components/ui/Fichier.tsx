@@ -11,7 +11,7 @@ export function Fichier({
     <input
       id={id}
       type="file"
-      className={`w-full rounded-bouton border border-brun bg-papier px-3 py-2 text-sm file:mr-3 file:cursor-pointer file:rounded-bouton file:border-0 file:bg-terracotta file:px-3 file:py-1 file:font-semibold file:text-papier focus-visible:outline-3 focus-visible:outline-terracotta ${className}`}
+      className={`w-full rounded-bouton border border-trait bg-papier px-3 py-2 text-sm file:mr-3 file:cursor-pointer file:rounded-bouton file:border-0 file:bg-terracotta file:px-3 file:py-1 file:font-semibold file:text-papier focus-visible:outline-3 focus-visible:outline-terracotta ${className}`}
       {...props}
     />
   );

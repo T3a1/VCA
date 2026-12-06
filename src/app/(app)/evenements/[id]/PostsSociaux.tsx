@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Alerte, Button, Card, ZoneTexte } from "@/components/ui";
 import { genererPosts, type Posts } from "../posts";
@@ -52,11 +53,22 @@ function Post({ nom, initial, url }: { nom: string; initial: string; url: (t: st
   );
 }
 
-export function PostsSociaux({ evenementId }: { evenementId: string }) {
+/** `services` : extensions actives de l'asso ; seuls Instagram et LinkedIn branchés reçoivent leur texte. */
+export function PostsSociaux({ evenementId, services }: { evenementId: string; services: string[] }) {
+  const choisis = reseaux.filter((r) => services.includes(r.cle));
   const [posts, generer, enCours] = useActionState<Posts>(
     () => genererPosts(evenementId).catch(() => ({ erreur: "Connexion impossible, réessaie." })),
     {},
   );
+
+  if (choisis.length === 0) {
+    return (
+      <p className="text-sm">
+        Pour préparer des posts Instagram ou LinkedIn, branche-les dans{" "}
+        <Link href="/modules/extensions" className="font-semibold text-terracotta underline">Modules &gt; Extensions</Link>.
+      </p>
+    );
+  }
 
   return (
     <section className="flex flex-col gap-3">
@@ -67,7 +79,7 @@ export function PostsSociaux({ evenementId }: { evenementId: string }) {
         </Button>
       </form>
       {posts.erreur && <Alerte ton="erreur">{posts.erreur}</Alerte>}
-      {reseaux.map((r) => {
+      {choisis.map((r) => {
         const texte = posts[r.cle];
         return texte ? <Post key={r.cle + texte} nom={r.nom} initial={texte} url={r.url} /> : null;
       })}

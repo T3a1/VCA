@@ -50,7 +50,7 @@ export function Formulaire({
           </div>
           <ZoneTexte id="description" name="description" label="Description" defaultValue={v.description} rows={5} />
           {etat.alerte && (
-            <div role="alert" className="flex flex-col gap-2 rounded-carte border border-brun bg-moutarde p-4">
+            <div role="alert" className="flex flex-col gap-2 rounded-carte border border-trait bg-moutarde p-4">
               <strong>Conflit détecté</strong>
               {etat.alerte.messages.map((m) => (
                 <p key={m}>{m}</p>

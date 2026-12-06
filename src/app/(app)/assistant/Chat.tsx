@@ -2,9 +2,11 @@
 
 import { sansMarkdown } from "@/lib/texte";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Badge, Button, Card, Input } from "@/components/ui";
 import type { MemorySource } from "@/lib/ai";
+import { correspond, developper, mentionEnCours, type ActionMention, type EvenementMention } from "@/lib/assistant/mentions";
 import { Dictee } from "./Dictee";
 import { sauvegarderConversation, type EchangeSauve } from "./historique";
 import { Retour } from "./Retour";
@@ -23,13 +25,20 @@ export function Chat({
   conversation,
   historique = false,
   suggestions = SUGGESTIONS_PAR_DEFAUT,
+  evenements = [],
+  actions = [],
 }: {
   questionInitiale?: string;
   conversation?: { id: string; echanges: EchangeSauve[] };
   /** Vrai si la base gère l'historique : sinon la conversation n'est pas enregistrée (comme avant). */
   historique?: boolean;
   suggestions?: string[];
+  /** Événements à venir (cible des #) et actions (cible des @) proposés dans la zone de question. */
+  evenements?: EvenementMention[];
+  actions?: ActionMention[];
 }) {
+  const router = useRouter();
+  const [ouverte, setOuverte] = useState<MemorySource | null>(null);
   const [echanges, setEchanges] = useState<Echange[]>(conversation?.echanges ?? []);
   const [question, setQuestion] = useState(questionInitiale);
   const [attente, setAttente] = useState(false);
@@ -68,7 +77,7 @@ export function Chat({
       const res = await fetch("/api/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, historique }),
+        body: JSON.stringify({ question: developper(q, evenements), historique }),
         signal: controleur.signal,
       });
       if (!res.ok || !res.body) throw new Error("indisponible");
@@ -96,11 +105,40 @@ export function Chat({
     }
   }
 
+  const mention = mentionEnCours(question);
+  const jourCourt = (iso: string) => new Date(iso).toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "Europe/Paris" });
+  const options: { cle: string; titre: string; detail?: string; choisir: () => void }[] = !mention
+    ? []
+    : mention.car === "#"
+      ? evenements
+          .filter((e) => correspond(e.titre, mention.filtre))
+          .slice(0, 6)
+          .map((e) => ({
+            cle: e.id,
+            titre: e.titre,
+            detail: jourCourt(e.debut),
+            choisir: () => setQuestion(`${question.slice(0, mention.debut)}#${e.titre} `),
+          }))
+      : actions
+          .filter((a) => correspond(a.titre, mention.filtre))
+          .map((a) => ({ cle: a.id, titre: a.titre, choisir: () => router.push(a.href) }));
+
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,48rem)_20rem] lg:items-start">
+    <div className="flex min-w-0 flex-col gap-4">
       {echanges.length === 0 && (
         <Card>
-          <p className="mb-3 font-semibold">Essaie par exemple :</p>
+          <p className="mb-3 text-2xl font-titre">Quel événement préparez-vous aujourd&apos;hui ?</p>
+          {evenements.length > 0 && (
+            <div className="mb-4 flex flex-wrap gap-2">
+              {evenements.slice(0, 4).map((e) => (
+                <Button key={e.id} type="button" variant="doux" onClick={() => setQuestion(`Que dois-je préparer pour #${e.titre} ? `)}>
+                  {e.titre}
+                </Button>
+              ))}
+            </div>
+          )}
+          <p className="mb-3 font-semibold">Ou essaie par exemple :</p>
           <div className="flex flex-wrap gap-2">
             {suggestions.map((s) => (
               <Button key={s} type="button" variant="secondaire" disabled={attente} onClick={() => envoyer(null, s)}>
@@ -126,12 +164,17 @@ export function Chat({
                   <Retour question={x.question} reponse={x.reponse?.answer ?? ""} trouve={!!x.reponse?.sources.length} />
                 )}
                 {!!x.reponse?.sources.length && (
-                  <ul className="mt-4 flex flex-col gap-2 border-t border-brun/20 pt-3">
+                  <ul className="mt-4 flex flex-col gap-2 border-t border-trait/20 pt-3">
                     {x.reponse.sources.map((s) => (
                       <li key={s.documentId} className="text-sm">
-                        <Link href={`/cloud?doc=${s.documentId}`} className="underline decoration-moutarde decoration-2">
-                          <Badge>{s.title}</Badge>
-                        </Link>
+                        <button
+                          type="button"
+                          aria-pressed={ouverte?.documentId === s.documentId}
+                          onClick={() => setOuverte(ouverte?.documentId === s.documentId ? null : s)}
+                          className="underline decoration-moutarde decoration-2"
+                        >
+                          <Badge ton={ouverte?.documentId === s.documentId ? "moutarde" : "sable"}>{s.title}</Badge>
+                        </button>
                         <p className="mt-1 text-brun/70">{s.excerpt}</p>
                       </li>
                     ))}
@@ -142,6 +185,18 @@ export function Chat({
           </Card>
         </div>
       ))}
+      {options.length > 0 && (
+        <ul role="listbox" aria-label={mention?.car === "#" ? "Événements" : "Actions"} className="flex flex-col rounded-carte border border-trait bg-papier p-1 shadow-carte">
+          {options.map((o) => (
+            <li key={o.cle} role="option" aria-selected={false}>
+              <button type="button" onClick={o.choisir} className="w-full rounded-bouton px-3 py-2 text-left hover:bg-sable">
+                <span className="font-semibold">{o.titre}</span>
+                {o.detail && <span className="ml-2 text-sm">{o.detail}</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <form onSubmit={(e) => envoyer(e)} className="flex items-end gap-2">
         <div className="flex-1">
           <Input
@@ -149,7 +204,7 @@ export function Chat({
             label="Ta question"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Quel budget a été validé pour le gala ?"
+            placeholder="Pose ta question · # pour un événement · @ pour une action"
             maxLength={1000}
           />
         </div>
@@ -171,6 +226,26 @@ export function Chat({
           </Button>
         )}
       </form>
+    </div>
+    {ouverte && (
+      <aside aria-label="Passage source" className="lg:sticky lg:top-4">
+        <Card ombre className="flex flex-col gap-3">
+          <div className="flex items-start justify-between gap-2">
+            <h2 className="text-xl break-words">{ouverte.title}</h2>
+            <Button type="button" variant="secondaire" onClick={() => setOuverte(null)} aria-label="Fermer le passage">
+              ×
+            </Button>
+          </div>
+          <p className="text-sm font-semibold">Passage utilisé pour répondre :</p>
+          <blockquote className="whitespace-pre-wrap text-sm">
+            <mark className="surligne box-decoration-clone leading-relaxed">{ouverte.excerpt}</mark>
+          </blockquote>
+          <Link href={`/cloud?doc=${ouverte.documentId}`} className="font-semibold text-terracotta underline">
+            Ouvrir le document
+          </Link>
+        </Card>
+      </aside>
+    )}
     </div>
   );
 }

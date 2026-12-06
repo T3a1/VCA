@@ -41,7 +41,7 @@ export default async function PageEvenements() {
           peutGerer(membre) && (
             <Link
               href="/evenements/nouveau"
-              className="rounded-bouton border border-brun bg-terracotta px-4 py-2 font-semibold text-papier shadow-carte"
+              className="rounded-bouton border border-trait bg-terracotta px-4 py-2 font-semibold text-papier shadow-carte"
             >
               Nouvel événement
             </Link>
