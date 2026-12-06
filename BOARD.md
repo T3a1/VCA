@@ -276,3 +276,4 @@
 [11:27] Gin_Thomas: T182 fait : MIGRATION 20261208150000_notes_frais.sql + module « frais » (/tresorerie/frais) | utilise: table notes_frais | à faire par un autre: chef : appliquer la migration
 [11:31] Gin_Thomas: T188 fait : MIGRATION 20261208160000_subventions.sql + module « subventions » (/tresorerie/subventions) | utilise: src/lib/subventions.ts | à faire par un autre: chef : appliquer la migration
 [11:32] Gin_Thomas: T194 fait : tests/e2e/cloud-tresorerie.spec.ts (non exécuté : npx playwright install manquant) | utilise: npm run test:e2e | à faire par un autre: lancer le test avec Chromium installé
+[11:34] chef: DÉCISION : T251/T252 pour sojournerfr. PR #190 #191 #192 #194 #202 #206-#212 en conflit : auteurs, rebase sur origin/main et push --force-with-lease (1 PR à la fois, la plus ancienne d'abord).
