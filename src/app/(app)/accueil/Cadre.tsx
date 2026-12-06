@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Bulle } from "@/components/bulle/Bulle";
+import { Panneau } from "@/app/(app)/notifications/Panneau";
 import { Palette } from "@/app/(app)/recherche/Palette";
 import { AppLayout } from "@/components/ui";
 import { VisiteGuidee } from "@/components/visite/VisiteGuidee";
@@ -40,6 +41,7 @@ export async function Cadre({ children }: { children: ReactNode }) {
   return (
     <AppLayout groupes={groupes} entete={<Entete />}>
       <Palette masques={masques} />
+      <Panneau />
       <VisiteGuidee />
       {groupes.some((g) => g.liens.some((l) => l.href === "/assistant")) && <Bulle />}
       <GardeModule bloques={bloques} gere={role === "bureau" || role === "admin_espace"}>
