@@ -9,9 +9,9 @@ import { getContexte } from "@/lib/espaces";
 import { lienActif } from "@/lib/modules";
 import { modulesInstalles } from "@/lib/modules/installes";
 import { createClient } from "@/lib/supabase/server";
-import { COOKIE_TUILES, lireTuiles, TUILES } from "@/lib/accueil/tuiles";
-import { personnaliserAccueil } from "./actions";
+import { COOKIE_TUILES, lireTuiles } from "@/lib/accueil/tuiles";
 import { chargerTableau } from "./donnees";
+import { GrilleAccueil } from "./GrilleAccueil";
 import { PremiersPas } from "./PremiersPas";
 
 /** Signaux « premiers pas » ; une table absente ou une erreur compte comme « pas fait ». */
@@ -57,8 +57,7 @@ const ACTIVITES: Record<string, string> = { depot: "Dépôt", suppression: "Supp
 const jour = (date: string) =>
   new Date(date).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris", day: "numeric", month: "short" });
 
-export default async function Accueil({ searchParams }: { searchParams: Promise<{ perso?: string }> }) {
-  const { perso } = await searchParams;
+export default async function Accueil() {
   const { active, membres } = await getContexte();
   if (membres.length === 0) redirect("/espaces/nouveau");
   const membre = await requireMember(active?.id);
@@ -140,8 +139,44 @@ export default async function Accueil({ searchParams }: { searchParams: Promise<
   );
 
   const etatTuiles = lireTuiles(jar.get(COOKIE_TUILES)?.value);
-  const titres = Object.fromEntries(TUILES.map((t) => [t.id, t.titre])) as Record<string, string>;
+  // Tuiles optionnelles : légères, toujours préparées pour qu'« Ajouter une tuile » les affiche aussitôt.
+  const maintenantIso = new Date().toISOString();
+  const [mesTaches, mesReunions] = active
+    ? await Promise.all([
+        (await createClient()).from("taches").select("id, titre, echeance").eq("asso_id", active.id).eq("responsable_id", membre.userId).neq("statut", "fait").order("echeance", { nullsFirst: false }).limit(5),
+        (await createClient()).from("reunions").select("id, titre, debut").eq("asso_id", active.id).gte("debut", maintenantIso).order("debut").limit(4),
+      ])
+    : [{ data: null }, { data: null }];
   const tuiles = {
+    taches: (
+      <Card ombre className="flex flex-col gap-3">
+        <h2 className="text-2xl">Mes tâches</h2>
+        {!mesTaches.data?.length && <p>Aucune tâche ne t’est assignée.</p>}
+        <ul className="flex flex-col gap-2">
+          {mesTaches.data?.map((t) => (
+            <li key={t.id as string} className="flex flex-wrap items-center justify-between gap-2 border-t border-sable pt-2 text-sm first:border-0 first:pt-0">
+              <span className="min-w-0 break-words font-semibold">{t.titre as string}</span>
+              {t.echeance && <Badge ton={(t.echeance as string) < maintenantIso.slice(0, 10) ? "terracotta" : "sable"}>{(t.echeance as string).split("-").reverse().join("/")}</Badge>}
+            </li>
+          ))}
+        </ul>
+        <Link href="/taches" className="font-semibold underline">Toutes mes tâches</Link>
+      </Card>
+    ),
+    reunions: (
+      <Card ombre className="flex flex-col gap-3">
+        <h2 className="text-2xl">Prochaines réunions</h2>
+        {!mesReunions.data?.length && <p>Aucune réunion à venir.</p>}
+        <ul className="flex flex-col gap-2">
+          {mesReunions.data?.map((r) => (
+            <li key={r.id as string} className="border-t border-sable pt-2 text-sm first:border-0 first:pt-0">
+              <Link href={`/reunions/${r.id}`} className="font-semibold underline">{r.titre as string}</Link>
+              <span className="block">{new Date(r.debut as string).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" })}</span>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    ),
     avenir: (
     <Card ombre className="flex flex-col gap-3">
       <h2 className="text-2xl">À venir</h2>
@@ -214,7 +249,6 @@ export default async function Accueil({ searchParams }: { searchParams: Promise<
     </Card>
     ),
   };
-  const visibles = etatTuiles.ordre.filter((id) => !etatTuiles.masquees.includes(id));
 
   return (
     <>
@@ -253,49 +287,7 @@ export default async function Accueil({ searchParams }: { searchParams: Promise<
         ))}
       </ul>
 
-      <div className="mb-4 flex justify-end">
-        <Link href={perso ? "/accueil" : "/accueil?perso=1"} className="text-sm font-semibold underline">
-          {perso ? "Terminer" : "Personnaliser l’accueil"}
-        </Link>
-      </div>
-      {perso && (
-        <Card className="mb-6 flex max-w-xl flex-col gap-3">
-          <h2 className="text-2xl">Mon accueil</h2>
-          <form action={personnaliserAccueil} className="flex flex-col gap-2">
-            <ul className="flex flex-col gap-2">
-              {etatTuiles.ordre.map((id, i) => {
-                const masquee = etatTuiles.masquees.includes(id);
-                return (
-                  <li key={id} className="flex items-center gap-2 rounded-bouton border border-trait px-3 py-2">
-                    <span className={`flex-1 font-semibold ${masquee ? "line-through opacity-60" : ""}`}>{titres[id]}</span>
-                    <button name="geste" value={`haut:${id}`} disabled={i === 0} aria-label={`Monter ${titres[id]}`} className="rounded-bouton border border-trait px-2 py-1 disabled:opacity-40">↑</button>
-                    <button name="geste" value={`bas:${id}`} disabled={i === etatTuiles.ordre.length - 1} aria-label={`Descendre ${titres[id]}`} className="rounded-bouton border border-trait px-2 py-1 disabled:opacity-40">↓</button>
-                    <button name="geste" value={`masquer:${id}`} className="rounded-bouton border border-trait px-2 py-1 text-sm font-semibold">{masquee ? "Afficher" : "Masquer"}</button>
-                  </li>
-                );
-              })}
-            </ul>
-            <button name="geste" value="reinitialiser" className="self-start text-sm font-semibold underline">Réinitialiser</button>
-          </form>
-        </Card>
-      )}
-
-      {/* « En chiffres » occupe la colonne de droite sur toute la hauteur : plus de vide au-dessus, quel que soit l'ordre choisi. */}
-      <div className="grid items-start gap-6 lg:grid-cols-3">
-        {visibles.map((id) => {
-          const chiffres = id === "chiffres";
-          const autres = Math.max(1, visibles.length - (visibles.includes("chiffres") ? 1 : 0));
-          return (
-            <div
-              key={id}
-              className={`min-w-0 ${chiffres ? "lg:col-start-3 lg:row-start-1" : "lg:col-span-2 lg:col-start-1"}`}
-              style={chiffres ? { gridRowEnd: `span ${autres}` } : undefined}
-            >
-              {tuiles[id]}
-            </div>
-          );
-        })}
-      </div>
+      <GrilleAccueil tuiles={tuiles} initial={etatTuiles} />
     </>
   );
 }
