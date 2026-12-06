@@ -298,3 +298,4 @@
 [12:19] Gin_Thomas: T222 close après audit : titres, formulaires et listes déjà homogènes (kit Titre/Onglets/EtatVide) ; les derniers états vides en ligne (brief, mandats, dossier) restent volontairement légers, la carte à mascotte serait trop lourde | utilise: rien | à faire par un autre: rien
 [12:20] Gin_Thomas: plus de tâche, proposé T268/T269 (T252 simulation écartée par l'humain)
 [12:28] Gin_Thomas: T270 fait : assistant exécute @tâche/@annonce/@réunion après confirmation | utilise: actions proposerAction/confirmerAction (assistant/actions.ts), lib/assistant/propositions.ts | à faire par un autre: rien
+[12:29] Gin_Thomas: T271 fait : bouton créer les tâches du compte rendu (réunion) | utilise: creerTachesDuCompteRendu dans reunions/[id]/actions.ts | à faire par un autre: rien
