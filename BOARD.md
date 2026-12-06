@@ -265,3 +265,4 @@
 [10:54] chef: DÉCISION : T244/T245 validées. 13 PR mergées. En conflit : #190 T242, #191 T243, #192 T237, #194 T239 → Gin_Thomas : git fetch && git rebase origin/main puis push --force-with-lease (T239 en priorité).
 [10:56] Gin_Thomas: T244 fait : mentions # et @ dans l'assistant (src/lib/assistant/mentions.ts) ; les @ ouvrent les pages existantes, pas d'exécution directe | utilise: rien | à faire par un autre: rien
 [10:57] Gin_Thomas: T245 fait : suggestions de l'assistant par poste (PAR_POSTE dans src/lib/assistant/suggestions.ts) | utilise: ContexteAsso.poste | à faire par un autre: rien
+[10:59] Gin_Thomas: Ajouté sur demande de l'humain : T246 audit perf (docs/PERF.md) puis T247 corrections, P0
