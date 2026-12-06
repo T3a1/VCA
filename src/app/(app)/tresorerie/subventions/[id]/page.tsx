@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Alerte, Badge, Card, Confirmer, Envoyer, Fichier, Input, Select, Titre, ZoneTexte } from "@/components/ui";
+import { Alerte, Badge, Card, Confirmer, Envoyer, Fichier, Input, Onglets, Select, Titre, ZoneTexte } from "@/components/ui";
 import { LIBELLES, STATUTS } from "@/lib/subventions";
 import { createClient } from "@/lib/supabase/server";
 import { contexte } from "../../acces";
+import { ONGLETS_TRESORERIE } from "../../onglets";
+
 import { ajouterPiece, enregistrer, retirerPiece, supprimer, voirPiece } from "../actions";
 import { RETOURS } from "../retours";
 
@@ -21,6 +23,7 @@ export default async function FicheSubvention({ params, searchParams }: { params
   return (
     <div className="flex flex-col gap-6">
       <Titre icone="euro" sousTitre={s.organisme || asso.nom}>{s.titre}</Titre>
+      <Onglets onglets={ONGLETS_TRESORERIE} actif="/tresorerie/subventions" label="Trésorerie" />
       <Link href="/tresorerie/subventions" className="font-semibold underline">← Toutes les subventions</Link>
       {message && <Alerte ton={message.ton}>{message.texte}</Alerte>}
 

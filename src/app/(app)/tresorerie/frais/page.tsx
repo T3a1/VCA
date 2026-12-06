@@ -1,8 +1,10 @@
-import { Alerte, Badge, Card, Confirmer, EtatVide, Envoyer, Fichier, Input, Titre } from "@/components/ui";
+import { Alerte, Badge, Card, Confirmer, EtatVide, Envoyer, Fichier, Input, Onglets, Titre } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
 import { euros } from "../montants";
+import { ONGLETS_TRESORERIE } from "../onglets";
+
 import { deposer, refuser, retirer, valider, voirJustificatif } from "./actions";
 
 type Note = {
@@ -97,6 +99,7 @@ export default async function NotesDeFrais({ searchParams }: { searchParams: Pro
       <Titre icone="euro" sousTitre="Dépose un justificatif : le bureau valide, la dépense entre alors dans la trésorerie.">
         Notes de frais
       </Titre>
+      <Onglets onglets={ONGLETS_TRESORERIE} actif="/tresorerie/frais" label="Trésorerie" />
       {message && <Alerte ton={message.ton}>{message.texte}</Alerte>}
       {error && <EtatVide>Les notes de frais ne sont pas encore disponibles : la mise à jour de la base reste à appliquer.</EtatVide>}
       {!error && (

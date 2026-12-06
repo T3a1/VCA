@@ -1,10 +1,14 @@
-import { Alerte, Badge, Card, Envoyer, EtatVide, ExportCsv, Fichier, Input, Select, Titre } from "@/components/ui";
+import Link from "next/link";
+import { Alerte, Badge, Card, Envoyer, EtatVide, ExportCsv, Fichier, Input, Onglets, Select, Titre } from "@/components/ui";
+import { aFaire, libelleAnnee, anneeUniversitaire, tauxObtention, type StatutSubvention } from "@/lib/subventions";
+import { anneesDisponibles, deLAnnee, parMois, repartition } from "@/lib/tresorerie";
 import { createClient } from "@/lib/supabase/server";
 import { contexte } from "./acces";
 import { ajouterBudget, ajouterDepense } from "./actions";
 import { Depenses, type Depense } from "./Depenses";
-import { Graphique } from "./Graphique";
+import { Graphique, GraphiqueMois, GraphiqueRepartition } from "./Graphique";
 import { euros, somme } from "./montants";
+import { ONGLETS_TRESORERIE } from "./onglets";
 
 const ERREURS: Record<string, string> = {
   champs: "Enregistrement impossible : vérifie le libellé et le montant.",
@@ -12,33 +16,46 @@ const ERREURS: Record<string, string> = {
   droits: "Tu n'as pas les droits pour cette action.",
 };
 
-export default async function PageTresorerie({ searchParams }: { searchParams: Promise<{ erreur?: string }> }) {
-  const { erreur } = await searchParams;
+export default async function PageTresorerie({ searchParams }: { searchParams: Promise<{ erreur?: string; annee?: string }> }) {
+  const { erreur, annee } = await searchParams;
   const { asso, lit, ecrit } = await contexte();
   if (!lit) return <Card>La trésorerie est réservée au bureau et aux anciens de l’association.</Card>;
 
   const supabase = await createClient();
-  const [budgets, depenses, evenements] = await Promise.all([
-    supabase.from("budgets").select("id, titre, montant_prevu, evenement_id").eq("asso_id", asso.id).order("created_at"),
+  const [budgets, depenses, evenements, subs, frais] = await Promise.all([
+    supabase.from("budgets").select("id, titre, montant_prevu, evenement_id, created_at").eq("asso_id", asso.id).order("created_at"),
     supabase
       .from("depenses")
       .select("id, budget_id, libelle, montant, date_depense, justificatif_path")
       .eq("asso_id", asso.id)
       .order("date_depense", { ascending: false }),
     supabase.from("evenements").select("id, titre").eq("asso_id", asso.id).order("debut", { ascending: false }),
+    // Modules voisins : si leur table n'existe pas encore, on les ignore.
+    supabase.from("subventions").select("id, titre, statut, montant_demande, montant_accorde, date_envoi, echeance_compte_rendu, created_at").eq("asso_id", asso.id).limit(300),
+    supabase.from("notes_frais").select("id", { count: "exact", head: true }).eq("asso_id", asso.id).eq("statut", "en_attente"),
   ]);
   const error = budgets.error ?? depenses.error ?? evenements.error;
   // Tables absentes tant que la migration n'est pas appliquée.
   if (error?.code === "PGRST205" || error?.code === "42P01") return <Card>Module Trésorerie pas encore activé.</Card>;
   if (error) throw new Error(`tresorerie: ${error.message}`);
 
-  const lignes = depenses.data as Depense[];
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const toutes = depenses.data as Depense[];
+  const annees = anneesDisponibles([...toutes.map((d) => d.date_depense), ...budgets.data!.map((b) => String(b.created_at).slice(0, 10))], aujourdhui);
+  const choisie = annees.includes(Number(annee)) ? Number(annee) : annees[0];
+  const lignes = deLAnnee(toutes, choisie);
+  const budgetsAnnee = budgets.data!.filter((b) => anneeUniversitaire(String(b.created_at).slice(0, 10)) === choisie);
+  const subsAnnee = (subs.error ? [] : subs.data!).filter((s) => anneeUniversitaire(String(s.created_at).slice(0, 10)) === choisie);
+  const accordees = subsAnnee.filter((s) => s.statut === "acceptee" || s.statut === "cloturee");
+  const nbFrais = frais.error ? 0 : (frais.count ?? 0);
+  const sansPiece = lignes.filter((d) => !d.justificatif_path).length;
+  const taches = aFaire(subsAnnee.map((s) => ({ id: s.id as string, titre: s.titre as string, statut: s.statut as StatutSubvention, date_envoi: s.date_envoi as string | null, echeance_compte_rendu: s.echeance_compte_rendu as string | null })), aujourdhui);
   const titres = new Map(evenements.data!.map((e) => [e.id, e.titre]));
-  const prevu = somme(budgets.data!.map((b) => b.montant_prevu));
+  const prevu = somme(budgetsAnnee.map((b) => b.montant_prevu));
   const depense = somme(lignes.map((d) => d.montant));
   const horsBudget = lignes.filter((d) => !d.budget_id);
 
-  const comparaison = budgets.data!.map((b) => ({
+  const comparaison = budgetsAnnee.map((b) => ({
     id: b.id as string,
     titre: b.titre as string,
     prevu: Number(b.montant_prevu),
@@ -47,6 +64,7 @@ export default async function PageTresorerie({ searchParams }: { searchParams: P
   if (horsBudget.length > 0)
     comparaison.push({ id: "hors", titre: "Hors budget", prevu: 0, reel: somme(horsBudget.map((d) => d.montant)) });
 
+  const parts = repartition(comparaison.map((c) => ({ titre: c.titre, total: c.reel })));
   const solde = (reste: number) => (
     <strong className={reste < 0 ? "text-terracotta" : ""}>{euros(reste)}</strong>
   );
@@ -58,33 +76,59 @@ export default async function PageTresorerie({ searchParams }: { searchParams: P
       </Titre>
       {erreur && ERREURS[erreur] && <Alerte ton="erreur">{ERREURS[erreur]}</Alerte>}
 
-      <Card ombre className="grid gap-3 sm:grid-cols-3">
-        <p>
-          Prévu
-          <br />
-          <strong className="text-2xl">{euros(prevu)}</strong>
-        </p>
-        <p>
-          Dépensé
-          <br />
-          <strong className="text-2xl">{euros(depense)}</strong>
-        </p>
-        <p>
-          Solde
-          <br />
-          <span className="text-2xl">{solde(somme([prevu, -depense]))}</span>
-        </p>
+      <Onglets onglets={ONGLETS_TRESORERIE} actif="/tresorerie" label="Trésorerie" />
+      <nav aria-label="Année universitaire" className="flex flex-wrap gap-2">
+        {annees.map((a) => (
+          <Link key={a} href={`/tresorerie?annee=${a}`} aria-current={a === choisie ? "page" : undefined}
+            className={`rounded-full border px-3 py-1 text-sm font-semibold ${a === choisie ? "border-brun bg-moutarde" : "border-trait hover:bg-sable"}`}>
+            {libelleAnnee(a)}
+          </Link>
+        ))}
+      </nav>
+
+      <Card ombre className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <p>Prévu<br /><strong className="text-2xl">{euros(prevu)}</strong></p>
+        <p>Dépensé<br /><strong className="text-2xl">{euros(depense)}</strong></p>
+        <p>Solde<br /><span className="text-2xl">{solde(somme([prevu, -depense]))}</span></p>
+        <p>Subventions demandées<br /><strong className="text-2xl">{euros(somme(subsAnnee.map((s) => s.montant_demande)))}</strong></p>
+        <p>Subventions accordées<br /><strong className="text-2xl">{euros(somme(accordees.map((s) => s.montant_accorde ?? 0)))}</strong></p>
+        <p>Taux d&apos;obtention<br /><strong className="text-2xl">{(() => { const t = tauxObtention(subsAnnee.map((s) => ({ statut: s.statut as StatutSubvention, montant_accorde: s.montant_accorde as number | null }))); return t === null ? "—" : `${t} %`; })()}</strong></p>
       </Card>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-2xl">À faire</h2>
+        <ul className="grid max-w-3xl gap-2">
+          {ecrit && nbFrais > 0 && (
+            <li><Link href="/tresorerie/frais" className="flex items-center gap-2 rounded-bouton border border-trait bg-papier px-3 py-2 hover:bg-sable"><Badge ton="moutarde">{nbFrais}</Badge>note{nbFrais > 1 ? "s" : ""} de frais à valider</Link></li>
+          )}
+          {sansPiece > 0 && (
+            <li className="flex items-center gap-2 rounded-bouton border border-trait bg-papier px-3 py-2"><Badge ton="terracotta">{sansPiece}</Badge>dépense{sansPiece > 1 ? "s" : ""} sans justificatif</li>
+          )}
+          {comparaison.filter((c) => c.reel > c.prevu && c.id !== "hors").map((c) => (
+            <li key={c.id} className="flex items-center gap-2 rounded-bouton border border-trait bg-papier px-3 py-2"><Badge ton="terracotta">Dépassement</Badge>{c.titre}</li>
+          ))}
+          {taches.map((t) => (
+            <li key={`${t.id}-${t.texte}`}><Link href={`/tresorerie/subventions/${t.id}`} className="flex flex-wrap items-center gap-2 rounded-bouton border border-trait bg-papier px-3 py-2 hover:bg-sable">{t.retard && <Badge ton="terracotta">En retard</Badge>}{t.texte}</Link></li>
+          ))}
+        </ul>
+        {(!ecrit || nbFrais === 0) && sansPiece === 0 && taches.length === 0 && !comparaison.some((c) => c.reel > c.prevu && c.id !== "hors") && <EtatVide>Rien en attente.</EtatVide>}
+      </section>
 
       {comparaison.length > 0 && (
         <>
           <ExportCsv type="tresorerie" />
-          <Graphique lignes={comparaison} />
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Graphique lignes={comparaison} />
+            <div className="flex flex-col gap-4">
+              <GraphiqueRepartition parts={parts} />
+              <GraphiqueMois mois={parMois(lignes)} />
+            </div>
+          </div>
         </>
       )}
 
-      {budgets.data!.length === 0 && lignes.length === 0 && <EtatVide>Aucun budget pour le moment.</EtatVide>}
-      {budgets.data!.map((b) => {
+      {budgetsAnnee.length === 0 && lignes.length === 0 && <EtatVide>Aucun budget pour le moment.</EtatVide>}
+      {budgetsAnnee.map((b) => {
         const siennes = lignes.filter((d) => d.budget_id === b.id);
         const total = somme(siennes.map((d) => d.montant));
         return (

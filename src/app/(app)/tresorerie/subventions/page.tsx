@@ -1,9 +1,11 @@
 import Link from "next/link";
-import { Alerte, Badge, Card, Envoyer, EtatVide, Input, Select, Titre } from "@/components/ui";
+import { Alerte, Badge, Card, Envoyer, EtatVide, Input, Onglets, Select, Titre } from "@/components/ui";
 import { aFaire, anneeUniversitaire, libelleAnnee, LIBELLES, tauxObtention, type StatutSubvention } from "@/lib/subventions";
 import { createClient } from "@/lib/supabase/server";
 import { contexte } from "../acces";
 import { euros, somme } from "../montants";
+import { ONGLETS_TRESORERIE } from "../onglets";
+
 import { creer } from "./actions";
 import { RETOURS } from "./retours";
 
@@ -38,6 +40,7 @@ export default async function PageSubventions({ searchParams }: { searchParams: 
     return (
       <>
         <Titre icone="euro" sousTitre={asso.nom}>Subventions</Titre>
+      <Onglets onglets={ONGLETS_TRESORERIE} actif="/tresorerie/subventions" label="Trésorerie" />
         <EtatVide>Le suivi des subventions n&apos;est pas encore disponible : la mise à jour de la base reste à appliquer.</EtatVide>
       </>
     );
@@ -54,6 +57,7 @@ export default async function PageSubventions({ searchParams }: { searchParams: 
   return (
     <div className="flex flex-col gap-6">
       <Titre icone="euro" sousTitre={asso.nom}>Subventions</Titre>
+      <Onglets onglets={ONGLETS_TRESORERIE} actif="/tresorerie/subventions" label="Trésorerie" />
       {message && <Alerte ton={message.ton}>{message.texte}</Alerte>}
 
       <nav aria-label="Année universitaire" className="flex flex-wrap gap-2">
