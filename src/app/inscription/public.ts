@@ -11,7 +11,7 @@ export async function lireInscriptionPublique(id: string) {
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("inscription_reglages")
-    .select("ouvertes, capacite, evenements(titre, description, lieu, debut, fin, assos(nom))")
+    .select("ouvertes, capacite, evenements(titre, description, lieu, debut, fin, assos!evenements_asso_id_fkey(nom))")
     .eq("evenement_id", id)
     .maybeSingle();
   if (error) console.error(`inscriptions: ${error.message}`);
