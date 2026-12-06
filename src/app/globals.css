@@ -109,6 +109,11 @@
   }
 }
 
+/* Barre d'accent du lien actif : pousse du centre vers le haut et le bas. */
+@keyframes barre-active {
+  from { transform: scaleY(0); opacity: 0; }
+}
+
 /* Surlignage moutarde des titres */
 @utility surligne {
   background: var(--color-moutarde);
