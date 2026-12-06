@@ -2,6 +2,7 @@ import { Onglets, Titre, EtatVide } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { createClient } from "@/lib/supabase/server";
+import { postesDeLAsso } from "./portees";
 import { historiqueDispo } from "../dispo";
 import { ongletsAssistant } from "../onglets";
 import { agentsPourPostes, postesDe } from "@/lib/agents";
@@ -25,8 +26,9 @@ export default async function PageAgents({ searchParams }: { searchParams: Promi
         supabase.from("mandats").select("poste, personne, debut, fin").eq("asso_id", asso.id),
       ])
     : [{ data: null }, { data: [] }];
-  const postes = postesDe((mandats ?? []) as { poste: string; personne: string; debut: string; fin: string | null }[], profil?.nom ?? "", new Date().toISOString().slice(0, 10));
-  const siens = agentsPourPostes(postes);
+  const lesPostes = permis ? await postesDeLAsso(supabase, asso.id) : [];
+  const postesActuels = postesDe((mandats ?? []) as { poste: string; personne: string; debut: string; fin: string | null }[], profil?.nom ?? "", new Date().toISOString().slice(0, 10));
+  const siens = agentsPourPostes(postesActuels);
   const visibles = tous === "1" || !siens ? null : siens;
   // Brouillons et historique du membre ; table absente (migration pas appliquée) : liste vide.
   const { data: lignes } = permis
@@ -46,19 +48,17 @@ export default async function PageAgents({ searchParams }: { searchParams: Promi
       <Onglets onglets={ongletsAssistant(m.role, await historiqueDispo())} actif="/assistant/agents" label="Sections de l'assistant" />
       {!permis ? (
         <EtatVide>Les agents sont réservés au bureau.</EtatVide>
-      ) : !data?.length ? (
-        <EtatVide>Crée d&apos;abord un événement : les agents travaillent à partir de lui.</EtatVide>
       ) : (
         <>
           {siens && (
             <p className="text-sm">
-              {visibles ? `Agents de ton poste (${postes.join(", ")}). ` : "Tous les agents du bureau. "}
+              {visibles ? `Agents de ton poste (${postesActuels.join(", ")}). ` : "Tous les agents du bureau. "}
               <Link href={visibles ? "/assistant/agents?tous=1" : "/assistant/agents"} className="font-semibold underline">
                 {visibles ? "Afficher tous les agents" : "Revenir à mon poste"}
               </Link>
             </p>
           )}
-          <Agents visibles={visibles} initial={evenement} evenements={data.map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} lignes={(lignes ?? []) as LigneJournal[]} />
+          <Agents visibles={visibles} postes={lesPostes} initial={evenement} evenements={(data ?? []).map((e) => ({ id: e.id, titre: e.titre, debut: e.debut }))} lignes={(lignes ?? []) as LigneJournal[]} />
         </>
       )}
     </>
