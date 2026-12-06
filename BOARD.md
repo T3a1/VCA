@@ -258,3 +258,4 @@
 [10:41] Gin_Thomas: T164 fait : cartes Export et Suppression remises sur /compte (le backend était déjà là) | utilise: rien | à faire par un autre: rien
 [10:42] Gin_Thomas: T227 fait : panneau latéral du passage source dans Chat.tsx | utilise: rien | à faire par un autre: rien
 [10:43] Gin_Thomas: T229 fait : <Bulle/> dans Cadre (src/components/bulle) ; questions par préfixe de route dans PAR_ECRAN | utilise: rien | à faire par un autre: rien
+[10:49] Gin_Thomas: T170 fait : MIGRATION 20261208110000_corbeille.sql (documents.supprime_le, RLS, match_chunks) ; tout nouveau lecteur de documents par service role doit filtrer supprime_le is null | utilise: /cloud/corbeille | à faire par un autre: chef : appliquer la migration
