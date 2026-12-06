@@ -319,3 +319,4 @@
 [13:56] Gin_Thomas: T287 fait : mobile refondu (menu feuille plein écran via « Plus », en-tête compact, cartes/titres réduits) | utilise: classes md: pour le bureau ; rien à changer | à faire par un autre: relire chaque page à 390 px (formulaires larges, tableaux)
 [14:04] Gin_Thomas: T287 complété : mobile style app (barre titre + retour, menu = grille de tuiles, barre basse avec zone sûre) | utilise: rien | à faire par un autre: relire à 390 px
 [14:26] Gin_Thomas: T288 fait : README sommaire + 5 docs illustrées (docs/img) | utilise: rien | à faire par un autre: remplacer les captures si l'UI change (script Playwright non versionné)
+[14:32] Gin_Thomas: T289 fait : chat mobile, choix asso direct, anglais accueil, options en base | utilise: migration 20261209150000 (profiles.options) à appliquer | à faire par un autre: rien
