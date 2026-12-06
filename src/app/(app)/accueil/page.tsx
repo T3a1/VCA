@@ -66,6 +66,19 @@ export default async function Accueil() {
     afficherPas ? chargerSignaux(membre.userId, active.id) : null,
   ]);
   const actions = ACTIONS[membre.role] ?? ACTIONS.membre;
+  // Réunion en cours (de 15 min avant à 3 h après le début) : accès direct à la visio.
+  const maintenant = Date.now();
+  const { data: enCours } = active
+    ? await (await createClient())
+        .from("reunions")
+        .select("id, titre")
+        .eq("asso_id", active.id)
+        .gte("debut", new Date(maintenant - 3 * 3600_000).toISOString())
+        .lte("debut", new Date(maintenant + 15 * 60_000).toISOString())
+        .order("debut", { ascending: false })
+        .limit(1)
+    : { data: null };
+  const reunionEnCours = enCours?.[0] ?? null;
   const pas = signaux ? premiersPas({ vues, ...signaux }, false) : null;
 
   if (!tableau) {
@@ -125,6 +138,19 @@ export default async function Accueil() {
       <Titre icone="accueil" sousTitre="Où en est l’association aujourd’hui.">
         {active?.nom}
       </Titre>
+
+      {reunionEnCours && (
+        <Card ombre className="mb-6 flex flex-wrap items-center gap-3">
+          <Badge ton="moutarde">Réunion en cours</Badge>
+          <span className="min-w-0 flex-1 font-semibold break-words">{reunionEnCours.titre}</span>
+          <Link
+            href={`/reunions/${reunionEnCours.id}`}
+            className="inline-flex min-h-10 items-center rounded-bouton border border-brun bg-terracotta px-4 py-2 font-semibold text-papier shadow-carte hover:brightness-110"
+          >
+            Rejoindre la visio
+          </Link>
+        </Card>
+      )}
 
       {pas && <PremiersPas etapes={pas.etapes} faites={pas.faites} vues={vues} />}
 

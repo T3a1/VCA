@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button, Case } from "@/components/ui";
+import { signalerPresence } from "./presence";
 
 /** Visio Jitsi de la réunion. Les deux URL sont calculées côté serveur (le secret ne quitte jamais le serveur). */
-export function Visio({ urls }: { urls: { avecCamera: string; sansCamera: string } }) {
+export function Visio({ reunionId, urls }: { reunionId: string; urls: { avecCamera: string; sansCamera: string } }) {
   const [ouverte, setOuverte] = useState(false);
   const [camera, setCamera] = useState(false);
   const cadre = useRef<HTMLIFrameElement>(null);
@@ -43,7 +44,11 @@ export function Visio({ urls }: { urls: { avecCamera: string; sansCamera: string
           <Case checked={camera} onChange={(e) => setCamera(e.target.checked)}>
             Rejoindre avec la caméra
           </Case>
-          <Button type="button" className="self-start" aria-expanded={false} onClick={() => setOuverte(true)}>
+          <Button type="button" className="self-start" aria-expanded={false} onClick={() => {
+              setOuverte(true);
+              void signalerPresence(reunionId);
+            }}
+          >
             Rejoindre la visio
           </Button>
         </>

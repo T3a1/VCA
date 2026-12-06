@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { Alerte, Button, Card, Case, Input, Onglets, Titre } from "@/components/ui";
+import { Alerte, Badge, Button, Card, Case, Input, Onglets, Titre } from "@/components/ui";
 import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { secretPartage } from "@/lib/partage";
 import { createClient } from "@/lib/supabase/server";
@@ -25,11 +25,17 @@ export default async function PageReunion({
   const supabase = await createClient();
   const { data: reunion } = await supabase.from("reunions").select("id, asso_id, titre, debut, lieu, notes, compte_rendu").eq("id", id).maybeSingle();
   if (!reunion) notFound();
-  const [{ data: points, error }, ecrit, { data: profil }] = await Promise.all([
+  const [{ data: points, error }, ecrit, { data: profil }, { data: presences }] = await Promise.all([
     supabase.from("reunion_points").select("id, titre, minutes").eq("reunion_id", id).order("created_at"),
     peutEcrire(reunion.asso_id),
     supabase.from("profiles").select("nom").eq("id", membre.userId).maybeSingle(),
+    // Table absente (migration pas appliquée) : liste vide.
+    supabase.from("reunion_presences").select("user_id, rejoint_le, profiles(nom)").eq("reunion_id", id).order("rejoint_le"),
   ]);
+  const presents = (presences ?? []).map((p) => {
+    const lie = p.profiles as { nom: string } | { nom: string }[] | null;
+    return { user_id: p.user_id as string, nom: (Array.isArray(lie) ? lie[0]?.nom : lie?.nom)?.trim() || "Membre" };
+  });
   const salle = nomSalle(reunion.id, secretPartage());
   const nom = profil?.nom?.trim() || "Membre";
   const urls = { avecCamera: urlSalle(salle, { nom, camera: true }), sansCamera: urlSalle(salle, { nom }) };
@@ -49,7 +55,20 @@ export default async function PageReunion({
         {erreur && <Alerte ton="erreur">Action impossible : vérifie la saisie et tes droits.</Alerte>}
         <Card ombre className="flex flex-col gap-3">
           <h2 className="text-2xl">Visioconférence</h2>
-          <Visio urls={urls} />
+          <Visio reunionId={reunion.id} urls={urls} />
+          {presents.length > 0 && (
+            <div className="mt-3">
+              <h3 className="mb-1 text-lg">Ont rejoint la visio ({presents.length})</h3>
+              <ul className="flex flex-wrap gap-2">
+                {presents.map((p) => (
+                  <li key={p.user_id}>
+                    <Badge ton="sauge">{p.nom}</Badge>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1 text-sm">Partage d&apos;écran : bouton dans la barre de la salle (en bas).</p>
+            </div>
+          )}
         </Card>
         <Card ombre className="flex flex-col gap-3">
           <h2 className="text-2xl">Ordre du jour</h2>
