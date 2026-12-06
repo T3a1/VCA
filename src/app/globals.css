@@ -57,6 +57,18 @@
   }
 }
 
+/* Mascotte : chaque personnage s'étire vers le haut puis reprend sa forme à tour de rôle, en boucle (effet de chargement). */
+@keyframes saut-mascotte {
+  0%, 45%, 100% { transform: scale(1, 1); }
+  15% { transform: scale(0.94, 1.18); }
+  30% { transform: scale(1.03, 0.98); }
+}
+@utility mascotte-saut {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: saut-mascotte 1.8s cubic-bezier(0.45, 0, 0.35, 1) infinite;
+}
+
 /* Entrée des cartes : fondu, montée et léger zoom, en cascade entre frères (les 8 premiers). */
 @keyframes entree-carte {
   from {

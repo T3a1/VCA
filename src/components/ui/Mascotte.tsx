@@ -2,11 +2,11 @@ const couleurs = ["terracotta", "moutarde", "sauge"] as const;
 const fills = { terracotta: "#B9532F", moutarde: "#EDB052", sauge: "#7C8455" };
 
 /** Trois gélules de hauteurs croissantes avec deux yeux, comme dans le pitch. */
-export function Mascotte({ className = "" }: { className?: string }) {
+export function Mascotte({ className = "", anime = true }: { className?: string; anime?: boolean }) {
   const hauteurs = [60, 85, 110];
   return (
     <svg
-      viewBox="0 0 150 120"
+      viewBox="0 -16 150 136"
       className={className}
       role="img"
       aria-label="Mascottes AssoHUB"
@@ -15,7 +15,7 @@ export function Mascotte({ className = "" }: { className?: string }) {
         const x = 5 + i * 48;
         const y = 120 - h;
         return (
-          <g key={i}>
+          <g key={i} className={anime ? "mascotte-saut" : undefined} style={anime ? { animationDelay: `${i * 0.35}s` } : undefined}>
             <path
               d={`M${x} 120 V${y + 20} A20 20 0 0 1 ${x + 40} ${y + 20} V120 Z`}
               fill={fills[couleurs[i]]}
