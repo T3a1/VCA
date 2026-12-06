@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { langue } from "@/i18n/serveur";
+import { traduire } from "@/i18n";
 
 /** Onglets par liens : l'onglet ouvert vient de l'URL, sans JavaScript. */
-export function Onglets({
+export async function Onglets({
   onglets,
   actif,
   label,
@@ -10,8 +12,9 @@ export function Onglets({
   actif: string;
   label: string;
 }) {
+  const lang = await langue();
   return (
-    <nav aria-label={label} className="mb-4 flex gap-2 overflow-x-auto border-b border-trait pb-2">
+    <nav aria-label={traduire(label, lang)} className="mb-4 flex gap-2 overflow-x-auto border-b border-trait pb-2">
       {onglets.map((o) => (
         <Link
           key={o.href}
@@ -21,7 +24,7 @@ export function Onglets({
             o.href === actif ? "border-trait bg-moutarde" : "border-transparent hover:bg-sable"
           }`}
         >
-          {o.label}
+          {traduire(o.label, lang)}
         </Link>
       ))}
     </nav>

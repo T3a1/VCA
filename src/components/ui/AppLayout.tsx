@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icone, type NomIcone } from "./Icone";
+import { traduire, type Lang } from "@/i18n";
+import { BoutonLangue } from "./BoutonLangue";
 import { BoutonTheme } from "./BoutonTheme";
 import { Mascotte } from "./Mascotte";
 
@@ -18,12 +20,14 @@ export function AppLayout({
   liens,
   groupes,
   entete,
+  lang = "fr",
   children,
 }: {
   /** Liste plate (pages sans menu groupé). Ignorée si `groupes` est fourni. */
   liens?: LienNav[];
   groupes?: GroupeNav[];
   entete?: ReactNode;
+  lang?: Lang;
   children: ReactNode;
 }) {
   const [ouvert, setOuvert] = useState(false);
@@ -61,7 +65,7 @@ export function AppLayout({
         href="#contenu"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-bouton focus:bg-moutarde focus:px-3 focus:py-2 focus:font-semibold focus:text-brun"
       >
-        Aller au contenu
+        {traduire("Aller au contenu", lang)}
       </a>
       <aside className="flex shrink-0 flex-col border-b border-sable bg-papier p-3 text-brun md:border-b-0 md:border-r md:sticky md:top-0 md:h-screen md:w-60 md:overflow-y-auto md:p-5 print:hidden">
         <div className="flex items-center justify-between">
@@ -75,12 +79,12 @@ export function AppLayout({
             onClick={() => setOuvert((o) => !o)}
             className="rounded-bouton border border-trait px-3 py-1 text-sm font-semibold md:hidden"
           >
-            {ouvert ? "Fermer" : "Menu"}
+            {traduire(ouvert ? "Fermer" : "Menu", lang)}
           </button>
         </div>
         <nav
           id="nav-principale"
-          aria-label="Navigation principale"
+          aria-label={traduire("Navigation principale", lang)}
           className={`mt-4 max-h-[70vh] flex-col gap-1 overflow-y-auto md:mt-8 md:flex md:max-h-none md:overflow-visible ${ouvert ? "flex" : "hidden"}`}
           onClick={() => setOuvert(false)}
         >
@@ -141,7 +145,10 @@ export function AppLayout({
             );
           })}
         </nav>
-        <BoutonTheme className="mt-4 hidden self-start md:block" />
+        <div className="mt-4 hidden flex-wrap gap-2 md:flex">
+          <BoutonTheme lang={lang} />
+          <BoutonLangue lang={lang} />
+        </div>
         <Mascotte className="mt-auto hidden w-32 self-end pt-4 md:block" />
       </aside>
       <main id="contenu" tabIndex={-1} className="apparition min-w-0 flex-1 p-4 pb-24 focus:outline-none md:p-8 md:pb-8">
@@ -149,7 +156,7 @@ export function AppLayout({
         {children}
       </main>
       <nav
-        aria-label="Accès rapides"
+        aria-label={traduire("Accès rapides", lang)}
         className="fixed inset-x-0 bottom-0 z-40 flex border-t border-sable bg-brun text-papier md:hidden print:hidden"
       >
         {barre.map((l) => (
@@ -173,7 +180,7 @@ export function AppLayout({
           }}
           className="flex min-h-14 flex-1 flex-col items-center justify-center text-xs font-semibold"
         >
-          Menu
+          {traduire("Menu", lang)}
         </button>
       </nav>
     </div>
