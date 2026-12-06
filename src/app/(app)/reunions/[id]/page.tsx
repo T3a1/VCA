@@ -1,13 +1,16 @@
 import { notFound } from "next/navigation";
 import { Alerte, Button, Card, Case, Input, Onglets, Titre } from "@/components/ui";
 import { formaterPeriode } from "@/app/(app)/evenements/dates";
+import { secretPartage } from "@/lib/partage";
 import { createClient } from "@/lib/supabase/server";
+import { nomSalle, urlSalle } from "@/lib/visio";
 import { ajouterPoint, retirerPoint, supprimerReunion } from "../actions";
 import { contexte, peutEcrire } from "../donnees";
 import { ONGLETS_REUNIONS } from "../onglets";
 import { lireCompteRendu } from "../redaction";
 import { VueCompteRendu } from "./CompteRendu";
 import { Notes } from "./Notes";
+import { Visio } from "./Visio";
 
 export default async function PageReunion({
   params,
@@ -16,16 +19,20 @@ export default async function PageReunion({
   params: Promise<{ id: string }>;
   searchParams: Promise<{ erreur?: string }>;
 }) {
-  await contexte();
+  const { membre } = await contexte();
   const { id } = await params;
   const { erreur } = await searchParams;
   const supabase = await createClient();
   const { data: reunion } = await supabase.from("reunions").select("id, asso_id, titre, debut, lieu, notes, compte_rendu").eq("id", id).maybeSingle();
   if (!reunion) notFound();
-  const [{ data: points, error }, ecrit] = await Promise.all([
+  const [{ data: points, error }, ecrit, { data: profil }] = await Promise.all([
     supabase.from("reunion_points").select("id, titre, minutes").eq("reunion_id", id).order("created_at"),
     peutEcrire(reunion.asso_id),
+    supabase.from("profiles").select("nom").eq("id", membre.userId).maybeSingle(),
   ]);
+  const salle = nomSalle(reunion.id, secretPartage());
+  const nom = profil?.nom?.trim() || "Membre";
+  const urls = { avecCamera: urlSalle(salle, { nom, camera: true }), sansCamera: urlSalle(salle, { nom }) };
   const compte = lireCompteRendu(reunion.compte_rendu);
   const duree = points?.reduce((total, p) => total + (p.minutes ?? 0), 0) ?? 0;
 
@@ -40,6 +47,10 @@ export default async function PageReunion({
       <Onglets onglets={ONGLETS_REUNIONS} actif="/reunions" label="Réunions" />
       <div className="flex max-w-2xl flex-col gap-6">
         {erreur && <Alerte ton="erreur">Action impossible : vérifie la saisie et tes droits.</Alerte>}
+        <Card ombre className="flex flex-col gap-3">
+          <h2 className="text-2xl">Visioconférence</h2>
+          <Visio urls={urls} />
+        </Card>
         <Card ombre className="flex flex-col gap-3">
           <h2 className="text-2xl">Ordre du jour</h2>
           {error && <Alerte ton="erreur">Ordre du jour momentanément indisponible.</Alerte>}

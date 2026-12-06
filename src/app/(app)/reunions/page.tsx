@@ -1,10 +1,16 @@
 import Link from "next/link";
-import { Alerte, Button, Card, EtatVide, Input, Onglets, Titre } from "@/components/ui";
+import { Alerte, Badge, Button, Card, EtatVide, Input, Onglets, Titre } from "@/components/ui";
 import { formaterPeriode } from "@/app/(app)/evenements/dates";
 import { createClient } from "@/lib/supabase/server";
 import { creerReunion } from "./actions";
 import { contexte } from "./donnees";
 import { ONGLETS_REUNIONS } from "./onglets";
+
+/** Réunion qui commence dans moins de 15 min ou a commencé il y a moins de 3 h. */
+function enCours(debut: string, maintenant: number) {
+  const ecart = new Date(debut).getTime() - maintenant;
+  return ecart <= 15 * 60_000 && ecart > -3 * 3600_000;
+}
 
 export default async function PageReunions({ searchParams }: { searchParams: Promise<{ erreur?: string }> }) {
   const { assoId, ecrit } = await contexte();
@@ -13,6 +19,7 @@ export default async function PageReunions({ searchParams }: { searchParams: Pro
   const { data, error } = assoId
     ? await supabase.from("reunions").select("id, titre, debut, lieu").eq("asso_id", assoId).order("debut", { ascending: false })
     : { data: [], error: null };
+  const maintenant = Date.now();
 
   return (
     <>
@@ -28,7 +35,15 @@ export default async function PageReunions({ searchParams }: { searchParams: Pro
         {data?.map((r) => (
           <Link key={r.id} href={`/reunions/${r.id}`}>
             <Card className="flex flex-col gap-1">
-              <strong className="break-words">{r.titre}</strong>
+              <span className="flex flex-wrap items-center gap-2">
+                <strong className="break-words">{r.titre}</strong>
+                {enCours(r.debut, maintenant) && (
+                  <>
+                    <Badge ton="sauge">En cours / Bientôt</Badge>
+                    <span className="text-sm font-semibold underline">Rejoindre</span>
+                  </>
+                )}
+              </span>
               <span className="text-sm">
                 {formaterPeriode(r.debut, r.debut)}
                 {r.lieu && ` · ${r.lieu}`}
