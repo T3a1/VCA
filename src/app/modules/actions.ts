@@ -18,11 +18,12 @@ async function cible(formData: FormData) {
   return { assoId: asso.id, choisi, supabase: await createClient() };
 }
 
-function terminer(erreur?: { message: string } | null): never {
+function terminer(erreur?: { message: string } | null) {
   if (erreur) console.error(erreur.message);
   // Le menu et l'accueil dépendent des modules installés.
   revalidatePath("/", "layout");
-  redirect(erreur ? "/modules?erreur=enregistrement" : "/modules");
+  // Sans erreur, on reste sur place : le menu s'anime sans rechargement ni saut de page.
+  if (erreur) redirect("/modules?erreur=enregistrement");
 }
 
 export async function installer(formData: FormData) {

@@ -7,7 +7,7 @@ import { Icone, type NomIcone } from "./Icone";
 import { Mascotte } from "./Mascotte";
 
 /** `aussi` : autres préfixes de pages qui rendent ce lien actif (sous-pages d'un module). */
-export type LienNav = { href: string; label: string; icone?: NomIcone; aussi?: string[] };
+export type LienNav = { href: string; label: string; icone?: NomIcone; aussi?: string[]; masque?: boolean };
 export type GroupeNav = { titre: string | null; liens: LienNav[] };
 
 const sous = (chemin: string, racine: string) => chemin === racine || chemin.startsWith(`${racine}/`);
@@ -57,28 +57,46 @@ export function AppLayout({
           className={`mt-4 max-h-[70vh] flex-col gap-1 overflow-y-auto md:mt-8 md:flex md:max-h-none md:overflow-visible ${ouvert ? "flex" : "hidden"}`}
           onClick={() => setOuvert(false)}
         >
-          {menu.map((g, i) => (
+          {menu.map((g, i) => {
+            // Un groupe dont tous les liens sont retirés se replie avec eux.
+            const replie = g.liens.every((l) => l.masque);
+            return (
             <div
               key={g.titre ?? `groupe-${i}`}
-              className={`flex flex-col gap-1 ${i > 0 ? "mt-2 border-t border-papier/30 pt-2" : ""}`}
+              inert={replie}
+              className={`grid transition-all duration-500 ease-out motion-reduce:transition-none ${
+                replie ? "grid-rows-[0fr] opacity-0" : "grid-rows-[1fr] opacity-100"
+              }`}
             >
+            <div className={`flex min-h-0 flex-col overflow-hidden ${i > 0 ? "mt-2 border-t border-papier/30 pt-2" : ""}`}>
               {g.titre && <p className="px-3 pt-1 text-xs font-semibold uppercase tracking-wide text-moutarde">{g.titre}</p>}
               {g.liens.map((l) => {
                 const actif = estActif(chemin, l);
                 return (
-                  <Link
+                  <div
                     key={l.href}
-                    href={l.href}
-                    aria-current={actif ? "page" : undefined}
-                    className={`flex items-center gap-2 rounded-bouton px-3 py-2 font-semibold hover:bg-terracotta ${actif ? "bg-terracotta" : ""}`}
+                    inert={l.masque}
+                    className={`grid transition-all duration-500 ease-out motion-reduce:transition-none ${
+                      l.masque ? "grid-rows-[0fr] -translate-x-6 opacity-0" : "grid-rows-[1fr] opacity-100"
+                    }`}
                   >
-                    {l.icone && <Icone nom={l.icone} className="size-4" />}
-                    {l.label}
-                  </Link>
+                    <div className="min-h-0 overflow-hidden">
+                      <Link
+                        href={l.href}
+                        aria-current={actif ? "page" : undefined}
+                        className={`mb-1 flex items-center gap-2 rounded-bouton px-3 py-2 font-semibold transition hover:translate-x-1 hover:bg-terracotta ${actif ? "bg-terracotta" : ""}`}
+                      >
+                        {l.icone && <Icone nom={l.icone} className="size-4" />}
+                        {l.label}
+                      </Link>
+                    </div>
+                  </div>
                 );
               })}
             </div>
-          ))}
+            </div>
+            );
+          })}
         </nav>
         <Mascotte className="mt-auto hidden w-32 self-end pt-4 md:block" />
       </aside>
