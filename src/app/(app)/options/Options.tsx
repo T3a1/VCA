@@ -1,12 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Card } from "@/components/ui";
+import { reinitialiserAccueil } from "@/app/(app)/accueil/actions";
+import { Button, Card } from "@/components/ui";
 import { BoutonLangue } from "@/components/ui/BoutonLangue";
 import { traduire, type Lang } from "@/i18n";
 import { attributs, CLE_OPTIONS, DEFAUT, lireOptions, type Options as Opts, type Texte, type Theme } from "@/lib/options";
 
-const NOMS = ["data-theme", "data-texte", "data-anim", "data-contraste"] as const;
+const NOMS = ["data-theme", "data-texte", "data-anim", "data-contraste", "data-interligne", "data-police", "data-liens"] as const;
 
 /** Applique les options sur <html> et les mémorise dans le navigateur. */
 function appliquer(o: Opts) {
@@ -88,6 +90,35 @@ export function OptionsSite({ lang }: { lang: Lang }) {
         </div>
         <Interrupteur nom={t("Réduire les animations")} aide={t("Supprime les mouvements et transitions.")} actif={o.sansAnimation} onChange={(sansAnimation) => maj({ sansAnimation })} />
         <Interrupteur nom={t("Contraste renforcé")} aide={t("Bordures et textes plus marqués.")} actif={o.contraste} onChange={(contraste) => maj({ contraste })} />
+        <Interrupteur nom={t("Interligne large")} aide={t("Aère les paragraphes pour faciliter la lecture.")} actif={o.interligne} onChange={(interligne) => maj({ interligne })} />
+        <Interrupteur nom={t("Police lisible")} aide={t("Police à larges formes et espacement des lettres, utile en cas de dyslexie.")} actif={o.policeLisible} onChange={(policeLisible) => maj({ policeLisible })} />
+        <Interrupteur nom={t("Liens toujours soulignés")} aide={t("Les liens se repèrent sans dépendre de la couleur.")} actif={o.liensSoulignes} onChange={(liensSoulignes) => maj({ liensSoulignes })} />
+      </Card>
+      <Card ombre className="flex flex-col gap-3">
+        <h2 className="text-2xl">{t("Raccourcis clavier")}</h2>
+        <ul className="text-sm">
+          <li><kbd className="rounded border border-trait px-1">Ctrl</kbd> + <kbd className="rounded border border-trait px-1">K</kbd> : {t("ouvrir la recherche")}</li>
+          <li><kbd className="rounded border border-trait px-1">Alt</kbd> + <kbd className="rounded border border-trait px-1">↑</kbd> / <kbd className="rounded border border-trait px-1">↓</kbd> : {t("déplacer une tuile de l'accueil (en mode personnalisation)")}</li>
+        </ul>
+        <Interrupteur nom={t("Activer les raccourcis clavier")} aide={t("Désactive Ctrl+K ; le bouton Rechercher reste disponible.")} actif={o.raccourcis} onChange={(raccourcis) => maj({ raccourcis })} />
+      </Card>
+      <Card ombre className="flex flex-col gap-3">
+        <h2 className="text-2xl">{t("Accueil")}</h2>
+        <p className="text-sm">{t("Remet les tuiles de l'accueil dans leur disposition d'origine.")}</p>
+        <form action={reinitialiserAccueil}>
+          <Button type="submit" variant="secondaire">{t("Réinitialiser l'accueil")}</Button>
+        </form>
+      </Card>
+      <Card ombre className="flex flex-col gap-3">
+        <h2 className="text-2xl">{t("Notifications")}</h2>
+        <Link href="/notifications/preferences" className="font-semibold text-terracotta underline">{t("Choisir les catégories de notifications")}</Link>
+      </Card>
+      <Card ombre className="flex flex-col gap-3">
+        <h2 className="text-2xl">{t("Compte et données")}</h2>
+        <ul className="flex flex-col gap-2">
+          <li><Link href="/compte" className="font-semibold text-terracotta underline">{t("Nom, mot de passe et suppression du compte")}</Link></li>
+          <li><a href="/api/compte/export" className="font-semibold text-terracotta underline">{t("Exporter mes données")}</a></li>
+        </ul>
       </Card>
       <p className="text-sm text-brun/70">{t("Ces choix sont enregistrés dans ce navigateur uniquement.")}</p>
     </div>
