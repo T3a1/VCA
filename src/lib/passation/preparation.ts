@@ -11,12 +11,14 @@ export type EntreesPreparation = {
   documentsRecents: number;
   obligations: { echeance: string; fait: boolean }[];
   taches: { responsable: boolean; fait: boolean }[];
+  /** Accès (banque, réseaux…) et nombre de ceux dont le détenteur n'est plus au bureau. */
+  acces?: { total: number; sansRepreneur: number };
   /** Date du jour (AAAA-MM-JJ). */
   aujourdhui: string;
 };
 
 export type CriterePreparation = {
-  cle: "postes" | "documents" | "obligations" | "taches" | "quiz";
+  cle: "postes" | "documents" | "obligations" | "taches" | "acces" | "quiz";
   titre: string;
   /** Part atteinte, entre 0 et 1. */
   ratio: number;
@@ -48,6 +50,8 @@ export function calculerPreparation(e: EntreesPreparation): Preparation {
   const ratioDocs = borne(e.documentsRecents / DOCUMENTS_ATTENDUS);
   const ratioOblig = e.obligations.length ? 1 - retard / e.obligations.length : 0;
   const ratioTaches = ouvertes.length ? 1 - orphelines / ouvertes.length : 1;
+  const acces = e.acces ?? { total: 0, sansRepreneur: 0 };
+  const ratioAcces = acces.total ? 1 - acces.sansRepreneur / acces.total : 1;
   const ratioQuiz = borne(e.titresWiki.length / FICHES_QUIZ);
 
   const criteres: CriterePreparation[] = [
@@ -82,6 +86,14 @@ export function calculerPreparation(e: EntreesPreparation): Preparation {
       action: orphelines ? `Attribue un responsable à ${pluriel(orphelines, "tâche")}.` : "",
       href: "/taches",
       lien: "Ouvrir les tâches",
+    },
+    {
+      cle: "acces",
+      titre: "Accès transmis",
+      ratio: ratioAcces,
+      action: acces.sansRepreneur ? `Transfère ${pluriel(acces.sansRepreneur, "accès")} sans repreneur au bureau actuel.` : "",
+      href: "/cloud/acces",
+      lien: "Transférer les accès",
     },
     {
       cle: "quiz",

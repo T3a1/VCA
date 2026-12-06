@@ -1,11 +1,10 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Alerte, Badge, Card, EtatVide, Envoyer, Icone, Onglets, Titre } from "@/components/ui";
 import { requireMember } from "@/lib/auth";
 import { getAssoActive } from "@/lib/espaces";
 import { CATEGORIES, type Categorie, MODULES } from "@/lib/modules";
 import { modulesInstalles } from "@/lib/modules/installes";
-import { installer, retirer } from "./actions";
+import { Carte } from "./Carte";
 
 const ERREURS: Record<string, string> = {
   droits: "Seul le bureau peut installer ou retirer un module.",
@@ -55,42 +54,11 @@ export default async function Store({ searchParams }: { searchParams: Promise<{ 
             <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {optionnels
                 .filter((m) => m.categorie === categorie)
-                .map((m) => {
-                  const installe = installes.includes(m.id);
-                  return (
-                    <li key={m.id}>
-                      <Card ombre={installe} className="flex h-full flex-col gap-3">
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`flex size-12 shrink-0 items-center justify-center rounded-carte border border-brun ${installe ? "bg-moutarde" : "bg-sable"}`}
-                          >
-                            <Icone nom={m.icone} className="size-6" />
-                          </span>
-                          <h3 className="min-w-0 flex-1 text-xl break-words">{m.nom}</h3>
-                          {installe && <Badge ton="sauge">Installé</Badge>}
-                        </div>
-                        <p className="flex-1">{m.description}</p>
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          {installe ? (
-                            <Link href={m.routes[0]} className="font-semibold underline">
-                              Ouvrir
-                            </Link>
-                          ) : (
-                            <span />
-                          )}
-                          {gere && (
-                            <form action={installe ? retirer : installer}>
-                              <input type="hidden" name="module" value={m.id} />
-                              <Envoyer enCours={installe ? "Retrait…" : "Installation…"}>
-                                {installe ? "Retirer" : "Installer"}
-                              </Envoyer>
-                            </form>
-                          )}
-                        </div>
-                      </Card>
-                    </li>
-                  );
-                })}
+                .map((m) => (
+                  <li key={m.id}>
+                    <Carte module={m} installe={installes.includes(m.id)} gere={gere} />
+                  </li>
+                ))}
             </ul>
           </section>
         ))}

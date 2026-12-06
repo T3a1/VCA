@@ -246,5 +246,98 @@ for (const [asso, type] of [[bde, "etudiante"], [foot, "sportive"], [solidaire, 
   }
 }
 
+// ----- Activité sur plusieurs mois : événements passés, budgets, dépenses, adhérents, tâches, réunions, partenaires -----
+const ilYa = (jours: number) => new Date(Date.now() - jours * 864e5).toISOString();
+const ilYaDate = (jours: number) => ilYa(jours).slice(0, 10);
+await inserer("evenements", [
+  { asso_id: bde.id, titre: "Week-end d'intégration", lieu: "Base de loisirs de Willems", jours: 95, duree: 48 },
+  { asso_id: bde.id, titre: "Soirée de rentrée", lieu: "Gymnase du campus", jours: 80, duree: 5 },
+  { asso_id: bde.id, titre: "Halloween au campus", lieu: "Hall principal", jours: 36, duree: 5 },
+  { asso_id: foot.id, titre: "Journée des sports", lieu: "Stade municipal", jours: 85, duree: 7 },
+  { asso_id: foot.id, titre: "Match de coupe universitaire", lieu: "Stade municipal", jours: 40, duree: 2 },
+  { asso_id: solidaire.id, titre: "Collecte de rentrée", lieu: "Hall principal", jours: 70, duree: 6 },
+  { asso_id: solidaire.id, titre: "Repas solidaire", lieu: "Local solidaire", jours: 28, duree: 4 },
+].map(({ jours, duree, ...e }) => ({
+  ...e,
+  espace_id: espace.id,
+  debut: ilYa(jours),
+  fin: new Date(Date.now() - jours * 864e5 + duree * 36e5).toISOString(),
+})));
+
+const budgetsBde = await inserer("budgets", [
+  { asso_id: bde.id, titre: "Gala 2027", montant_prevu: 9500 },
+  { asso_id: bde.id, titre: "Week-end d'intégration", montant_prevu: 3200 },
+  { asso_id: bde.id, titre: "Vie du campus", montant_prevu: 1800 },
+]);
+const budgetsFoot = await inserer("budgets", [
+  { asso_id: foot.id, titre: "Équipements et maillots", montant_prevu: 2400 },
+  { asso_id: foot.id, titre: "Déplacements et arbitrage", montant_prevu: 1500 },
+]);
+const budgetsSol = await inserer("budgets", [
+  { asso_id: solidaire.id, titre: "Collectes alimentaires", montant_prevu: 1200 },
+  { asso_id: solidaire.id, titre: "Maraudes", montant_prevu: 800 },
+]);
+await inserer("depenses", [
+  [bde, budgetsBde[0], "Acompte traiteur (Maison Delattre)", 2850, 18],
+  [bde, budgetsBde[0], "Caution de l'Orangerie", 800, 30],
+  [bde, budgetsBde[0], "Impression des affiches", 142.6, 9],
+  [bde, budgetsBde[1], "Location du car", 1240, 95],
+  [bde, budgetsBde[1], "Courses du week-end", 612.35, 96],
+  [bde, budgetsBde[2], "Décorations de Halloween", 186.9, 38],
+  [bde, budgetsBde[2], "Sono de la soirée de rentrée", 320, 81],
+  [foot, budgetsFoot[0], "Maillots de la saison", 1380, 60],
+  [foot, budgetsFoot[0], "Ballons et chasubles", 164.5, 75],
+  [foot, budgetsFoot[1], "Frais d'arbitrage", 210, 41],
+  [foot, budgetsFoot[1], "Minibus du déplacement", 355, 41],
+  [solidaire, budgetsSol[0], "Sacs et cartons de collecte", 96.4, 71],
+  [solidaire, budgetsSol[0], "Essence de la camionnette", 74.2, 69],
+  [solidaire, budgetsSol[1], "Thermos et gobelets", 58.9, 52],
+  [solidaire, budgetsSol[1], "Ingrédients du repas solidaire", 213.7, 29],
+].map(([asso, budget, libelle, montant, jours]) => ({
+  asso_id: (asso as { id: string }).id,
+  budget_id: (budget as { id: string }).id,
+  libelle,
+  montant,
+  date_depense: ilYaDate(jours as number),
+})));
+
+const prenoms = ["Léa", "Hugo", "Inès", "Noah", "Camille", "Lucas", "Manon", "Yanis", "Chloé", "Louis", "Jade", "Adam", "Zoé", "Ethan", "Sarah", "Nolan", "Lina", "Tom", "Eva", "Raphaël"];
+await inserer("adherents", [[bde, "bde", 15], [foot, "foot", 25], [solidaire, "solidaire", 5]].flatMap(([asso, cle, cotisation]) =>
+  prenoms.slice(0, cle === "bde" ? 20 : cle === "foot" ? 14 : 9).map((nom, i) => ({
+    asso_id: (asso as { id: string }).id,
+    nom: `${nom} ${["Martin", "Bernard", "Dubois", "Leroy", "Moreau", "Fontaine"][i % 6]}`,
+    email: `${cle}.membre${i + 1}@example.org`,
+    cotisation,
+    payee: i % 5 !== 3,
+  })),
+));
+
+const jourDate = (jours: number) => ilYaDate(-jours);
+await inserer("taches", [
+  { asso_id: bde.id, titre: "Signer le devis du traiteur", responsable_id: ids.sarah, echeance: jourDate(10), statut: "en_cours" },
+  { asso_id: bde.id, titre: "Ouvrir la billetterie du gala", responsable_id: ids.mehdi, echeance: jourDate(25), statut: "a_faire" },
+  { asso_id: bde.id, titre: "Déposer le dossier FSDIE", responsable_id: ids.sarah, echeance: ilYaDate(20), statut: "fait" },
+  { asso_id: bde.id, titre: "Recruter des bénévoles pour le vestiaire", echeance: jourDate(40), statut: "a_faire" },
+  { asso_id: foot.id, titre: "Demander les créneaux du gymnase", responsable_id: ids.foot, echeance: jourDate(14), statut: "a_faire" },
+  { asso_id: foot.id, titre: "Renouveler les licences", responsable_id: ids.foot, echeance: ilYaDate(12), statut: "fait" },
+  { asso_id: solidaire.id, titre: "Relancer la mairie pour la subvention", responsable_id: ids.solidaire, echeance: jourDate(7), statut: "en_cours" },
+  { asso_id: solidaire.id, titre: "Planifier les maraudes de janvier", echeance: jourDate(21), statut: "a_faire" },
+]);
+
+await inserer("reunions", [
+  { asso_id: bde.id, titre: "Réunion de bureau de novembre", debut: ilYa(35), lieu: "Salle B12", notes: "Point gala, budget, bénévoles." },
+  { asso_id: bde.id, titre: "Réunion de bureau d'octobre", debut: ilYa(65), lieu: "Salle B12", notes: "Bilan de la rentrée et de l'intégration." },
+  { asso_id: foot.id, titre: "Réunion d'équipe", debut: ilYa(22), lieu: "Vestiaires du stade", notes: "Calendrier des matchs." },
+  { asso_id: solidaire.id, titre: "Réunion des bénévoles", debut: ilYa(18), lieu: "Local solidaire", notes: "Organisation des maraudes." },
+]);
+
+await inserer("partenaires", [
+  { asso_id: bde.id, nom: "Maison Delattre", categorie: "Traiteur", contact_nom: "Claire Delattre", email: "contact@delattre.example.org" },
+  { asso_id: bde.id, nom: "Sono Nord", categorie: "Matériel son et lumière", contact_nom: "Karim Benali", telephone: "03 20 00 00 01" },
+  { asso_id: foot.id, nom: "Garage Lefebvre", categorie: "Sponsor", contact_nom: "Paul Lefebvre", email: "sponsoring@lefebvre.example.org" },
+  { asso_id: solidaire.id, nom: "Banque alimentaire du Nord", categorie: "Collecte", contact_nom: "Nadia Roux", telephone: "03 20 00 00 02" },
+  { asso_id: solidaire.id, nom: "Mairie de Lille — vie associative", categorie: "Subvention", contact_nom: "Service des associations", email: "associations@mairie.example.org" },
+]);
+
 console.log(`Événements décalés de ${decalage / SEMAINE} semaine(s) ; conflit de démo le ${decaler("2027-01-22T20:00:00+01:00").slice(0, 10)}`);
 console.log(`OK : 3 assos, ${COMPTES.length} comptes (<login>@example.org), ${total} documents${GEMINI_API_KEY ? "" : " SANS embeddings (GEMINI_API_KEY absente)"}`);
