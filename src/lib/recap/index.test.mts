@@ -65,3 +65,21 @@ test("dates : jour civil à Paris et décalage de jours", () => {
   assert.equal(plusJours(new Date("2026-12-28T10:00:00Z"), 7), "2027-01-04");
   assert.equal(formaterJour("2026-12-08"), "mar. 8 déc.");
 });
+
+test("contrats, subventions et frais en attente apparaissent dans le récap", () => {
+  const vide = { asso: "BDE", evenements: [], taches: [], echeances: [] };
+  const r = composerRecap(
+    {
+      ...vide,
+      contrats: [{ intitule: "Assurance RC", echeance: "2027-01-31", preavis: "2026-12-09" }],
+      subventions: [{ titre: "CVEC", echeance: "2026-12-05" }],
+      fraisEnAttente: 3,
+    },
+    "2026-12-07",
+  );
+  assert.equal(r.vide, false);
+  assert.match(r.texte, /préavis jusqu'au mer\. 9 déc\..*Assurance RC/);
+  assert.match(r.texte, /compte rendu en retard depuis le sam\. 5 déc\. : CVEC/);
+  assert.match(r.texte, /3 notes de frais à valider/);
+  assert.equal(composerRecap({ ...vide, fraisEnAttente: 0 }, "2026-12-07").vide, true);
+});

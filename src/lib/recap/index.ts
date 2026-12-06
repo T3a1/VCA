@@ -14,6 +14,10 @@ export type RecapEcheance = { titre: string; echeance: string };
 
 export type RecapMandat = { poste: string; personne: string; fin: string | null };
 
+/** `preavis` : dernier jour pour résilier ou renouveler (échéance moins le préavis). */
+export type RecapContrat = { intitule: string; echeance: string; preavis: string };
+export type RecapSubvention = { titre: string; echeance: string };
+
 export type EntreesRecap = {
   asso: string;
   evenements: RecapEvenement[];
@@ -21,6 +25,12 @@ export type EntreesRecap = {
   echeances: RecapEcheance[];
   /** Mandats du bureau (fin proche ou poste vacant) ; absent si la table n'existe pas. */
   mandats?: RecapMandat[];
+  /** Contrats dont le préavis tombe dans la semaine (ou est dépassé avant l'échéance) ; absent si la table n'existe pas. */
+  contrats?: RecapContrat[];
+  /** Notes de frais en attente de validation ; absent si la table n'existe pas. */
+  fraisEnAttente?: number;
+  /** Comptes rendus de subvention à remettre ; absent si la table n'existe pas. */
+  subventions?: RecapSubvention[];
 };
 
 export type Recap = {
@@ -87,10 +97,21 @@ export function composerRecap(entrees: EntreesRecap, aujourdhui: string): Recap 
     .sort((a, b) => a.echeance.localeCompare(b.echeance))
     .map((e) => `${echeanceTexte(e.echeance)} : ${nettoyer(e.titre)}`);
 
+  const contrats = [...(entrees.contrats ?? [])]
+    .sort((a, b) => a.preavis.localeCompare(b.preavis))
+    .map((c) => `préavis ${c.preavis < aujourdhui ? `dépassé depuis le ${formaterJour(c.preavis)}` : `jusqu'au ${formaterJour(c.preavis)}`} (échéance ${formaterJour(c.echeance)}) : ${nettoyer(c.intitule)}`);
+  const subventions = [...(entrees.subventions ?? [])]
+    .sort((a, b) => a.echeance.localeCompare(b.echeance))
+    .map((x) => `compte rendu ${echeanceTexte(x.echeance)} : ${nettoyer(x.titre)}`);
+  const frais = entrees.fraisEnAttente ?? 0;
+
   const sections: Section[] = [
     { titre: "Événements", lignes: evenements },
     { titre: "Tâches à faire", lignes: taches },
     { titre: "Échéances", lignes: echeances },
+    { titre: "Contrats et assurances", lignes: contrats },
+    { titre: "Subventions", lignes: subventions },
+    { titre: "Trésorerie", lignes: frais > 0 ? [`${frais} note${frais > 1 ? "s" : ""} de frais à valider`] : [] },
     { titre: "Fins de mandat", lignes: lignesFinsMandat(entrees.mandats ?? [], aujourdhui).map(nettoyer) },
   ].filter((s) => s.lignes.length > 0);
 
