@@ -5,6 +5,7 @@ test("accueil public, connexion refusée puis réussie, modules et alerte de con
   const motDePasse = process.env.SEED_PASSWORD;
   test.skip(!motDePasse, "SEED_PASSWORD absent");
 
+  await page.addInitScript(() => localStorage.setItem("passation-visite-vue", "1"));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page.goto("/connexion");

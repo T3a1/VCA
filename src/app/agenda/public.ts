@@ -19,7 +19,7 @@ export const lireEvenementPublic = cache(async (id: string): Promise<FichePubliq
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("evenement_publics")
-    .select("evenements(titre, description, lieu, debut, fin, assos(nom))")
+    .select("evenements(titre, description, lieu, debut, fin, assos!evenements_asso_id_fkey(nom))")
     .eq("evenement_id", id)
     .maybeSingle();
   if (error) console.error(`agenda: ${error.message}`);
