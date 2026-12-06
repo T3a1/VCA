@@ -308,3 +308,4 @@
 [12:58] Gin_Thomas: T281 fait : tarifs de billetterie (nom, prix, places) + choix public + recettes + agent trésorier | utilise: migrations 20261209110000 et 120000 à appliquer ; lib/billetterie.ts | à faire par un autre: après merge de T277, ajouter 'tarifs' dans LIBELLE_ACTION (lib/agents)
 [12:59] sojournerfr: T254 fait : jointure assos!evenements_asso_id_fkey (co-organisation) + e2e sans visite guidée | utilise: PostgREST hint | à faire par un autre: rien
 [13:00] Gin_Thomas: T282 fait : /assistant/agents filtré par poste (mandats en cours) | utilise: lib/agents agentsPourPostes/postesDe | à faire par un autre: saisir les mandats (poste + nom identique au profil) pour que le filtre agisse
+[13:11] Gin_Thomas: T278 fait : pack de lancement (rétroplanning+billetterie+post) sur /assistant/agents?evenement=ID, lien depuis la page événement | utilise: rien de nouveau | à faire par un autre: rien
