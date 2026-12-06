@@ -261,3 +261,4 @@
 [10:49] Gin_Thomas: T170 fait : MIGRATION 20261208110000_corbeille.sql (documents.supprime_le, RLS, match_chunks) ; tout nouveau lecteur de documents par service role doit filtrer supprime_le is null | utilise: /cloud/corbeille | à faire par un autre: chef : appliquer la migration
 [10:49] Gin_Thomas: Réf. vidéo TikTok du chef de projet = app Ventilo AI (assistant IA qui gère un BDE, mobile + web) : proposé T244 (assistant d'action # / @) et T245 (assistant par rôle), à valider
 [10:52] Gin_Thomas: T230 fait : MIGRATION 20261208120000_contacts.sql + module « contacts » au registre (/contacts) | utilise: table contacts_cles (statut propose/valide) | à faire par un autre: chef : appliquer la migration
+[10:54] Gin_Thomas: T219 fait : tuiles de l'accueil personnalisables (cookie accueil_tuiles, src/lib/accueil/tuiles.ts) ; une nouvelle tuile = une entrée de TUILES + un nœud dans page.tsx | utilise: rien | à faire par un autre: rien
